@@ -1,7 +1,7 @@
 import { ReactNode } from 'react';
 import {
-  Platform,
   Pressable,
+  ReturnKeyTypeOptions,
   StyleSheet,
   Text,
   TextInput,
@@ -9,7 +9,6 @@ import {
   ViewStyle,
 } from 'react-native';
 
-import { radius, spacing } from '@/src/assets/styles/user-theme';
 import { useAppTheme } from '@/src/store/theme-store';
 
 type TextFieldProps = {
@@ -26,6 +25,8 @@ type TextFieldProps = {
   compact?: boolean;
   variant?: 'dark' | 'light';
   wrapperStyle?: ViewStyle;
+  onSubmitEditing?: () => void;
+  returnKeyType?: ReturnKeyTypeOptions;
 };
 
 export default function TextField({
@@ -42,10 +43,26 @@ export default function TextField({
   compact = false,
   variant = 'light',
   wrapperStyle,
+  onSubmitEditing,
+  returnKeyType,
 }: TextFieldProps) {
   const { theme } = useAppTheme();
   const c = theme.colors;
   const forceDarkShell = variant === 'dark' && !c.isDark;
+
+  const labelColor = forceDarkShell ? '#E2E8F0' : c.isDark ? '#CBD5E1' : '#334155';
+  const shellBackground = forceDarkShell
+    ? 'rgba(15, 23, 42, 0.9)'
+    : c.isDark
+      ? 'rgba(15, 23, 42, 0.65)'
+      : '#FFFFFF';
+  const borderColor = error
+    ? c.danger
+    : c.isDark || forceDarkShell
+      ? 'rgba(148, 163, 184, 0.24)'
+      : '#E2E8F0';
+  const inputTextColor = forceDarkShell || c.isDark ? '#F8FAFC' : '#0F172A';
+  const placeholderColor = forceDarkShell || c.isDark ? '#64748B' : '#94A3B8';
 
   return (
     <View
@@ -54,12 +71,7 @@ export default function TextField({
         compact ? styles.wrapperCompact : null,
         wrapperStyle,
       ]}>
-      <Text
-        style={[
-          styles.label,
-          compact ? styles.labelCompact : null,
-          { color: forceDarkShell ? c.heroText : c.textMuted },
-        ]}>
+      <Text style={[styles.label, compact ? styles.labelCompact : null, { color: labelColor }]}>
         {label}
       </Text>
       <View
@@ -67,10 +79,8 @@ export default function TextField({
           styles.inputShell,
           compact ? styles.inputShellCompact : null,
           {
-            backgroundColor: forceDarkShell ? 'rgba(28, 30, 62, 0.92)' : c.surface,
-            borderColor: error ? c.danger : c.glassBorder,
-            elevation: Platform.OS === 'android' ? 2 : 0,
-            shadowColor: c.shadow,
+            backgroundColor: shellBackground,
+            borderColor,
           },
         ]}>
         {leftIcon ? <View style={styles.leftIcon}>{leftIcon}</View> : null}
@@ -79,13 +89,15 @@ export default function TextField({
           autoCorrect={false}
           keyboardType={keyboardType}
           onChangeText={onChangeText}
+          onSubmitEditing={onSubmitEditing}
           placeholder={placeholder}
-          placeholderTextColor={forceDarkShell ? '#90A2BD' : c.textMuted}
+          placeholderTextColor={placeholderColor}
+          returnKeyType={returnKeyType}
           secureTextEntry={secureTextEntry}
           style={[
             styles.input,
             compact ? styles.inputCompact : null,
-            { color: forceDarkShell ? '#F7FAFF' : c.text },
+            { color: inputTextColor },
           ]}
           value={value}
         />
@@ -116,11 +128,12 @@ export function FieldIconButton({
 
 const styles = StyleSheet.create({
   error: {
-    fontSize: 13,
-    marginTop: spacing.xs,
+    fontSize: 12.5,
+    fontWeight: '500',
+    marginTop: 5,
   },
   errorCompact: {
-    fontSize: 11,
+    fontSize: 12,
     marginTop: 4,
   },
   iconButton: {
@@ -131,50 +144,47 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    fontSize: 16,
+    fontSize: 14.5,
     paddingVertical: 0,
   },
   inputCompact: {
-    fontSize: 15,
+    fontSize: 14,
   },
   inputShell: {
     alignItems: 'center',
-    borderRadius: radius.pill,
+    borderRadius: 12,
     borderWidth: 1,
     flexDirection: 'row',
-    gap: spacing.sm,
-    minHeight: 56,
-    overflow: 'hidden',
-    paddingHorizontal: spacing.md,
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.1,
-    shadowRadius: 16,
+    gap: 10,
+    minHeight: 46,
+    paddingHorizontal: 13,
   },
   inputShellCompact: {
-    minHeight: 48,
-    paddingHorizontal: 14,
+    minHeight: 44,
+    paddingHorizontal: 12,
   },
   label: {
     fontSize: 13,
-    fontWeight: '800',
-    letterSpacing: 0.2,
-    marginBottom: 8,
+    fontWeight: '600',
+    marginBottom: 6,
   },
   labelCompact: {
-    fontSize: 12,
-    marginBottom: 4,
+    fontSize: 12.5,
+    marginBottom: 5,
   },
   leftIcon: {
-    width: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: 19,
   },
   rightSlot: {
     alignItems: 'center',
     justifyContent: 'center',
   },
   wrapper: {
-    marginBottom: spacing.md,
+    marginBottom: 14,
   },
   wrapperCompact: {
-    marginBottom: 10,
+    marginBottom: 12,
   },
 });

@@ -5,7 +5,6 @@ import * as WebBrowser from "expo-web-browser";
 import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Alert, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 
-import { radius } from "@/src/assets/styles/user-theme";
 import AppLogoBadge from "@/src/components/common/AppLogoBadge";
 import PrimaryButton from "@/src/components/common/PrimaryButton";
 import TextField, { FieldIconButton } from "@/src/components/common/TextField";
@@ -34,9 +33,11 @@ export default function LoginScreen() {
   const { isShort, rf } = useResponsiveLayout();
   const colors = theme.colors;
   const styles = useThemedStyles(createStyles);
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(() => {
@@ -51,11 +52,17 @@ export default function LoginScreen() {
   });
 
   const emailError =
-    email.length > 0 && !email.includes("@") ? "Email không hợp lệ." : null;
+    (submitted && email.trim().length === 0)
+      ? "Vui lòng nhập email."
+      : email.length > 0 && !email.includes("@")
+        ? "Email không hợp lệ."
+        : null;
   const passwordError =
-    password.length > 0 && password.trim().length === 0
-      ? "Mật khẩu không được để trống."
-      : null;
+    submitted && password.trim().length === 0
+      ? "Vui lòng nhập mật khẩu."
+      : password.length > 0 && password.trim().length === 0
+        ? "Mật khẩu không được để trống."
+        : null;
 
   const completeAuthSession = useCallback(
     async (data: LoginSuccessData) => {
@@ -107,12 +114,13 @@ export default function LoginScreen() {
   }, [completeAuthSession]);
 
   const handleLogin = async () => {
+    setSubmitted(true);
     if (email.trim().length === 0 || password.trim().length === 0) {
       setErrorMessage("Vui lòng nhập đầy đủ email và mật khẩu.");
       return;
     }
 
-    if (emailError || passwordError) {
+    if (!email.includes("@")) {
       setErrorMessage("Vui lòng kiểm tra lại thông tin đăng nhập.");
       return;
     }
@@ -202,36 +210,17 @@ export default function LoginScreen() {
     }
   };
 
-  const badgeSize = isShort ? 74 : 88;
-
   return (
     <AuthLayout compact={isShort} mode="login">
       <View style={styles.header}>
-        <AppLogoBadge
-          animated
-          glowColor={colors.primary}
-          size={badgeSize}
-          style={{ marginBottom: 12 }}
-        />
-
-        <Text style={[styles.title, { fontSize: rf(24) }]}>Toeic Trainer</Text>
-        <Text style={[styles.subtitle, { fontSize: rf(14) }]}>
-          Học thông minh • Lộ trình cá nhân hóa
-        </Text>
-
-        <View style={styles.authSwitchBar}>
-          <View style={[styles.authSwitchTab, styles.authSwitchTabActive]}>
-            <Text style={[styles.authSwitchText, styles.authSwitchTextActive]}>
-              Đăng nhập
-            </Text>
-          </View>
-          <Pressable
-            onPress={() => router.push("/register")}
-            style={({ pressed }) => [styles.authSwitchTab, pressed ? { opacity: 0.78 } : null]}
-          >
-            <Text style={styles.authSwitchText}>Đăng ký</Text>
-          </Pressable>
+        <View style={styles.brandRow}>
+          <AppLogoBadge size={28} />
+          <Text style={styles.brandName}>TOEIC Trainer</Text>
         </View>
+        <Text style={[styles.title, { fontSize: rf(23) }]}>Đăng nhập</Text>
+        <Text style={[styles.subtitle, { fontSize: rf(13.5) }]}>
+          Học thông minh theo lộ trình cá nhân hóa
+        </Text>
       </View>
 
       <View style={styles.form}>
@@ -244,11 +233,15 @@ export default function LoginScreen() {
             <MaterialCommunityIcons
               color={colors.textMuted}
               name="email-outline"
-              size={20}
+              size={18}
             />
           }
-          onChangeText={setEmail}
-          placeholder="Nhập email của bạn"
+          onChangeText={(value) => {
+            setEmail(value);
+            if (errorMessage) setErrorMessage(null);
+          }}
+          placeholder="you@example.com"
+          returnKeyType="next"
           value={email}
           variant="light"
         />
@@ -261,17 +254,22 @@ export default function LoginScreen() {
             <MaterialCommunityIcons
               color={colors.textMuted}
               name="lock-outline"
-              size={20}
+              size={18}
             />
           }
-          onChangeText={setPassword}
+          onChangeText={(value) => {
+            setPassword(value);
+            if (errorMessage) setErrorMessage(null);
+          }}
+          onSubmitEditing={handleLogin}
           placeholder="Nhập mật khẩu"
+          returnKeyType="done"
           rightSlot={
             <FieldIconButton onPress={() => setShowPassword((current) => !current)}>
               <Ionicons
                 color={colors.textMuted}
                 name={showPassword ? "eye-off-outline" : "eye-outline"}
-                size={20}
+                size={19}
               />
             </FieldIconButton>
           }
@@ -283,14 +281,19 @@ export default function LoginScreen() {
         <Pressable
           hitSlop={8}
           onPress={() => Alert.alert("Thông báo", "Chức năng đang cập nhật.")}
-          style={styles.linkWrap}
+          style={styles.forgotWrap}
         >
-          <Text style={styles.linkText}>Quên mật khẩu?</Text>
+          <Text style={styles.forgotText}>Quên mật khẩu?</Text>
         </Pressable>
 
-        {errorMessage ? <Text style={styles.errorText}>{errorMessage}</Text> : null}
+        {errorMessage ? (
+          <View style={styles.errorBox}>
+            <Ionicons color={colors.danger} name="alert-circle-outline" size={16} />
+            <Text style={styles.errorText}>{errorMessage}</Text>
+          </View>
+        ) : null}
 
-        <PrimaryButton label="ĐĂNG NHẬP" loading={loading} onPress={handleLogin} />
+        <PrimaryButton label="Đăng nhập" loading={loading} onPress={handleLogin} />
 
         <View style={styles.dividerRow}>
           <View style={styles.dividerLine} />
@@ -308,9 +311,9 @@ export default function LoginScreen() {
           ]}
         >
           {googleLoading ? (
-            <ActivityIndicator color="#0F172A" size="small" />
+            <ActivityIndicator color={colors.text} size="small" />
           ) : (
-            <Ionicons color="#EA4335" name="logo-google" size={18} />
+            <Ionicons color="#EA4335" name="logo-google" size={17} />
           )}
           <Text style={styles.googleButtonText}>
             {googleLoading ? "Đang kết nối Google..." : "Tiếp tục với Google"}
@@ -330,7 +333,7 @@ export default function LoginScreen() {
         {auth.user ? (
           <View style={styles.successCard}>
             <View style={styles.successHeader}>
-              <Ionicons color={colors.success} name="checkmark-circle" size={18} />
+              <Ionicons color={colors.success} name="checkmark-circle" size={17} />
               <Text style={styles.successTitle}>Đã đăng nhập: {auth.user.fullName}</Text>
             </View>
             <Text style={styles.successMeta}>
@@ -346,107 +349,85 @@ export default function LoginScreen() {
 const createStyles = (colors: LiquidThemeColors) =>
   StyleSheet.create({
     header: {
+      marginBottom: 22,
+    },
+    brandRow: {
       alignItems: "center",
-      marginBottom: 16,
+      flexDirection: "row",
+      gap: 8,
+      marginBottom: 14,
+    },
+    brandName: {
+      color: colors.text,
+      fontSize: 14,
+      fontWeight: "700",
     },
     title: {
       color: colors.text,
-      fontWeight: "900",
+      fontWeight: "800",
       letterSpacing: -0.3,
-      textAlign: "center",
     },
     subtitle: {
       color: colors.textMuted,
       marginTop: 4,
-      textAlign: "center",
-    },
-    authSwitchBar: {
-      backgroundColor: colors.surfaceMuted,
-      borderColor: colors.glassBorder,
-      borderRadius: radius.pill,
-      borderWidth: 1,
-      flexDirection: "row",
-      marginTop: 14,
-      padding: 4,
-      width: "100%",
-    },
-    authSwitchTab: {
-      alignItems: "center",
-      borderRadius: radius.pill,
-      flex: 1,
-      justifyContent: "center",
-      paddingVertical: 8,
-    },
-    authSwitchTabActive: {
-      backgroundColor: colors.primary,
-    },
-    authSwitchText: {
-      color: colors.textMuted,
-      fontSize: 13,
-      fontWeight: "800",
-    },
-    authSwitchTextActive: {
-      color: colors.onPrimary,
     },
     form: {
-      gap: 2,
+      gap: 0,
     },
-    linkWrap: {
+    forgotWrap: {
       alignSelf: "flex-end",
-      marginBottom: 14,
-      marginTop: -2,
+      marginBottom: 16,
+      marginTop: -4,
     },
-    linkText: {
+    forgotText: {
       color: colors.primary,
       fontSize: 13,
-      fontWeight: "700",
+      fontWeight: "600",
+    },
+    errorBox: {
+      alignItems: "center",
+      backgroundColor: colors.isDark ? "rgba(239, 68, 68, 0.14)" : "#FEF2F2",
+      borderColor: colors.isDark ? "rgba(239, 68, 68, 0.3)" : "#FECACA",
+      borderRadius: 10,
+      borderWidth: 1,
+      flexDirection: "row",
+      gap: 8,
+      marginBottom: 14,
+      paddingHorizontal: 12,
+      paddingVertical: 10,
     },
     errorText: {
       color: colors.danger,
+      flex: 1,
       fontSize: 13,
-      fontWeight: "700",
-      marginBottom: 12,
-      textAlign: "center",
-    },
-    registerWrap: {
-      alignItems: "center",
-      marginTop: 16,
-    },
-    registerText: {
-      color: colors.textMuted,
-      fontSize: 14,
-    },
-    registerHighlight: {
-      color: colors.primary,
-      fontWeight: "800",
+      fontWeight: "600",
     },
     dividerRow: {
       alignItems: "center",
       flexDirection: "row",
-      gap: 10,
-      marginVertical: 14,
+      gap: 12,
+      marginVertical: 16,
     },
     dividerLine: {
-      backgroundColor: colors.glassBorder,
+      backgroundColor: colors.isDark ? "rgba(148, 163, 184, 0.2)" : "#E2E8F0",
       flex: 1,
       height: 1,
     },
     dividerText: {
       color: colors.textMuted,
       fontSize: 12,
-      fontWeight: "700",
-      textTransform: "uppercase",
+      fontWeight: "600",
     },
     googleButton: {
       alignItems: "center",
-      backgroundColor: "#FFFFFF",
-      borderColor: colors.glassBorder,
-      borderRadius: radius.md,
+      backgroundColor: colors.isDark ? "rgba(15, 23, 42, 0.65)" : "#FFFFFF",
+      borderColor: colors.isDark ? "rgba(148, 163, 184, 0.24)" : "#E2E8F0",
+      borderRadius: 12,
       borderWidth: 1,
       flexDirection: "row",
       gap: 10,
       justifyContent: "center",
-      minHeight: 48,
+      minHeight: 46,
       paddingHorizontal: 16,
     },
     googleButtonDisabled: {
@@ -457,16 +438,28 @@ const createStyles = (colors: LiquidThemeColors) =>
       transform: [{ scale: 0.99 }],
     },
     googleButtonText: {
-      color: "#0F172A",
-      fontSize: 15,
-      fontWeight: "800",
+      color: colors.text,
+      fontSize: 14.5,
+      fontWeight: "600",
+    },
+    registerWrap: {
+      alignItems: "center",
+      marginTop: 20,
+    },
+    registerText: {
+      color: colors.textMuted,
+      fontSize: 13.5,
+    },
+    registerHighlight: {
+      color: colors.primary,
+      fontWeight: "700",
     },
     successCard: {
       backgroundColor: colors.accentSoft,
       borderColor: colors.glassBorder,
-      borderRadius: radius.md,
+      borderRadius: 12,
       borderWidth: 1,
-      marginTop: 14,
+      marginTop: 16,
       padding: 12,
     },
     successHeader: {
@@ -477,7 +470,7 @@ const createStyles = (colors: LiquidThemeColors) =>
     successTitle: {
       color: colors.success,
       fontSize: 13,
-      fontWeight: "800",
+      fontWeight: "700",
     },
     successMeta: {
       color: colors.textMuted,
