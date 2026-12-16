@@ -3,7 +3,7 @@ import * as DocumentPicker from "expo-document-picker";
 import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
 import { useLocalSearchParams } from "expo-router";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -138,7 +138,7 @@ function relationTone(type: string | null | undefined, colors: LiquidThemeColors
 export default function DictionaryScreen() {
   const { auth } = useAuth();
   const { theme } = useAppTheme();
-  const { isNarrow, rf } = useResponsiveLayout();
+  const { isNarrow, rf, width } = useResponsiveLayout();
   const colors = theme.colors;
   const styles = useThemedStyles(createStyles);
   const params = useLocalSearchParams<{ mode?: string; word?: string }>();
@@ -163,9 +163,35 @@ export default function DictionaryScreen() {
   const syncedSessionRef = useRef<Set<string>>(new Set());
 
   const [previewUri, setPreviewUri] = useState<string | null>(null);
+  const [previewRatio, setPreviewRatio] = useState<number>(4 / 3);
+  const [selectedObjectWord, setSelectedObjectWord] = useState<string | null>(null);
   const [recognizing, setRecognizing] = useState(false);
   const [visionError, setVisionError] = useState<string | null>(null);
   const [visionResult, setVisionResult] = useState<ImageObjectRecognitionData | null>(null);
+
+  const detectedBoxes = useMemo(() => {
+    if (!visionResult) return [];
+    return [visionResult.primaryObject, ...visionResult.detectedObjects].filter(
+      (item): item is DetectedObjectItem => Boolean(item && item.bbox),
+    );
+  }, [visionResult]);
+
+  const distinctSecondaryObjects = useMemo(() => {
+    if (!visionResult) return [];
+    const seen = new Set<string>();
+    if (visionResult.primaryObject?.word) {
+      seen.add(visionResult.primaryObject.word.trim().toLowerCase());
+    }
+    const unique: DetectedObjectItem[] = [];
+    for (const item of visionResult.detectedObjects) {
+      const k = item.word.trim().toLowerCase();
+      if (!seen.has(k)) {
+        seen.add(k);
+        unique.push(item);
+      }
+    }
+    return unique;
+  }, [visionResult]);
 
   useEffect(() => {
     return () => {
@@ -371,6 +397,8 @@ export default function DictionaryScreen() {
     } else if (picked.webFile && typeof URL !== "undefined") {
       setPreviewUri(URL.createObjectURL(picked.webFile));
     }
+    setVisionResult(null);
+    setSelectedObjectWord(null);
 
     try {
       setRecognizing(true);
@@ -378,6 +406,9 @@ export default function DictionaryScreen() {
       const res = await recognizeObjectImage(auth.accessToken, picked);
       if (res.data) {
         setVisionResult(res.data);
+        if (res.data.primaryObject?.word) {
+          setSelectedObjectWord(res.data.primaryObject.word.toLowerCase());
+        }
         const primaryWord = res.data.primaryObject?.word;
         if (primaryWord && !getCachedDictionaryEntrySync(userScope, primaryWord)) {
           // Prefetch semantic network in background so "Xem Mạng ngữ nghĩa" opens in 0ms
@@ -528,15 +559,31 @@ export default function DictionaryScreen() {
     );
   };
 
-  const renderObjectCard = (obj: DetectedObjectItem, isPrimary = false) => {
+  const renderObjectCard = (obj: DetectedObjectItem, isPrimary = false, keySuffix = "") => {
     const key = obj.word.toLowerCase();
     const isSaved = Boolean(savedWords[key]);
+    const isSelected = selectedObjectWord === key;
+    const accentColor = obj.boxColor || colors.primary;
     const confPct = obj.confidence ? `${Math.round(obj.confidence * 100)}%` : null;
     return (
-      <SurfaceCard key={`${obj.word}-${isPrimary ? "p" : "s"}`} style={styles.resultCard}>
+      <SurfaceCard
+        key={`${key}-${isPrimary ? "p" : "s"}${keySuffix}`}
+        style={[
+          styles.resultCard,
+          obj.boxColor
+            ? {
+                borderColor: isSelected ? accentColor : `${accentColor}55`,
+                borderWidth: isSelected ? 2 : 1,
+              }
+            : null,
+        ]}
+      >
         <View style={styles.headRow}>
           <View style={{ flex: 1, gap: 4 }}>
             <View style={styles.badgeLine}>
+              {obj.boxColor ? (
+                <View style={[styles.boxLegendDot, { backgroundColor: accentColor }]} />
+              ) : null}
               {isPrimary ? (
                 <View style={styles.primaryTag}>
                   <Text style={styles.primaryTagText}>ĐỒ VẬT CHÍNH</Text>
@@ -985,12 +1032,102 @@ export default function DictionaryScreen() {
             </View>
 
             {previewUri ? (
-              <View style={styles.previewWrap}>
-                <Image contentFit="cover" source={{ uri: previewUri }} style={styles.previewImg} />
-                {recognizing ? (
-                  <View style={styles.previewOverlay}>
-                    <ActivityIndicator color="#FFFFFF" size="large" />
-                    <Text style={styles.previewOverlayText}>AI đang phân tích đồ vật...</Text>
+              <View style={styles.previewOuter}>
+                <View
+                  style={(() => {
+                    const effectiveRatio =
+                      visionResult?.imageWidth && visionResult?.imageHeight
+                        ? visionResult.imageWidth / visionResult.imageHeight
+                        : previewRatio;
+                    const maxPreviewW = Math.max(220, Math.min(width - 64, 480));
+                    const fittedW = Math.max(180, Math.min(maxPreviewW, Math.round(360 * effectiveRatio)));
+                    return [styles.previewWrap, { aspectRatio: effectiveRatio, width: fittedW }];
+                  })()}
+                >
+                  <Image
+                    contentFit="contain"
+                    onLoad={(e) => {
+                      const w = e?.source?.width;
+                      const h = e?.source?.height;
+                      if (w && h) {
+                        setPreviewRatio(w / h);
+                      }
+                    }}
+                    source={{ uri: previewUri }}
+                    style={styles.previewImg}
+                  />
+                  {!recognizing &&
+                    detectedBoxes.map((obj, idx) => {
+                      const box = obj.bbox;
+                      if (!box) return null;
+                      const color = obj.boxColor || "#2563EB";
+                      const active = selectedObjectWord === obj.word.toLowerCase();
+                      const labelInside = box.y1 < 0.08;
+                      const confLabel = obj.confidence ? ` ${Math.round(obj.confidence * 100)}%` : "";
+                      return (
+                        <Pressable
+                          key={`${obj.word}-${idx}`}
+                          onPress={() => {
+                            setSelectedObjectWord(obj.word.toLowerCase());
+                            void speakText(obj.word);
+                          }}
+                          style={[
+                            styles.bboxFrame,
+                            {
+                              left: `${box.x1 * 100}%`,
+                              top: `${box.y1 * 100}%`,
+                              width: `${Math.max(0.03, box.x2 - box.x1) * 100}%`,
+                              height: `${Math.max(0.03, box.y2 - box.y1) * 100}%`,
+                              borderColor: color,
+                              borderWidth: active ? 3 : 2,
+                              backgroundColor: active ? `${color}22` : "transparent",
+                            },
+                          ]}
+                        >
+                          <View
+                            style={[
+                              styles.bboxTag,
+                              {
+                                backgroundColor: color,
+                                top: labelInside ? 2 : -20,
+                              },
+                            ]}
+                          >
+                            <Text numberOfLines={1} style={styles.bboxTagText}>
+                              {obj.word}
+                              {confLabel}
+                            </Text>
+                          </View>
+                        </Pressable>
+                      );
+                    })}
+                  {recognizing ? (
+                    <View style={styles.previewOverlay}>
+                      <ActivityIndicator color="#FFFFFF" size="large" />
+                      <Text style={styles.previewOverlayText}>AI đang phân tích đồ vật...</Text>
+                    </View>
+                  ) : null}
+                </View>
+
+                {!recognizing && visionResult ? (
+                  <View style={styles.visionMetaRow}>
+                    <View style={styles.modelPill}>
+                      <Ionicons
+                        color={colors.primaryDark}
+                        name={visionResult.source === "YOLOV8_CUSTOM_ONNX" ? "scan-outline" : "sparkles"}
+                        size={13}
+                      />
+                      <Text style={styles.modelPillText}>
+                        {visionResult.modelName ||
+                          (visionResult.source === "YOLOV8_CUSTOM_ONNX"
+                            ? "YOLOv8n-TOEIC Custom (ONNX)"
+                            : "OpenAI Vision")}
+                        {detectedBoxes.length > 0 ? ` • ${detectedBoxes.length} khung` : ""}
+                      </Text>
+                    </View>
+                    {detectedBoxes.length > 0 ? (
+                      <Text style={styles.bboxHintText}>Chạm vào khung trên ảnh để nghe phát âm</Text>
+                    ) : null}
                   </View>
                 ) : null}
               </View>
@@ -1006,7 +1143,7 @@ export default function DictionaryScreen() {
 
           {visionResult ? (
             <>
-              {renderObjectCard(visionResult.primaryObject, true)}
+              {renderObjectCard(visionResult.primaryObject, true, "-main")}
 
               {visionResult.sceneDescriptionVi || visionResult.sceneDescriptionEn ? (
                 <SurfaceCard style={styles.sceneCard}>
@@ -1020,13 +1157,15 @@ export default function DictionaryScreen() {
                 </SurfaceCard>
               ) : null}
 
-              {visionResult.detectedObjects.length > 0 ? (
+              {distinctSecondaryObjects.length > 0 ? (
                 <SurfaceCard style={styles.networkCard}>
                   <Text style={styles.subSectionLabel}>
-                    ĐỒ VẬT KHÁC NHẬN DIỆN ĐƯỢC ({visionResult.detectedObjects.length})
+                    ĐỒ VẬT KHÁC NHẬN DIỆN ĐƯỢC ({distinctSecondaryObjects.length})
                   </Text>
                   <View style={{ gap: 8 }}>
-                    {visionResult.detectedObjects.map((obj) => renderObjectCard(obj, false))}
+                    {distinctSecondaryObjects.map((obj, idx) =>
+                      renderObjectCard(obj, false, `-${idx}`),
+                    )}
                   </View>
                 </SurfaceCard>
               ) : null}
@@ -1299,14 +1438,64 @@ const createStyles = (colors: LiquidThemeColors) =>
     collocationVi: { color: colors.textMuted, flex: 1, fontSize: 12.5 },
     cameraCard: { gap: 12 },
     cameraBtnRow: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+    previewOuter: { gap: 8, width: "100%" },
     previewWrap: {
+      alignSelf: "center",
+      backgroundColor: "#0F172A",
       borderRadius: radius.lg,
-      height: 220,
       overflow: "hidden",
       position: "relative",
-      width: "100%",
     },
     previewImg: { height: "100%", width: "100%" },
+    bboxFrame: {
+      borderRadius: 4,
+      position: "absolute",
+      zIndex: 5,
+    },
+    bboxTag: {
+      borderRadius: 4,
+      left: -2,
+      maxWidth: 160,
+      paddingHorizontal: 6,
+      paddingVertical: 2,
+      position: "absolute",
+    },
+    bboxTagText: {
+      color: "#FFFFFF",
+      fontSize: 10.5,
+      fontWeight: "800",
+    },
+    visionMetaRow: {
+      alignItems: "center",
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: 8,
+      justifyContent: "space-between",
+    },
+    modelPill: {
+      alignItems: "center",
+      backgroundColor: colors.primarySoft,
+      borderRadius: radius.pill,
+      flexDirection: "row",
+      gap: 5,
+      paddingHorizontal: 10,
+      paddingVertical: 4,
+    },
+    modelPillText: {
+      color: colors.primaryDark,
+      fontSize: 11.5,
+      fontWeight: "800",
+    },
+    bboxHintText: {
+      color: colors.textMuted,
+      fontSize: 11.5,
+      fontWeight: "600",
+    },
+    boxLegendDot: {
+      borderRadius: 999,
+      height: 10,
+      width: 10,
+    },
     previewOverlay: {
       alignItems: "center",
       backgroundColor: "rgba(15, 23, 42, 0.58)",

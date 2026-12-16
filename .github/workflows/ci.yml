@@ -56,4 +56,4 @@ jobs:
           test -f package.json
           npm ci
           npx tsc --noEmit
-          npx eslint src/components/user/QuestionMediaBlock.tsx src/pages/user/MistakeBankScreen.tsx src/pages/user/ArenaScreen.tsx src/pages/user/NotebookScreen.tsx src/pages/user/LessonScreen.tsx src/pages/user/ExamScreen.tsx src/pages/user/AttemptReviewScreen.tsx src/pages/user/PracticeAttemptReviewScreen.tsx src/pages/user/TestHubScreen.tsx src/pages/user/CardsScreen.tsx src/pages/user/ProfileScreen.tsx
+          npx eslint src/components/user/QuestionMediaBlock.tsx src/pages/user/MistakeBankScreen.tsx src/pages/user/ArenaScreen.tsx src/pages/user/NotebookScreen.tsx src/pages/user/LessonScreen.tsx src/pages/user/ExamScreen.tsx src/pages/user/AttemptReviewScreen.tsx src/pages/user/PracticeAttemptReviewScreen.tsx src/pages/user/TestHubScreen.tsx src/pages/user/CardsScreen.tsx src/pages/user/ProfileScreen.tsx src/pages/user/DictionaryScreen.tsx src/types/user-api.ts

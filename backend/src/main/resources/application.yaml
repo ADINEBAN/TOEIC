@@ -74,6 +74,9 @@ toeic:
   ffmpeg-bin: ${TOEIC_FFMPEG_BIN:}
   whisper-model: ${TOEIC_WHISPER_MODEL:tiny.en}
   video-chunk-seconds: ${TOEIC_VIDEO_CHUNK_SECONDS:480}
+  yolo:
+    model-path: ${TOEIC_YOLO_MODEL_PATH:}
+    conf-threshold: ${TOEIC_YOLO_CONF_THRESHOLD:0.25}
 
 google:
   oauth:

@@ -200,5 +200,57 @@ class SmartDictionaryControllerTest {
         assertNotNull(parsed.getPrimaryObject().getVocabularyId(), "Expected laptop enriched from seeded CEFR catalog");
         assertEquals(2, parsed.getDetectedObjects().size());
         assertEquals(2, parsed.getRelatedWords().size());
+
+        String sampleYoloOutputJson = """
+                {
+                  "status": "OK",
+                  "engine": "YOLOV8_ONNX",
+                  "modelName": "yolov8n_toeic_vocab.onnx",
+                  "imageWidth": 1280,
+                  "imageHeight": 720,
+                  "inferenceMs": 42,
+                  "detections": [
+                    {
+                      "classId": 1,
+                      "label": "laptop",
+                      "confidence": 0.942,
+                      "bbox": {"x1": 0.12, "y1": 0.2, "x2": 0.58, "y2": 0.85},
+                      "boxColor": "#2563EB"
+                    },
+                    {
+                      "classId": 2,
+                      "label": "keyboard",
+                      "confidence": 0.875,
+                      "bbox": {"x1": 0.61, "y1": 0.45, "x2": 0.92, "y2": 0.88},
+                      "boxColor": "#10B981"
+                    },
+                    {
+                      "classId": 30,
+                      "label": "cup",
+                      "confidence": 0.781,
+                      "bbox": {"x1": 0.78, "y1": 0.15, "x2": 0.91, "y2": 0.42},
+                      "boxColor": "#F59E0B"
+                    }
+                  ]
+                }
+                """;
+        var yoloParserMethod = SmartDictionaryService.class.getDeclaredMethod("parseYoloBridgeOutput", JsonNode.class);
+        yoloParserMethod.setAccessible(true);
+        ImageObjectRecognitionResponse yoloParsed = (ImageObjectRecognitionResponse) yoloParserMethod.invoke(
+                smartDictionaryService,
+                objectMapper.readTree(sampleYoloOutputJson)
+        );
+        assertEquals("YOLOV8_CUSTOM_ONNX", yoloParsed.getSource());
+        assertEquals("yolov8n_toeic_vocab.onnx", yoloParsed.getModelName());
+        assertEquals(1280, yoloParsed.getImageWidth());
+        assertEquals(720, yoloParsed.getImageHeight());
+        assertEquals("laptop", yoloParsed.getPrimaryObject().getWord());
+        assertNotNull(yoloParsed.getPrimaryObject().getBbox());
+        assertEquals(0.12, yoloParsed.getPrimaryObject().getBbox().getX1(), 0.0001);
+        assertEquals("#2563EB", yoloParsed.getPrimaryObject().getBoxColor());
+        assertEquals(2, yoloParsed.getDetectedObjects().size());
+        assertEquals("keyboard", yoloParsed.getDetectedObjects().get(0).getWord());
+        assertEquals("cup", yoloParsed.getDetectedObjects().get(1).getWord());
+        assertFalse(yoloParsed.getDetectedObjects().get(0).getMeaningVi().isBlank());
     }
 }

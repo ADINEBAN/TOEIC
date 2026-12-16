@@ -34,6 +34,7 @@ services:
       TOEIC_PYTHON_BIN: /opt/venv/bin/python3
       TOEIC_YTDLP_BIN: /opt/venv/bin/yt-dlp
       TOEIC_FFMPEG_BIN: /usr/bin/ffmpeg
+      TOEIC_YOLO_MODEL_PATH: ${TOEIC_YOLO_MODEL_PATH:-/app/data/models/yolov8n_toeic_vocab.onnx}
       SEPAY_API_KEY: ${SEPAY_API_KEY:-}
       SEPAY_BANK_CODE: ${SEPAY_BANK_CODE:-MBBank}
       SEPAY_ACCOUNT_NUMBER: ${SEPAY_ACCOUNT_NUMBER:-0782733887}

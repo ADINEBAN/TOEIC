@@ -1,0 +1,138 @@
+package org.example.backend.service;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.example.backend.dto.response.ImageObjectRecognitionResponse;
+import org.example.backend.entity.Vocabulary;
+import org.example.backend.entity.VocabularyTopic;
+import org.example.backend.repository.DictionaryCacheEntryRepository;
+import org.example.backend.repository.UserDictionaryHistoryRepository;
+import org.example.backend.repository.UserRepository;
+import org.example.backend.repository.VocabularyRepository;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Pageable;
+import org.springframework.mock.web.MockMultipartFile;
+
+import java.nio.file.Path;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class SmartDictionaryYoloServiceTest {
+
+    @Mock
+    private VocabularyRepository vocabularyRepository;
+    @Mock
+    private DictionaryCacheEntryRepository dictionaryCacheEntryRepository;
+    @Mock
+    private UserDictionaryHistoryRepository userDictionaryHistoryRepository;
+    @Mock
+    private UserRepository userRepository;
+
+    @Test
+    void recognizeObjectsFromImageUsesCustomYoloBoxesAndEnrichesToeicCatalog() throws Exception {
+        VocabularyTopic officeTopic = new VocabularyTopic();
+        officeTopic.setId(5L);
+        officeTopic.setName("Office & Tech");
+
+        Vocabulary laptopVocab = new Vocabulary();
+        laptopVocab.setId(101L);
+        laptopVocab.setWord("laptop");
+        laptopVocab.setIpa("/ˈlæp.tɒp/");
+        laptopVocab.setMeaningVi("máy tính xách tay (DB)");
+        laptopVocab.setDifficultyLevel("A2");
+        laptopVocab.setTopic(officeTopic);
+
+        Vocabulary printerVocab = new Vocabulary();
+        printerVocab.setId(102L);
+        printerVocab.setWord("printer");
+        printerVocab.setIpa("/ˈprɪn.tər/");
+        printerVocab.setMeaningVi("máy in văn phòng");
+        printerVocab.setDifficultyLevel("B1");
+        printerVocab.setTopic(officeTopic);
+
+        when(vocabularyRepository.findByWordInIgnoreCase(anyCollection()))
+                .thenReturn(List.of(laptopVocab));
+        when(vocabularyRepository.findSameTopicNeighbors(eq(5L), eq(101L), any(Pageable.class)))
+                .thenReturn(List.of(printerVocab));
+
+        ObjectMapper mapper = new ObjectMapper();
+        JsonNode mockYoloOutput = mapper.readTree("""
+                {
+                  "status": "OK",
+                  "engine": "YOLOV8_ONNX",
+                  "modelName": "yolov8n_toeic_vocab.onnx",
+                  "imageWidth": 1280,
+                  "imageHeight": 960,
+                  "inferenceMs": 36,
+                  "detections": [
+                    {
+                      "classId": 1,
+                      "label": "laptop",
+                      "confidence": 0.945,
+                      "bbox": {"x1": 0.10, "y1": 0.22, "x2": 0.56, "y2": 0.84},
+                      "boxColor": "#2563EB"
+                    },
+                    {
+                      "classId": 2,
+                      "label": "keyboard",
+                      "confidence": 0.861,
+                      "bbox": {"x1": 0.58, "y1": 0.51, "x2": 0.90, "y2": 0.88},
+                      "boxColor": "#10B981"
+                    },
+                    {
+                      "classId": 3,
+                      "label": "computer mouse",
+                      "confidence": 0.774,
+                      "bbox": {"x1": 0.91, "y1": 0.55, "x2": 0.98, "y2": 0.80},
+                      "boxColor": "#F59E0B"
+                    }
+                  ]
+                }
+                """);
+
+        SmartDictionaryService service = spy(new SmartDictionaryService(
+                vocabularyRepository,
+                dictionaryCacheEntryRepository,
+                userDictionaryHistoryRepository,
+                userRepository,
+                mapper
+        ));
+        doReturn(mockYoloOutput).when(service).executeYoloBridge(any(Path.class));
+
+        MockMultipartFile photo = new MockMultipartFile(
+                "file",
+                "workspace.jpg",
+                "image/jpeg",
+                new byte[]{1, 2, 3, 4}
+        );
+
+        ImageObjectRecognitionResponse res = service.recognizeObjectsFromImage(photo);
+        assertEquals("YOLOV8_CUSTOM_ONNX", res.getSource());
+        assertEquals("yolov8n_toeic_vocab.onnx", res.getModelName());
+        assertEquals(1280, res.getImageWidth());
+        assertEquals(960, res.getImageHeight());
+
+        assertNotNull(res.getPrimaryObject());
+        assertEquals("laptop", res.getPrimaryObject().getWord());
+        assertEquals(101L, res.getPrimaryObject().getVocabularyId());
+        assertEquals("#2563EB", res.getPrimaryObject().getBoxColor());
+        assertNotNull(res.getPrimaryObject().getBbox());
+        assertEquals(0.10, res.getPrimaryObject().getBbox().getX1(), 0.0001);
+
+        assertEquals(2, res.getDetectedObjects().size());
+        assertEquals("keyboard", res.getDetectedObjects().get(0).getWord());
+        assertEquals("bàn phím", res.getDetectedObjects().get(0).getMeaningVi());
+        assertEquals("mouse", res.getDetectedObjects().get(1).getWord());
+        assertEquals("chuột máy tính", res.getDetectedObjects().get(1).getMeaningVi());
+
+        assertEquals(1, res.getRelatedWords().size());
+        assertEquals("printer", res.getRelatedWords().get(0).getWord());
+    }
+}

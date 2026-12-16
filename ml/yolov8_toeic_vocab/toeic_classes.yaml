@@ -1,0 +1,119 @@
+# 56 Curated TOEIC Part 1 & Everyday Vocabulary Classes for Custom YOLOv8n Training
+# Maps model class ID (0..55) -> clean English vocabulary label used by Toeic Trainer
+# + corresponding Open Images V7 / COCO source class aliases for dataset assembly.
+
+nc: 56
+names:
+  0: person
+  1: laptop
+  2: keyboard
+  3: computer mouse
+  4: monitor
+  5: printer
+  6: desk
+  7: chair
+  8: book
+  9: notebook
+  10: pen
+  11: briefcase
+  12: backpack
+  13: clock
+  14: lamp
+  15: telephone
+  16: cell phone
+  17: camera
+  18: headphones
+  19: microphone
+  20: glasses
+  21: tie
+  22: suit
+  23: hat
+  24: helmet
+  25: watch
+  26: umbrella
+  27: shoe
+  28: handbag
+  29: suitcase
+  30: cup
+  31: coffee cup
+  32: bottle
+  33: bowl
+  34: plate
+  35: fork
+  36: knife
+  37: spoon
+  38: dining table
+  39: sofa
+  40: bed
+  41: refrigerator
+  42: microwave
+  43: oven
+  44: sink
+  45: potted plant
+  46: vase
+  47: whiteboard
+  48: scissors
+  49: car
+  50: bus
+  51: train
+  52: airplane
+  53: bicycle
+  54: truck
+  55: bench
+
+openimages_mapping:
+  Person: person
+  Laptop: laptop
+  Computer keyboard: keyboard
+  Computer mouse: computer mouse
+  Computer monitor: monitor
+  Printer: printer
+  Desk: desk
+  Chair: chair
+  Book: book
+  Pen: pen
+  Briefcase: briefcase
+  Backpack: backpack
+  Clock: clock
+  Lamp: lamp
+  Telephone: telephone
+  Mobile phone: cell phone
+  Camera: camera
+  Headphones: headphones
+  Microphone: microphone
+  Glasses: glasses
+  Tie: tie
+  Suit: suit
+  Hat: hat
+  Helmet: helmet
+  Watch: watch
+  Umbrella: umbrella
+  Footwear: shoe
+  Handbag: handbag
+  Suitcase: suitcase
+  Mug: cup
+  Coffee cup: coffee cup
+  Bottle: bottle
+  Bowl: bowl
+  Plate: plate
+  Fork: fork
+  Knife: knife
+  Spoon: spoon
+  Table: dining table
+  Couch: sofa
+  Bed: bed
+  Refrigerator: refrigerator
+  Microwave oven: microwave
+  Oven: oven
+  Sink: sink
+  Houseplant: potted plant
+  Vase: vase
+  Whiteboard: whiteboard
+  Scissors: scissors
+  Car: car
+  Bus: bus
+  Train: train
+  Airplane: airplane
+  Bicycle: bicycle
+  Truck: truck
+  Bench: bench

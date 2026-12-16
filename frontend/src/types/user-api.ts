@@ -1132,6 +1132,13 @@ export type DictionaryHistoryItem = {
   entry?: SemanticDictionaryData | null;
 };
 
+export type BoundingBoxData = {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+};
+
 export type DetectedObjectItem = {
   vocabularyId?: number | null;
   word: string;
@@ -1144,6 +1151,8 @@ export type DetectedObjectItem = {
   exampleTranslation?: string | null;
   category?: string | null;
   confidence?: number | null;
+  bbox?: BoundingBoxData | null;
+  boxColor?: string | null;
 };
 
 export type ImageObjectRecognitionData = {
@@ -1151,6 +1160,9 @@ export type ImageObjectRecognitionData = {
   sceneDescriptionEn?: string | null;
   sceneDescriptionVi?: string | null;
   source?: string | null;
+  modelName?: string | null;
+  imageWidth?: number | null;
+  imageHeight?: number | null;
   detectedObjects: DetectedObjectItem[];
   relatedWords: DictionarySemanticNode[];
 };

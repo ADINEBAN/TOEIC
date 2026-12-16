@@ -17,12 +17,26 @@ public class ImageObjectRecognitionResponse {
     private String sceneDescriptionEn;
     private String sceneDescriptionVi;
     private String source;
+    private String modelName;
+    private Integer imageWidth;
+    private Integer imageHeight;
 
     @Builder.Default
     private List<DetectedObjectItem> detectedObjects = new ArrayList<>();
 
     @Builder.Default
     private List<SemanticDictionaryResponse.SemanticNode> relatedWords = new ArrayList<>();
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class BoundingBox {
+        private double x1;
+        private double y1;
+        private double x2;
+        private double y2;
+    }
 
     @Data
     @Builder
@@ -40,5 +54,7 @@ public class ImageObjectRecognitionResponse {
         private String exampleTranslation;
         private String category;
         private Double confidence;
+        private BoundingBox bbox;
+        private String boxColor;
     }
 }

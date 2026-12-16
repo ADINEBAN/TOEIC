@@ -13,6 +13,7 @@ import okhttp3.Response;
 import org.example.backend.dto.response.DictionaryHistoryItemResponse;
 import org.example.backend.dto.response.FlashcardAiSuggestResponse;
 import org.example.backend.dto.response.ImageObjectRecognitionResponse;
+import org.example.backend.dto.response.ImageObjectRecognitionResponse.BoundingBox;
 import org.example.backend.dto.response.SemanticDictionaryResponse;
 import org.example.backend.dto.response.SemanticDictionaryResponse.CollocationEntry;
 import org.example.backend.dto.response.SemanticDictionaryResponse.ExampleEntry;
@@ -42,8 +43,13 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.List;
@@ -79,6 +85,18 @@ public class SmartDictionaryService {
 
     @Value("${openai.base-url:https://api.openai.com/v1/chat/completions}")
     private String openAiBaseUrl;
+
+    @Value("${toeic.python-bin:python}")
+    private String pythonBin = "python";
+
+    @Value("${toeic.storage-dir:./data}")
+    private String storageDir = "./data";
+
+    @Value("${toeic.yolo.model-path:}")
+    private String yoloModelPath = "";
+
+    @Value("${toeic.yolo.conf-threshold:0.25}")
+    private double yoloConfThreshold = 0.25;
 
     private final ConnectionPool sharedConnectionPool = new ConnectionPool(16, 2, TimeUnit.MINUTES);
 
@@ -351,12 +369,27 @@ public class SmartDictionaryService {
         if (!looksLikeImage) {
             throw new AppException(ErrorCode.INVALID_FILE_TYPE);
         }
-        if (isBlank(openAiApiKey)) {
-            throw new AppException(ErrorCode.IMAGE_RECOGNITION_CONFIG_MISSING);
-        }
 
         try {
             byte[] rawBytes = file.getBytes();
+            JsonNode yoloPayload = detectObjectsWithYolo(rawBytes, filename);
+            if (yoloPayload != null) {
+                String status = yoloPayload.path("status").asText("");
+                if ("OK".equalsIgnoreCase(status)
+                        && yoloPayload.path("detections").isArray()
+                        && !yoloPayload.path("detections").isEmpty()) {
+                    return parseYoloBridgeOutput(yoloPayload);
+                }
+                boolean modelPresent = !"MODEL_NOT_FOUND".equalsIgnoreCase(status);
+                if (modelPresent && isBlank(openAiApiKey)) {
+                    throw new AppException(ErrorCode.IMAGE_RECOGNITION_FAILED);
+                }
+            }
+
+            if (isBlank(openAiApiKey)) {
+                throw new AppException(ErrorCode.IMAGE_RECOGNITION_CONFIG_MISSING);
+            }
+
             String dataUri = prepareVisionDataUri(rawBytes, contentType);
             String rawJson = callOpenAiVision(dataUri);
             return parseAndEnrichRecognitionJson(rawJson);
@@ -1462,5 +1495,298 @@ public class SmartDictionaryService {
         if (s == null) return null;
         String t = s.trim();
         return t.isEmpty() ? null : t;
+    }
+
+    private JsonNode detectObjectsWithYolo(byte[] rawBytes, String originalFilename) {
+        String ext = ".jpg";
+        String lower = originalFilename == null ? "" : originalFilename.toLowerCase(Locale.ROOT);
+        if (lower.endsWith(".png")) ext = ".png";
+        else if (lower.endsWith(".webp")) ext = ".webp";
+
+        Path tempImage = null;
+        try {
+            tempImage = Files.createTempFile("toeic_yolo_", ext);
+            Files.write(tempImage, rawBytes);
+            return executeYoloBridge(tempImage);
+        } catch (Exception ex) {
+            logger.debug("YOLO bridge skipped: {}", ex.getMessage());
+            return null;
+        } finally {
+            if (tempImage != null) {
+                try {
+                    Files.deleteIfExists(tempImage);
+                } catch (IOException ignored) {}
+            }
+        }
+    }
+
+    protected JsonNode executeYoloBridge(Path imagePath) {
+        Path script = resolveYoloScriptPath("yolo_vocab_bridge.py");
+        if (script == null) {
+            return null;
+        }
+        try {
+            List<String> cmd = new ArrayList<>();
+            cmd.add(isBlank(pythonBin) ? "python" : pythonBin.trim());
+            cmd.add(script.toAbsolutePath().toString());
+            cmd.add(imagePath.toAbsolutePath().toString());
+            cmd.add("--conf");
+            cmd.add(String.valueOf(yoloConfThreshold > 0 ? yoloConfThreshold : 0.25));
+            cmd.add("--max-det");
+            cmd.add("8");
+            if (!isBlank(yoloModelPath)) {
+                cmd.add("--model");
+                cmd.add(yoloModelPath.trim());
+            }
+
+            ProcessBuilder pb = new ProcessBuilder(cmd);
+            pb.redirectErrorStream(false);
+            Process proc = pb.start();
+            String stdout = new String(proc.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+            boolean finished = proc.waitFor(30, TimeUnit.SECONDS);
+            if (!finished) {
+                proc.destroyForcibly();
+                return null;
+            }
+            if (!stdout.isBlank()) {
+                return objectMapper.readTree(stdout.trim());
+            }
+        } catch (Exception ex) {
+            logger.debug("YOLOv8 ONNX execution unavailable: {}", ex.getMessage());
+        }
+        return null;
+    }
+
+    private Path resolveYoloScriptPath(String scriptName) {
+        List<Path> candidates = List.of(
+                Paths.get("scripts", scriptName),
+                Paths.get("backend", "scripts", scriptName)
+        );
+        for (Path p : candidates) {
+            if (Files.isRegularFile(p)) {
+                return p;
+            }
+        }
+        try (InputStream in = getClass().getClassLoader().getResourceAsStream("scripts/" + scriptName)) {
+            if (in != null) {
+                String baseDir = isBlank(storageDir) ? "./data" : storageDir.trim();
+                Path dir = Paths.get(baseDir, "runtime_scripts").toAbsolutePath().normalize();
+                Files.createDirectories(dir);
+                Path target = dir.resolve(scriptName);
+                Files.write(target, in.readAllBytes());
+                return target;
+            }
+        } catch (IOException ignored) {}
+        return null;
+    }
+
+    protected ImageObjectRecognitionResponse parseYoloBridgeOutput(JsonNode yoloPayload) {
+        JsonNode dets = yoloPayload.path("detections");
+        if (!dets.isArray() || dets.isEmpty()) {
+            throw new AppException(ErrorCode.IMAGE_RECOGNITION_FAILED);
+        }
+
+        List<ImageObjectRecognitionResponse.DetectedObjectItem> items = new ArrayList<>();
+        Set<String> batchWords = new LinkedHashSet<>();
+
+        for (JsonNode det : dets) {
+            String rawLabel = textOrNull(det, "label");
+            if (isBlank(rawLabel)) continue;
+            String normalizedLabel = normalizeYoloVocabWord(rawLabel);
+            GlossaryEntry glossary = TOEIC_VISION_GLOSSARY.get(normalizedLabel.toLowerCase(Locale.ROOT));
+            if (glossary == null) {
+                glossary = TOEIC_VISION_GLOSSARY.get(rawLabel.trim().toLowerCase(Locale.ROOT));
+            }
+
+            JsonNode bboxNode = det.path("bbox");
+            BoundingBox bbox = null;
+            if (bboxNode.isObject() && bboxNode.has("x1") && bboxNode.has("y1")
+                    && bboxNode.has("x2") && bboxNode.has("y2")) {
+                bbox = BoundingBox.builder()
+                        .x1(clampUnit(bboxNode.path("x1").asDouble(0.0)))
+                        .y1(clampUnit(bboxNode.path("y1").asDouble(0.0)))
+                        .x2(clampUnit(bboxNode.path("x2").asDouble(1.0)))
+                        .y2(clampUnit(bboxNode.path("y2").asDouble(1.0)))
+                        .build();
+            }
+
+            String word = glossary != null ? glossary.word() : normalizedLabel;
+            ImageObjectRecognitionResponse.DetectedObjectItem item =
+                    ImageObjectRecognitionResponse.DetectedObjectItem.builder()
+                            .word(word)
+                            .ipa(glossary != null ? glossary.ipa() : "/" + word + "/")
+                            .partOfSpeech("noun")
+                            .cefrLevel(glossary != null ? glossary.cefr() : "B1")
+                            .meaningVi(glossary != null ? glossary.meaningVi() : word)
+                            .meaningEn(glossary != null ? glossary.meaningEn() : "Physical object detected in scene: " + word)
+                            .exampleSentence(glossary != null ? glossary.exampleEn() : "We can see a " + word + " in the workspace.")
+                            .exampleTranslation(glossary != null ? glossary.exampleVi() : "Có thể nhìn thấy " + word + " trong khung hình.")
+                            .category(glossary != null ? glossary.category() : "TOEIC Part 1 & Everyday")
+                            .confidence(det.path("confidence").isNumber() ? det.path("confidence").asDouble() : 0.8)
+                            .bbox(bbox)
+                            .boxColor(firstNonBlank(textOrNull(det, "boxColor"), defaultBoxColor(items.size())))
+                            .build();
+            items.add(item);
+            batchWords.add(word.toLowerCase(Locale.ROOT));
+        }
+
+        if (items.isEmpty()) {
+            throw new AppException(ErrorCode.IMAGE_RECOGNITION_FAILED);
+        }
+
+        Map<String, Vocabulary> catalogMap = loadCatalogMap(batchWords);
+        items.forEach(item -> applyCatalogInfo(item, catalogMap));
+
+        ImageObjectRecognitionResponse.DetectedObjectItem primary = items.get(0);
+        List<ImageObjectRecognitionResponse.DetectedObjectItem> secondary =
+                items.size() > 1 ? new ArrayList<>(items.subList(1, items.size())) : new ArrayList<>();
+
+        List<SemanticNode> relatedNodes = new ArrayList<>();
+        Set<String> seenRelated = new HashSet<>(batchWords);
+        Vocabulary primaryCatalog = catalogMap.get(primary.getWord().toLowerCase(Locale.ROOT));
+        if (primaryCatalog != null && primaryCatalog.getTopic() != null && primaryCatalog.getTopic().getId() != null) {
+            for (Vocabulary neighbor : vocabularyRepository.findSameTopicNeighbors(
+                    primaryCatalog.getTopic().getId(), primaryCatalog.getId(), PageRequest.of(0, 5))) {
+                if (neighbor.getWord() == null) continue;
+                String nw = neighbor.getWord().trim().toLowerCase(Locale.ROOT);
+                if (seenRelated.add(nw)) {
+                    relatedNodes.add(SemanticNode.builder()
+                            .vocabularyId(neighbor.getId())
+                            .word(neighbor.getWord())
+                            .ipa(neighbor.getIpa())
+                            .partOfSpeech(neighbor.getPartOfSpeech())
+                            .meaningVi(neighbor.getMeaningVi())
+                            .cefrLevel(neighbor.getDifficultyLevel())
+                            .relationType("RELATED")
+                            .relationLabel("Cùng chủ đề")
+                            .build());
+                }
+            }
+        }
+
+        List<String> distinctSummaries = new ArrayList<>();
+        Set<String> seenSummary = new LinkedHashSet<>();
+        for (ImageObjectRecognitionResponse.DetectedObjectItem item : items) {
+            if (seenSummary.add(item.getWord().toLowerCase(Locale.ROOT))) {
+                distinctSummaries.add(item.getWord() + " (" + item.getMeaningVi() + ")");
+            }
+        }
+
+        Integer imgW = yoloPayload.path("imageWidth").isInt() ? yoloPayload.path("imageWidth").asInt() : null;
+        Integer imgH = yoloPayload.path("imageHeight").isInt() ? yoloPayload.path("imageHeight").asInt() : null;
+        String modelName = firstNonBlank(textOrNull(yoloPayload, "modelName"), "YOLOv8n-TOEIC Custom (ONNX)");
+
+        return ImageObjectRecognitionResponse.builder()
+                .primaryObject(primary)
+                .detectedObjects(secondary)
+                .relatedWords(relatedNodes)
+                .sceneDescriptionEn("Detected " + items.size() + " object(s) using " + modelName + ": "
+                        + String.join(", ", seenSummary) + ".")
+                .sceneDescriptionVi("YOLOv8n đã khoanh " + items.size() + " khung nhận diện: "
+                        + String.join(", ", distinctSummaries) + ".")
+                .source("YOLOV8_CUSTOM_ONNX")
+                .modelName(modelName)
+                .imageWidth(imgW)
+                .imageHeight(imgH)
+                .build();
+    }
+
+    private double clampUnit(double value) {
+        return Math.max(0.0, Math.min(1.0, Math.round(value * 10000.0) / 10000.0));
+    }
+
+    private String defaultBoxColor(int idx) {
+        String[] palette = {"#2563EB", "#10B981", "#F59E0B", "#8B5CF6", "#EC4899", "#06B6D4"};
+        return palette[Math.abs(idx) % palette.length];
+    }
+
+    private String normalizeYoloVocabWord(String raw) {
+        String low = raw.trim().toLowerCase(Locale.ROOT);
+        if ("computer mouse".equals(low)) return "mouse";
+        if ("mobile phone".equals(low) || "cell phone".equals(low)) return "smartphone";
+        if ("couch".equals(low)) return "sofa";
+        if ("tv".equals(low)) return "monitor";
+        return low;
+    }
+
+    private record GlossaryEntry(
+            String word,
+            String ipa,
+            String cefr,
+            String category,
+            String meaningVi,
+            String meaningEn,
+            String exampleEn,
+            String exampleVi
+    ) {}
+
+    private static final Map<String, GlossaryEntry> TOEIC_VISION_GLOSSARY = buildToeicVisionGlossary();
+
+    private static Map<String, GlossaryEntry> buildToeicVisionGlossary() {
+        Map<String, GlossaryEntry> map = new HashMap<>();
+        List<GlossaryEntry> entries = List.of(
+                new GlossaryEntry("person", "/ˈpɜːrsən/", "A1", "People & Workplace", "người / nhân viên", "a human individual", "A person is reviewing documents at the desk.", "Một người đang xem tài liệu tại bàn làm việc."),
+                new GlossaryEntry("laptop", "/ˈlæptɒp/", "A2", "Office & Technology", "máy tính xách tay", "a portable computer", "She brought her laptop to the morning briefing.", "Cô ấy mang máy tính xách tay tới buổi họp sáng."),
+                new GlossaryEntry("keyboard", "/ˈkiːbɔːrd/", "A2", "Office & Technology", "bàn phím", "a set of keys for typing on a computer", "Please clean the wireless keyboard before leaving.", "Vui lòng lau sạch bàn phím không dây trước khi về."),
+                new GlossaryEntry("mouse", "/maʊs/", "A2", "Office & Technology", "chuột máy tính", "a handheld computer pointing device", "Move the cursor using the optical mouse.", "Di chuyển con trỏ bằng chuột quang."),
+                new GlossaryEntry("monitor", "/ˈmɒnɪtər/", "B1", "Office & Technology", "màn hình máy tính", "a display screen connected to a computer", "The analyst uses a dual monitor setup for spreadsheets.", "Chuyên viên phân tích dùng hai màn hình để xem bảng tính."),
+                new GlossaryEntry("printer", "/ˈprɪntər/", "B1", "Office & Technology", "máy in", "a machine that prints text or images onto paper", "The network printer on the second floor needs paper.", "Máy in mạng ở tầng hai đang cần thêm giấy."),
+                new GlossaryEntry("desk", "/desk/", "A1", "Office Furniture", "bàn làm việc", "a table with a flat surface for office work", "Leave the signed contract on my desk.", "Hãy để bản hợp đồng đã ký trên bàn làm việc của tôi."),
+                new GlossaryEntry("chair", "/tʃer/", "A1", "Office Furniture", "ghế ngồi", "a separate seat for one person", "Several chairs are arranged around the conference table.", "Nhiều chiếc ghế được xếp quanh bàn họp."),
+                new GlossaryEntry("book", "/bʊk/", "A1", "Study & Documents", "quyển sách", "a bound set of printed pages", "The training handbook sits next to the reference book.", "Sổ tay đào tạo nằm cạnh quyển sách tham khảo."),
+                new GlossaryEntry("notebook", "/ˈnoʊtbʊk/", "A2", "Study & Documents", "sổ tay ghi chép", "a small book of blank or ruled pages for writing notes", "He jotted down the action items in his notebook.", "Anh ấy ghi nhanh các đầu việc vào sổ tay."),
+                new GlossaryEntry("pen", "/pen/", "A1", "Study & Documents", "bút mực / bút bi", "an instrument for writing with ink", "Could you lend me a pen to sign the receipt?", "Bạn cho tôi mượn cây bút để ký biên lai nhé?"),
+                new GlossaryEntry("briefcase", "/ˈbriːfkeɪs/", "B1", "Office & Business", "cặp táp công sở", "a flat rectangular bag for carrying business documents", "The consultant carried a leather briefcase into the lobby.", "Chuyên gia tư vấn xách cặp da bước vào sảnh."),
+                new GlossaryEntry("backpack", "/ˈbækpæk/", "A2", "Travel & Commute", "ba lô", "a bag carried on the back with shoulder straps", "Her backpack holds a charger and travel itinerary.", "Ba lô của cô ấy đựng sạc và lịch trình di chuyển."),
+                new GlossaryEntry("clock", "/klɒk/", "A1", "Office & Daily Life", "đồng hồ treo tường", "a device for measuring and showing time", "The wall clock shows it is nearly noon.", "Đồng hồ treo tường chỉ sắp đến trưa."),
+                new GlossaryEntry("lamp", "/læmp/", "A2", "Office Furniture", "đèn bàn / đèn chiếu sáng", "a device for giving light", "Turn on the desk lamp while reading fine print.", "Hãy bật đèn bàn khi đọc chữ nhỏ."),
+                new GlossaryEntry("telephone", "/ˈtelɪfoʊn/", "A2", "Office & Technology", "điện thoại bàn", "a system or device for transmitting voice over distance", "The receptionist answered the office telephone promptly.", "Lễ tân nhấc điện thoại văn phòng ngay lập tức."),
+                new GlossaryEntry("smartphone", "/ˈsmɑːrtfoʊn/", "A2", "Office & Technology", "điện thoại thông minh", "a mobile phone with computing and internet features", "Scan the QR code with your smartphone camera.", "Quét mã QR bằng camera điện thoại thông minh."),
+                new GlossaryEntry("camera", "/ˈkæmərə/", "A2", "Technology & Media", "máy ảnh", "a device for recording visual images", "Inspectors carry a digital camera during site audits.", "Thanh tra viên mang theo máy ảnh số khi kiểm tra hiện trường."),
+                new GlossaryEntry("headphones", "/ˈhedfoʊnz/", "B1", "Technology & Media", "tai nghe chụp tai", "a pair of earphones joined by a band over the head", "Wearing headphones helps focus during listening practice.", "Đeo tai nghe giúp tập trung khi luyện nghe."),
+                new GlossaryEntry("microphone", "/ˈmaɪkrəfoʊn/", "B1", "Conference & Media", "micro / ống nói", "an instrument converting sound waves into electrical signals", "Please test the microphone before the keynote starts.", "Vui lòng thử micro trước khi bài phát biểu bắt đầu."),
+                new GlossaryEntry("glasses", "/ˈɡlæsɪz/", "A2", "Personal Items", "kính đeo mắt", "frames bearing lenses worn in front of the eyes", "She adjusted her glasses before reading the report.", "Cô ấy chỉnh lại kính trước khi đọc báo cáo."),
+                new GlossaryEntry("tie", "/taɪ/", "A2", "Business Attire", "cà vạt", "a strip of fabric worn around the neck under a collar", "Attendees were asked to wear a suit and tie.", "Người tham dự được yêu cầu mặc vest và thắt cà vạt."),
+                new GlossaryEntry("suit", "/suːt/", "B1", "Business Attire", "bộ vest công sở", "a set of outer clothes made of the same fabric", "He wore a navy suit to the client presentation.", "Anh ấy mặc bộ vest xanh navy đến buổi thuyết trình."),
+                new GlossaryEntry("hat", "/hæt/", "A1", "Apparel", "mũ / nón", "a shaped covering for the head", "Visitors wear protective headwear outdoors.", "Khách tham quan đội mũ khi đi ngoài trời."),
+                new GlossaryEntry("helmet", "/ˈhelmɪt/", "B1", "Safety & Industry", "mũ bảo hộ / mũ bảo hiểm", "a hard protective head covering worn at construction sites", "Every engineer must wear a safety helmet in the plant.", "Mọi kỹ sư đều phải đội mũ bảo hộ trong nhà máy."),
+                new GlossaryEntry("watch", "/wɒtʃ/", "A2", "Personal Items", "đồng hồ đeo tay", "a small timepiece worn on the wrist", "He checked his watch between interviews.", "Anh ấy xem đồng hồ đeo tay giữa các buổi phỏng vấn."),
+                new GlossaryEntry("umbrella", "/ʌmˈbrelə/", "A2", "Everyday & Weather", "cây dù / ô", "a folding canopy used for protection against rain", "Passengers carried umbrellas across the plaza.", "Hành khách che ô đi qua quảng trường."),
+                new GlossaryEntry("shoe", "/ʃuː/", "A1", "Apparel", "giày", "a covering for the foot", "Polished leather shoes match formal office wear.", "Giày da đánh bóng hợp với trang phục công sở."),
+                new GlossaryEntry("handbag", "/ˈhændbæɡ/", "B1", "Personal Items", "túi xách tay", "a small bag used to carry personal belongings", "Please keep your handbag beside your seat.", "Vui lòng để túi xách cạnh chỗ ngồi của bạn."),
+                new GlossaryEntry("suitcase", "/ˈsuːtkeɪs/", "B1", "Travel & Business", "vali du lịch / công tác", "a case with a handle for carrying clothes when traveling", "Her suitcase was tagged at the airport counter.", "Vali của cô ấy được dán thẻ ở quầy sân bay."),
+                new GlossaryEntry("cup", "/kʌp/", "A1", "Breakroom & Dining", "cốc / tách", "a small open container for drinking", "Pour hot tea carefully into the ceramic cup.", "Rót trà nóng cẩn thận vào chiếc tách sứ."),
+                new GlossaryEntry("coffee cup", "/ˈkɒfi kʌp/", "A2", "Breakroom & Dining", "cốc cà phê", "a cup designed for serving coffee", "A coffee cup rests beside the open agenda.", "Một cốc cà phê đặt cạnh lịch họp đang mở."),
+                new GlossaryEntry("bottle", "/ˈbɒtəl/", "A1", "Breakroom & Dining", "chai nước", "a narrow-necked container for liquids", "Complimentary water bottles are provided in the seminar room.", "Nước đóng chai miễn phí được chuẩn bị sẵn trong phòng hội thảo."),
+                new GlossaryEntry("bowl", "/boʊl/", "A2", "Dining", "cái tô / bát", "a round deep dish used for food", "The salad bowl is placed at the center of the table.", "Tô salad được đặt ở giữa bàn."),
+                new GlossaryEntry("plate", "/pleɪt/", "A2", "Dining", "cái đĩa", "a flat dish from which food is eaten", "Waiters stacked clean plates near the buffet.", "Nhân viên phục vụ xếp đĩa sạch cạnh quầy buffet."),
+                new GlossaryEntry("fork", "/fɔːrk/", "A2", "Dining", "cái nĩa", "an implement with prongs used for eating", "Place the fork to the left of the plate.", "Đặt chiếc nĩa ở bên trái cái đĩa."),
+                new GlossaryEntry("knife", "/naɪf/", "A2", "Dining", "con dao", "a cutting tool with a blade fixed in a handle", "The butter knife was set next to the bread basket.", "Dao phết bơ được đặt cạnh giỏ bánh mì."),
+                new GlossaryEntry("spoon", "/spuːn/", "A2", "Dining", "cái thìa / muỗng", "an oval-bowled utensil for stirring or eating soup", "Use the small spoon for stirring coffee.", "Dùng thìa nhỏ để khuấy cà phê."),
+                new GlossaryEntry("dining table", "/ˈdaɪnɪŋ ˈteɪbəl/", "A2", "Furniture", "bàn ăn / bàn họp", "a table used for meals or group meetings", "Colleagues gathered around the wooden table after the workshop.", "Đồng nghiệp quây quần quanh chiếc bàn gỗ sau hội thảo."),
+                new GlossaryEntry("sofa", "/ˈsoʊfə/", "A2", "Lounge & Lobby", "ghế sô-pha", "a long upholstered seat with back and arms", "Guests waited on the leather sofa in reception.", "Khách ngồi đợi trên ghế sô-pha da tại quầy lễ tân."),
+                new GlossaryEntry("bed", "/bed/", "A1", "Hotel & Hospitality", "giường", "a piece of furniture for sleep or rest", "The hotel room features a king-size bed and balcony.", "Phòng khách sạn có giường cỡ lớn và ban công."),
+                new GlossaryEntry("refrigerator", "/rɪˈfrɪdʒəreɪtər/", "B1", "Kitchen & Appliance", "tủ lạnh", "an appliance keeping food cold", "Store fresh dairy inside the breakroom refrigerator.", "Bảo quản sữa tươi trong tủ lạnh phòng nghỉ."),
+                new GlossaryEntry("microwave", "/ˈmaɪkrəweɪv/", "B1", "Kitchen & Appliance", "lò vi sóng", "an electric oven using electromagnetic waves to heat food", "Employees heat lunch using the office microwave.", "Nhân viên hâm bữa trưa bằng lò vi sóng văn phòng."),
+                new GlossaryEntry("oven", "/ˈʌvən/", "A2", "Kitchen & Appliance", "lò nướng", "an enclosed compartment for baking or roasting", "Fresh pastries came straight out of the bakery oven.", "Bánh nướng mới ra lò từ lò nướng tiệm bánh."),
+                new GlossaryEntry("sink", "/sɪŋk/", "B1", "Kitchen & Facility", "bồn rửa", "a fixed basin with water supply and drain", "Please rinse mugs at the pantry sink.", "Vui lòng tráng cốc tại bồn rửa khu pantry."),
+                new GlossaryEntry("potted plant", "/ˈpɒtɪd plænt/", "B1", "Office Decor", "cây cảnh trong chậu", "an indoor plant grown in a container", "Green potted plants brighten the open-plan office.", "Cây cảnh trồng chậu làm sáng không gian văn phòng mở."),
+                new GlossaryEntry("vase", "/veɪs/", "B1", "Decor & Hospitality", "bình hoa", "a decorative container holding cut flowers", "A glass vase of flowers greets visitors at reception.", "Một bình hoa thủy tinh đón khách ở quầy lễ tân."),
+                new GlossaryEntry("whiteboard", "/ˈwaɪtbɔːrd/", "B1", "Office & Training", "bảng trắng", "a wipeable white board used for presentations", "The project timeline was sketched on the whiteboard.", "Tiến độ dự án được phác thảo trên bảng trắng."),
+                new GlossaryEntry("scissors", "/ˈsɪzərz/", "B1", "Office Supplies", "cái kéo", "a cutting instrument with two pivoted blades", "Keep the packaging scissors in the supply drawer.", "Cất kéo cắt bao bì trong ngăn tủ văn phòng phẩm."),
+                new GlossaryEntry("car", "/kɑːr/", "A1", "Transport & TOEIC Part 1", "xe ô tô", "a four-wheeled motor vehicle", "Several cars are parked along the office boulevard.", "Nhiều xe ô tô đang đỗ dọc đại lộ văn phòng."),
+                new GlossaryEntry("bus", "/bʌs/", "A1", "Transport & Commute", "xe buýt", "a large public road vehicle carrying passengers", "The shuttle bus departs every fifteen minutes.", "Xe buýt trung chuyển khởi hành mỗi 15 phút."),
+                new GlossaryEntry("train", "/treɪn/", "A2", "Transport & Travel", "tàu hỏa / tàu điện", "a series of connected railway carriages", "Commuters boarded the express train at platform two.", "Hành khách lên chuyến tàu tốc hành tại sân ga số hai."),
+                new GlossaryEntry("airplane", "/ˈerpleɪn/", "A2", "Travel & Aviation", "máy bay", "a powered flying vehicle with wings", "The airplane is taxiing toward the international terminal.", "Máy bay đang lăn bánh về phía nhà ga quốc tế."),
+                new GlossaryEntry("bicycle", "/ˈbaɪsɪkəl/", "A2", "Transport & Outdoors", "xe đạp", "a two-wheeled vehicle powered by pedals", "Bikes are parked neatly near the bicycle rack.", "Xe đạp được xếp gọn gần giá để xe."),
+                new GlossaryEntry("truck", "/trʌk/", "B1", "Logistics & Warehouse", "xe tải", "a large motor vehicle for transporting cargo", "Workers are unloading crates from a delivery truck.", "Công nhân đang dỡ kiện hàng từ xe tải giao hàng."),
+                new GlossaryEntry("bench", "/bentʃ/", "B1", "Outdoors & Park", "ghế dài công viên", "a long seat for several people, typically made of wood or metal", "Tourists are resting on a wooden bench near the fountain.", "Du khách đang nghỉ trên ghế dài bằng gỗ gần đài phun nước.")
+        );
+        for (GlossaryEntry e : entries) {
+            map.put(e.word().toLowerCase(Locale.ROOT), e);
+        }
+        map.put("cell phone", map.get("smartphone"));
+        map.put("computer mouse", map.get("mouse"));
+        return Collections.unmodifiableMap(map);
     }
 }
