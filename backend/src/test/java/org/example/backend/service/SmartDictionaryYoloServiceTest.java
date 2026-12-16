@@ -144,4 +144,112 @@ class SmartDictionaryYoloServiceTest {
         assertEquals(1, res.getRelatedWords().size());
         assertEquals("printer", res.getRelatedWords().get(0).getWord());
     }
+
+    @Test
+    void hybridPipelineDropsOverlappingGhostBoxAndRefinesWithOpenAiKeepingYoloBoxes() throws Exception {
+        when(vocabularyRepository.findByWordInIgnoreCase(anyCollection())).thenReturn(List.of());
+
+        ObjectMapper mapper = new ObjectMapper();
+        JsonNode mockYoloOutput = mapper.readTree("""
+                {
+                  "status": "OK",
+                  "engine": "YOLOV8_ONNX",
+                  "modelName": "yolov8n_toeic_vocab.onnx",
+                  "imageWidth": 1000,
+                  "imageHeight": 600,
+                  "detections": [
+                    {
+                      "classId": 14,
+                      "label": "bird",
+                      "confidence": 0.83,
+                      "bbox": {"x1": 0.20, "y1": 0.40, "x2": 0.45, "y2": 0.72},
+                      "boxColor": "#2563EB"
+                    },
+                    {
+                      "classId": 88,
+                      "label": "flag",
+                      "confidence": 0.27,
+                      "bbox": {"x1": 0.21, "y1": 0.41, "x2": 0.44, "y2": 0.71},
+                      "boxColor": "#8B5CF6"
+                    },
+                    {
+                      "classId": 55,
+                      "label": "tree",
+                      "confidence": 0.53,
+                      "bbox": {"x1": 0.60, "y1": 0.08, "x2": 0.88, "y2": 0.96},
+                      "boxColor": "#10B981"
+                    }
+                  ]
+                }
+                """);
+
+        String mockOpenAiRefinedJson = """
+                {
+                  "refinedBoxes": [
+                    {
+                      "boxIndex": 0,
+                      "keep": true,
+                      "isPrimary": true,
+                      "word": "eagle",
+                      "ipa": "/ˈiː.ɡəl/",
+                      "partOfSpeech": "noun",
+                      "cefrLevel": "B1",
+                      "meaningVi": "đại bàng",
+                      "meaningEn": "a large bird of prey with broad wings",
+                      "exampleSentence": "A bald eagle soared above the misty pine forest.",
+                      "exampleTranslation": "Một con đại bàng đầu trắng sải cánh trên khu rừng thông mù sương.",
+                      "category": "Nature & Wildlife",
+                      "confidence": 0.94
+                    },
+                    {
+                      "boxIndex": 1,
+                      "keep": true,
+                      "isPrimary": false,
+                      "word": "pine tree",
+                      "ipa": "/paɪn triː/",
+                      "partOfSpeech": "noun",
+                      "cefrLevel": "A2",
+                      "meaningVi": "cây thông",
+                      "meaningEn": "an evergreen tree with needle-shaped leaves",
+                      "exampleSentence": "Tall pine trees stood through the morning fog.",
+                      "exampleTranslation": "Những cây thông cao vươn lên giữa màn sương sớm.",
+                      "category": "Nature",
+                      "confidence": 0.89
+                    }
+                  ],
+                  "missedObjects": [],
+                  "sceneDescriptionEn": "An eagle flies across a misty evergreen mountain forest.",
+                  "sceneDescriptionVi": "Một con đại bàng đang sải cánh bay qua khu rừng thông mù sương.",
+                  "relatedWords": [
+                    {"word": "wing", "meaningVi": "đôi cánh", "partOfSpeech": "noun"},
+                    {"word": "mist", "meaningVi": "sương mù", "partOfSpeech": "noun"}
+                  ]
+                }
+                """;
+
+        SmartDictionaryService service = spy(new SmartDictionaryService(
+                vocabularyRepository,
+                dictionaryCacheEntryRepository,
+                userDictionaryHistoryRepository,
+                userRepository,
+                mapper
+        ));
+        org.springframework.test.util.ReflectionTestUtils.setField(service, "openAiApiKey", "sk-test-key");
+        doReturn(mockYoloOutput).when(service).executeYoloBridge(any(Path.class));
+        doReturn(mockOpenAiRefinedJson).when(service).callOpenAiVisionRefineYoloBoxes(anyString(), anyList());
+
+        MockMultipartFile photo = new MockMultipartFile("file", "eagle.jpg", "image/jpeg", new byte[]{1, 2, 3, 4});
+        ImageObjectRecognitionResponse res = service.recognizeObjectsFromImage(photo);
+
+        assertEquals("YOLOV8_CUSTOM_ONNX", res.getSource());
+        assertEquals("yolov8n_toeic_vocab.onnx", res.getModelName());
+        assertNotNull(res.getPrimaryObject());
+        assertEquals("eagle", res.getPrimaryObject().getWord());
+        assertEquals("đại bàng", res.getPrimaryObject().getMeaningVi());
+        assertEquals(0.20, res.getPrimaryObject().getBbox().getX1(), 0.0001);
+        assertEquals(1, res.getDetectedObjects().size());
+        assertEquals("pine tree", res.getDetectedObjects().get(0).getWord());
+        assertEquals(0.60, res.getDetectedObjects().get(0).getBbox().getX1(), 0.0001);
+        assertEquals(2, res.getRelatedWords().size());
+    }
 }

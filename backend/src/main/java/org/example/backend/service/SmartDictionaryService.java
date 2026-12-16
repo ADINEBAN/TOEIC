@@ -385,14 +385,27 @@ public class SmartDictionaryService {
         try {
             byte[] rawBytes = file.getBytes();
             JsonNode yoloPayload = detectObjectsWithYolo(rawBytes, filename);
+            String detectedModelName = null;
             if (yoloPayload != null) {
                 String status = yoloPayload.path("status").asText("");
+                boolean modelPresent = !"MODEL_NOT_FOUND".equalsIgnoreCase(status);
+                if (modelPresent) {
+                    detectedModelName = firstNonBlank(textOrNull(yoloPayload, "modelName"), "yolov8n_toeic_vocab.onnx");
+                }
                 if ("OK".equalsIgnoreCase(status)
                         && yoloPayload.path("detections").isArray()
                         && !yoloPayload.path("detections").isEmpty()) {
-                    return parseYoloBridgeOutput(yoloPayload);
+                    ImageObjectRecognitionResponse yoloRes = parseYoloBridgeOutput(yoloPayload);
+                    if (!isBlank(openAiApiKey)) {
+                        ImageObjectRecognitionResponse hybridRes = tryRefineYoloWithOpenAiVision(
+                                rawBytes, contentType, yoloRes
+                        );
+                        if (hybridRes != null) {
+                            return hybridRes;
+                        }
+                    }
+                    return yoloRes;
                 }
-                boolean modelPresent = !"MODEL_NOT_FOUND".equalsIgnoreCase(status);
                 if (modelPresent && isBlank(openAiApiKey)) {
                     throw new AppException(ErrorCode.IMAGE_RECOGNITION_FAILED);
                 }
@@ -404,7 +417,12 @@ public class SmartDictionaryService {
 
             String dataUri = prepareVisionDataUri(rawBytes, contentType);
             String rawJson = callOpenAiVision(dataUri);
-            return parseAndEnrichRecognitionJson(rawJson);
+            ImageObjectRecognitionResponse visionRes = parseAndEnrichRecognitionJson(rawJson);
+            if (!isBlank(detectedModelName)) {
+                visionRes.setModelName(detectedModelName);
+                visionRes.setSource("YOLOV8_CUSTOM_ONNX");
+            }
+            return visionRes;
         } catch (AppException ex) {
             throw ex;
         } catch (Exception ex) {
@@ -682,20 +700,27 @@ public class SmartDictionaryService {
                     "word": "concise English noun in singular form",
                     "ipa": "/IPA/",
                     "partOfSpeech": "noun",
+                    "cefrLevel": "A1/A2/B1/B2",
                     "meaningVi": "natural Vietnamese meaning",
                     "meaningEn": "short English definition",
                     "exampleSentence": "practical natural sentence using the word",
                     "exampleTranslation": "Vietnamese translation of the example",
-                    "category": "e.g. Office / Technology / Kitchen / Everyday",
-                    "confidence": 0.95
+                    "category": "e.g. Office / Technology / Nature / Kitchen / Everyday",
+                    "confidence": 0.95,
+                    "bbox": {"x1": 0.15, "y1": 0.18, "x2": 0.72, "y2": 0.82}
                   },
                   "detectedObjects": [
                     {
-                      "word": "other visible object (up to 5 items)",
+                      "word": "other clearly visible object (up to 4 items)",
                       "ipa": "/IPA/",
                       "partOfSpeech": "noun",
+                      "cefrLevel": "A1/A2/B1",
                       "meaningVi": "Vietnamese meaning",
-                      "confidence": 0.88
+                      "meaningEn": "short English definition",
+                      "exampleSentence": "short natural English sentence",
+                      "exampleTranslation": "Vietnamese translation",
+                      "confidence": 0.88,
+                      "bbox": {"x1": 0.05, "y1": 0.10, "x2": 0.40, "y2": 0.65}
                     }
                   ],
                   "sceneDescriptionEn": "one short English sentence describing the scene",
@@ -704,12 +729,13 @@ public class SmartDictionaryService {
                     {"word": "related word", "meaningVi": "Vietnamese meaning", "partOfSpeech": "noun/verb/adj"}
                   ]
                 }
+                Normalized bbox coordinates x1,y1,x2,y2 must be in [0,1] tightly enclosing each object.
                 """;
 
         Map<String, Object> payload = Map.of(
                 "model", isBlank(openAiModel) ? "gpt-4o-mini" : openAiModel.trim(),
                 "temperature", 0.15,
-                "max_tokens", 700,
+                "max_tokens", 900,
                 "response_format", Map.of("type", "json_object"),
                 "messages", List.of(Map.of(
                         "role", "user",
@@ -720,6 +746,293 @@ public class SmartDictionaryService {
                 ))
         );
         return executeOpenAiRequest(visionHttpClient, endpoint, payload);
+    }
+
+    protected String callOpenAiVisionRefineYoloBoxes(
+            String imageDataUri,
+            List<ImageObjectRecognitionResponse.DetectedObjectItem> yoloBoxes
+    ) throws Exception {
+        String endpoint = isBlank(openAiBaseUrl) ? "https://api.openai.com/v1/chat/completions" : openAiBaseUrl.trim();
+        StringBuilder boxSpec = new StringBuilder();
+        for (int i = 0; i < yoloBoxes.size(); i++) {
+            var item = yoloBoxes.get(i);
+            BoundingBox b = item.getBbox();
+            String coords = b != null
+                    ? String.format(Locale.ROOT, "[%.3f, %.3f, %.3f, %.3f]", b.getX1(), b.getY1(), b.getX2(), b.getY2())
+                    : "[0, 0, 1, 1]";
+            boxSpec.append(String.format(
+                    Locale.ROOT,
+                    "boxIndex=%d | yoloLabel=\"%s\" | conf=%.2f | bbox(x1,y1,x2,y2)=%s%n",
+                    i, item.getWord(), item.getConfidence() != null ? item.getConfidence() : 0.75, coords
+            ));
+        }
+
+        String instruction = """
+                You are a precision English-Vietnamese TOEIC Vision Vocabulary Refiner paired with a YOLOv8n detector.
+                The YOLOv8n model detected the following bounding boxes (normalized 0..1 coordinates [x1,y1,x2,y2]):
+                """ + boxSpec + """
+                Look carefully at the actual image and each detected box:
+                1. For EVERY boxIndex (0..N-1), verify what is ACTUALLY inside that box in the photo:
+                   - If the YOLO label is wrong or too vague (e.g. "flag" on a bird, or "bird" when it's clearly an "eagle", or "person" on a statue), replace "word" with the exact natural English singular noun/short phrase.
+                   - Set "keep": false if the box is a false positive, empty background, or a duplicate overlapping box covering the same object as a better box.
+                   - Mark exactly ONE best main subject as "isPrimary": true.
+                2. If YOLO missed an obvious prominent foreground object not covered by any kept box, you may include up to 2 items in "missedObjects" with tight normalized bbox [x1,y1,x2,y2]. Otherwise keep "missedObjects": [].
+                3. Provide crisp, natural Vietnamese meanings, accurate IPA, CEFR level (A1-C1), and realistic contextual English + Vietnamese example sentences matching this exact photo.
+                Return ONLY strict JSON:
+                {
+                  "refinedBoxes": [
+                    {
+                      "boxIndex": 0,
+                      "keep": true,
+                      "isPrimary": true,
+                      "word": "eagle",
+                      "ipa": "/ˈiː.ɡəl/",
+                      "partOfSpeech": "noun",
+                      "cefrLevel": "B1",
+                      "meaningVi": "đại bàng",
+                      "meaningEn": "a large bird of prey with broad wings",
+                      "exampleSentence": "An eagle soared smoothly above the misty pine forest.",
+                      "exampleTranslation": "Một con đại bàng sải cánh lướt qua khu rừng thông mù sương.",
+                      "category": "Nature & Wildlife",
+                      "confidence": 0.94
+                    }
+                  ],
+                  "missedObjects": [],
+                  "sceneDescriptionEn": "one vivid English sentence describing the photo",
+                  "sceneDescriptionVi": "một câu tiếng Việt tự nhiên mô tả khung cảnh trong ảnh",
+                  "relatedWords": [
+                    {"word": "wing", "meaningVi": "đôi cánh", "partOfSpeech": "noun"}
+                  ]
+                }
+                """;
+
+        Map<String, Object> payload = Map.of(
+                "model", isBlank(openAiModel) ? "gpt-4o-mini" : openAiModel.trim(),
+                "temperature", 0.15,
+                "max_tokens", 1100,
+                "response_format", Map.of("type", "json_object"),
+                "messages", List.of(Map.of(
+                        "role", "user",
+                        "content", List.of(
+                                Map.of("type", "text", "text", instruction),
+                                Map.of("type", "image_url", "image_url", Map.of("url", imageDataUri))
+                        )
+                ))
+        );
+        return executeOpenAiRequest(visionHttpClient, endpoint, payload);
+    }
+
+    protected ImageObjectRecognitionResponse tryRefineYoloWithOpenAiVision(
+            byte[] rawBytes,
+            String contentType,
+            ImageObjectRecognitionResponse yoloRes
+    ) {
+        try {
+            List<ImageObjectRecognitionResponse.DetectedObjectItem> yoloBoxes = new ArrayList<>();
+            if (yoloRes.getPrimaryObject() != null) yoloBoxes.add(yoloRes.getPrimaryObject());
+            if (yoloRes.getDetectedObjects() != null) yoloBoxes.addAll(yoloRes.getDetectedObjects());
+            if (yoloBoxes.isEmpty()) return null;
+
+            String dataUri = prepareVisionDataUri(rawBytes, contentType);
+            String rawJson = callOpenAiVisionRefineYoloBoxes(dataUri, yoloBoxes);
+            return mergeYoloWithOpenAiRefinement(yoloRes, yoloBoxes, rawJson);
+        } catch (Exception ex) {
+            logger.debug("GPT-4o-mini hybrid refinement skipped, keeping pure YOLOv8n result: {}", ex.getMessage());
+            return null;
+        }
+    }
+
+    protected ImageObjectRecognitionResponse mergeYoloWithOpenAiRefinement(
+            ImageObjectRecognitionResponse yoloRes,
+            List<ImageObjectRecognitionResponse.DetectedObjectItem> yoloBoxes,
+            String rawJson
+    ) throws Exception {
+        JsonNode root = objectMapper.readTree(rawJson);
+        List<ImageObjectRecognitionResponse.DetectedObjectItem> merged = new ArrayList<>();
+        ImageObjectRecognitionResponse.DetectedObjectItem chosenPrimary = null;
+
+        JsonNode refinedArr = root.path("refinedBoxes");
+        if (refinedArr.isArray()) {
+            Set<Integer> usedIdx = new HashSet<>();
+            for (JsonNode rNode : refinedArr) {
+                if (!rNode.path("keep").asBoolean(true)) continue;
+                int idx = rNode.path("boxIndex").asInt(-1);
+                if (idx < 0 || idx >= yoloBoxes.size() || !usedIdx.add(idx)) continue;
+
+                ImageObjectRecognitionResponse.DetectedObjectItem base = yoloBoxes.get(idx);
+                String word = firstNonBlank(textOrNull(rNode, "word"), base.getWord());
+                if (isBlank(word)) continue;
+
+                double baseConf = base.getConfidence() != null ? base.getConfidence() : 0.80;
+                double refinedConf = rNode.path("confidence").isNumber()
+                        ? Math.max(0.55, Math.min(0.99, rNode.path("confidence").asDouble()))
+                        : baseConf;
+
+                ImageObjectRecognitionResponse.DetectedObjectItem item =
+                        ImageObjectRecognitionResponse.DetectedObjectItem.builder()
+                                .word(word)
+                                .ipa(firstNonBlank(textOrNull(rNode, "ipa"), base.getIpa()))
+                                .partOfSpeech(firstNonBlank(textOrNull(rNode, "partOfSpeech"), firstNonBlank(base.getPartOfSpeech(), "noun")))
+                                .cefrLevel(firstNonBlank(textOrNull(rNode, "cefrLevel"), base.getCefrLevel()))
+                                .meaningVi(firstNonBlank(textOrNull(rNode, "meaningVi"), base.getMeaningVi()))
+                                .meaningEn(firstNonBlank(textOrNull(rNode, "meaningEn"), base.getMeaningEn()))
+                                .exampleSentence(firstNonBlank(textOrNull(rNode, "exampleSentence"), base.getExampleSentence()))
+                                .exampleTranslation(firstNonBlank(textOrNull(rNode, "exampleTranslation"), base.getExampleTranslation()))
+                                .category(firstNonBlank(textOrNull(rNode, "category"), base.getCategory()))
+                                .confidence(refinedConf)
+                                .bbox(base.getBbox())
+                                .boxColor(defaultBoxColor(merged.size()))
+                                .build();
+
+                merged.add(item);
+                if (rNode.path("isPrimary").asBoolean(false) && chosenPrimary == null) {
+                    chosenPrimary = item;
+                }
+            }
+        }
+
+        // Optional missed prominent foreground objects (max 2, non-overlapping)
+        JsonNode missedArr = root.path("missedObjects");
+        if (missedArr.isArray()) {
+            int addedMissed = 0;
+            for (JsonNode mNode : missedArr) {
+                if (addedMissed >= 2 || merged.size() >= 6) break;
+                String word = textOrNull(mNode, "word");
+                BoundingBox bbox = parseBoundingBox(mNode.path("bbox"));
+                if (isBlank(word) || bbox == null) continue;
+                boolean overlapsExisting = merged.stream().anyMatch(ex -> computeIoU(ex.getBbox(), bbox) >= 0.55);
+                if (overlapsExisting) continue;
+
+                ImageObjectRecognitionResponse.DetectedObjectItem extra =
+                        ImageObjectRecognitionResponse.DetectedObjectItem.builder()
+                                .word(word)
+                                .ipa(firstNonBlank(textOrNull(mNode, "ipa"), "/" + word.toLowerCase(Locale.ROOT) + "/"))
+                                .partOfSpeech(firstNonBlank(textOrNull(mNode, "partOfSpeech"), "noun"))
+                                .cefrLevel(firstNonBlank(textOrNull(mNode, "cefrLevel"), "B1"))
+                                .meaningVi(firstNonBlank(textOrNull(mNode, "meaningVi"), word))
+                                .meaningEn(textOrNull(mNode, "meaningEn"))
+                                .exampleSentence(textOrNull(mNode, "exampleSentence"))
+                                .exampleTranslation(textOrNull(mNode, "exampleTranslation"))
+                                .category(firstNonBlank(textOrNull(mNode, "category"), "TOEIC & Everyday"))
+                                .confidence(mNode.path("confidence").isNumber() ? mNode.path("confidence").asDouble() : 0.88)
+                                .bbox(bbox)
+                                .boxColor(defaultBoxColor(merged.size()))
+                                .build();
+                merged.add(extra);
+                if (mNode.path("isPrimary").asBoolean(false) && chosenPrimary == null) {
+                    chosenPrimary = extra;
+                }
+                addedMissed++;
+            }
+        }
+
+        if (merged.isEmpty()) {
+            return yoloRes;
+        }
+
+        if (chosenPrimary == null) {
+            chosenPrimary = merged.stream()
+                    .max(Comparator.comparingDouble(it -> it.getConfidence() != null ? it.getConfidence() : 0.0))
+                    .orElse(merged.get(0));
+        }
+
+        List<ImageObjectRecognitionResponse.DetectedObjectItem> ordered = new ArrayList<>();
+        ordered.add(chosenPrimary);
+        for (var it : merged) {
+            if (it != chosenPrimary) ordered.add(it);
+        }
+        for (int i = 0; i < ordered.size(); i++) {
+            ordered.get(i).setBoxColor(defaultBoxColor(i));
+        }
+
+        List<SemanticNode> related = new ArrayList<>();
+        if (root.path("relatedWords").isArray()) {
+            for (JsonNode rel : root.path("relatedWords")) {
+                String w = textOrNull(rel, "word");
+                if (isBlank(w)) continue;
+                related.add(SemanticNode.builder()
+                        .word(w)
+                        .meaningVi(textOrNull(rel, "meaningVi"))
+                        .partOfSpeech(textOrNull(rel, "partOfSpeech"))
+                        .relationType("RELATED")
+                        .relationLabel("Liên quan")
+                        .build());
+            }
+        }
+        if (related.isEmpty() && yoloRes.getRelatedWords() != null) {
+            related.addAll(yoloRes.getRelatedWords());
+        }
+
+        Set<String> batchWords = new LinkedHashSet<>();
+        ordered.forEach(d -> batchWords.add(d.getWord().toLowerCase(Locale.ROOT)));
+        related.forEach(r -> batchWords.add(r.getWord().toLowerCase(Locale.ROOT)));
+        Map<String, Vocabulary> catalogMap = loadCatalogMap(batchWords);
+        ordered.forEach(d -> applyCatalogLinkPreserveRichText(d, catalogMap));
+        related.forEach(r -> applyCatalogInfo(r, catalogMap));
+
+        ImageObjectRecognitionResponse.DetectedObjectItem primary = ordered.get(0);
+        List<ImageObjectRecognitionResponse.DetectedObjectItem> secondary =
+                ordered.size() > 1 ? new ArrayList<>(ordered.subList(1, ordered.size())) : new ArrayList<>();
+
+        return ImageObjectRecognitionResponse.builder()
+                .primaryObject(primary)
+                .detectedObjects(secondary)
+                .relatedWords(related)
+                .sceneDescriptionEn(firstNonBlank(textOrNull(root, "sceneDescriptionEn"), yoloRes.getSceneDescriptionEn()))
+                .sceneDescriptionVi(firstNonBlank(textOrNull(root, "sceneDescriptionVi"), yoloRes.getSceneDescriptionVi()))
+                .source("YOLOV8_CUSTOM_ONNX")
+                .modelName(firstNonBlank(yoloRes.getModelName(), "yolov8n_toeic_vocab.onnx"))
+                .imageWidth(yoloRes.getImageWidth())
+                .imageHeight(yoloRes.getImageHeight())
+                .build();
+    }
+
+    private void applyCatalogLinkPreserveRichText(
+            ImageObjectRecognitionResponse.DetectedObjectItem item,
+            Map<String, Vocabulary> catalogMap
+    ) {
+        if (item == null || isBlank(item.getWord())) return;
+        Vocabulary v = catalogMap.get(item.getWord().trim().toLowerCase(Locale.ROOT));
+        if (v == null) return;
+        item.setVocabularyId(v.getId());
+        if (isBlank(item.getIpa()) && !isBlank(v.getIpa())) item.setIpa(v.getIpa());
+        if (isBlank(item.getCefrLevel()) && !isBlank(v.getDifficultyLevel())) item.setCefrLevel(v.getDifficultyLevel());
+        if (isBlank(item.getMeaningVi()) && !isBlank(v.getMeaningVi())) item.setMeaningVi(v.getMeaningVi());
+        if (isBlank(item.getExampleSentence()) && !isBlank(v.getExampleSentence())) {
+            item.setExampleSentence(v.getExampleSentence());
+            if (isBlank(item.getExampleTranslation()) && !isBlank(v.getExampleTranslation())) {
+                item.setExampleTranslation(v.getExampleTranslation());
+            }
+        }
+    }
+
+    private BoundingBox parseBoundingBox(JsonNode bboxNode) {
+        if (bboxNode == null || !bboxNode.isObject()) return null;
+        if (!bboxNode.has("x1") || !bboxNode.has("y1") || !bboxNode.has("x2") || !bboxNode.has("y2")) {
+            return null;
+        }
+        double x1 = clampUnit(bboxNode.path("x1").asDouble(0.0));
+        double y1 = clampUnit(bboxNode.path("y1").asDouble(0.0));
+        double x2 = clampUnit(bboxNode.path("x2").asDouble(1.0));
+        double y2 = clampUnit(bboxNode.path("y2").asDouble(1.0));
+        if (x2 - x1 < 0.03 || y2 - y1 < 0.03) return null;
+        return BoundingBox.builder().x1(x1).y1(y1).x2(x2).y2(y2).build();
+    }
+
+    private double computeIoU(BoundingBox a, BoundingBox b) {
+        if (a == null || b == null) return 0.0;
+        double ix1 = Math.max(a.getX1(), b.getX1());
+        double iy1 = Math.max(a.getY1(), b.getY1());
+        double ix2 = Math.min(a.getX2(), b.getX2());
+        double iy2 = Math.min(a.getY2(), b.getY2());
+        double interW = Math.max(0.0, ix2 - ix1);
+        double interH = Math.max(0.0, iy2 - iy1);
+        double inter = interW * interH;
+        if (inter <= 0.0) return 0.0;
+        double areaA = Math.max(0.0, a.getX2() - a.getX1()) * Math.max(0.0, a.getY2() - a.getY1());
+        double areaB = Math.max(0.0, b.getX2() - b.getX1()) * Math.max(0.0, b.getY2() - b.getY1());
+        double union = areaA + areaB - inter;
+        return union > 0.0 ? inter / union : 0.0;
     }
 
     @SuppressWarnings("unchecked")
@@ -760,12 +1073,15 @@ public class SmartDictionaryService {
                 .word(primaryWord)
                 .ipa(textOrNull(pNode, "ipa"))
                 .partOfSpeech(firstNonBlank(textOrNull(pNode, "partOfSpeech"), "noun"))
+                .cefrLevel(textOrNull(pNode, "cefrLevel"))
                 .meaningVi(firstNonBlank(textOrNull(pNode, "meaningVi"), primaryWord))
                 .meaningEn(textOrNull(pNode, "meaningEn"))
                 .exampleSentence(textOrNull(pNode, "exampleSentence"))
                 .exampleTranslation(textOrNull(pNode, "exampleTranslation"))
                 .category(textOrNull(pNode, "category"))
                 .confidence(pNode.path("confidence").isNumber() ? pNode.path("confidence").asDouble() : 0.9)
+                .bbox(parseBoundingBox(pNode.path("bbox")))
+                .boxColor(defaultBoxColor(0))
                 .build();
 
         List<ImageObjectRecognitionResponse.DetectedObjectItem> detected = new ArrayList<>();
@@ -777,8 +1093,14 @@ public class SmartDictionaryService {
                         .word(w)
                         .ipa(textOrNull(obj, "ipa"))
                         .partOfSpeech(firstNonBlank(textOrNull(obj, "partOfSpeech"), "noun"))
+                        .cefrLevel(textOrNull(obj, "cefrLevel"))
                         .meaningVi(firstNonBlank(textOrNull(obj, "meaningVi"), w))
+                        .meaningEn(textOrNull(obj, "meaningEn"))
+                        .exampleSentence(textOrNull(obj, "exampleSentence"))
+                        .exampleTranslation(textOrNull(obj, "exampleTranslation"))
                         .confidence(obj.path("confidence").isNumber() ? obj.path("confidence").asDouble() : 0.82)
+                        .bbox(parseBoundingBox(obj.path("bbox")))
+                        .boxColor(defaultBoxColor(detected.size() + 1))
                         .build());
             }
         }
@@ -1644,6 +1966,31 @@ public class SmartDictionaryService {
 
         if (items.isEmpty()) {
             throw new AppException(ErrorCode.IMAGE_RECOGNITION_FAILED);
+        }
+
+        // Class-agnostic NMS deduplication (drops low-confidence cross-class ghost boxes overlapping the same object, e.g. flag 27% on bird 83%)
+        items.sort(Comparator.comparingDouble(
+                (ImageObjectRecognitionResponse.DetectedObjectItem it) -> it.getConfidence() != null ? it.getConfidence() : 0.0
+        ).reversed());
+        List<ImageObjectRecognitionResponse.DetectedObjectItem> dedupedItems = new ArrayList<>();
+        for (var candidate : items) {
+            boolean heavilyOverlaps = false;
+            if (candidate.getBbox() != null) {
+                for (var kept : dedupedItems) {
+                    if (computeIoU(kept.getBbox(), candidate.getBbox()) >= 0.60) {
+                        heavilyOverlaps = true;
+                        break;
+                    }
+                }
+            }
+            if (!heavilyOverlaps) {
+                dedupedItems.add(candidate);
+            }
+        }
+        items = dedupedItems;
+        batchWords.clear();
+        for (var it : items) {
+            batchWords.add(it.getWord().toLowerCase(Locale.ROOT));
         }
 
         Map<String, Vocabulary> catalogMap = loadCatalogMap(batchWords);
