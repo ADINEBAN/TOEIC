@@ -92,6 +92,13 @@ class SmartDictionaryYoloServiceTest {
                       "confidence": 0.774,
                       "bbox": {"x1": 0.91, "y1": 0.55, "x2": 0.98, "y2": 0.80},
                       "boxColor": "#F59E0B"
+                    },
+                    {
+                      "classId": 18,
+                      "label": "stapler",
+                      "confidence": 0.712,
+                      "bbox": {"x1": 0.22, "y1": 0.12, "x2": 0.34, "y2": 0.24},
+                      "boxColor": "#8B5CF6"
                     }
                   ]
                 }
@@ -126,11 +133,13 @@ class SmartDictionaryYoloServiceTest {
         assertNotNull(res.getPrimaryObject().getBbox());
         assertEquals(0.10, res.getPrimaryObject().getBbox().getX1(), 0.0001);
 
-        assertEquals(2, res.getDetectedObjects().size());
+        assertEquals(3, res.getDetectedObjects().size());
         assertEquals("keyboard", res.getDetectedObjects().get(0).getWord());
         assertEquals("bàn phím", res.getDetectedObjects().get(0).getMeaningVi());
         assertEquals("mouse", res.getDetectedObjects().get(1).getWord());
         assertEquals("chuột máy tính", res.getDetectedObjects().get(1).getMeaningVi());
+        assertEquals("stapler", res.getDetectedObjects().get(2).getWord());
+        assertEquals("cái dập ghim", res.getDetectedObjects().get(2).getMeaningVi());
 
         assertEquals(1, res.getRelatedWords().size());
         assertEquals("printer", res.getRelatedWords().get(0).getWord());

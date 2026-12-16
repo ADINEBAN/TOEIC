@@ -20,64 +20,23 @@ BOX_COLORS = [
     "#84CC16",
 ]
 
-DEFAULT_CLASS_NAMES: Dict[int, str] = {
-    0: "person",
-    1: "laptop",
-    2: "keyboard",
-    3: "computer mouse",
-    4: "monitor",
-    5: "printer",
-    6: "desk",
-    7: "chair",
-    8: "book",
-    9: "notebook",
-    10: "pen",
-    11: "briefcase",
-    12: "backpack",
-    13: "clock",
-    14: "lamp",
-    15: "telephone",
-    16: "cell phone",
-    17: "camera",
-    18: "headphones",
-    19: "microphone",
-    20: "glasses",
-    21: "tie",
-    22: "suit",
-    23: "hat",
-    24: "helmet",
-    25: "watch",
-    26: "umbrella",
-    27: "shoe",
-    28: "handbag",
-    29: "suitcase",
-    30: "cup",
-    31: "coffee cup",
-    32: "bottle",
-    33: "bowl",
-    34: "plate",
-    35: "fork",
-    36: "knife",
-    37: "spoon",
-    38: "dining table",
-    39: "sofa",
-    40: "bed",
-    41: "refrigerator",
-    42: "microwave",
-    43: "oven",
-    44: "sink",
-    45: "potted plant",
-    46: "vase",
-    47: "whiteboard",
-    48: "scissors",
-    49: "car",
-    50: "bus",
-    51: "train",
-    52: "airplane",
-    53: "bicycle",
-    54: "truck",
-    55: "bench",
-}
+
+def load_default_class_names() -> Dict[int, str]:
+    candidates = [
+        os.path.join(os.path.dirname(__file__), "yolo_vocab_default_labels.json"),
+        os.path.join("scripts", "yolo_vocab_default_labels.json"),
+        os.path.join("backend", "scripts", "yolo_vocab_default_labels.json"),
+    ]
+    for cand in candidates:
+        if os.path.isfile(cand):
+            try:
+                with open(cand, "r", encoding="utf-8") as f:
+                    raw = json.load(f)
+                if isinstance(raw, dict):
+                    return {int(k): str(v).strip() for k, v in raw.items()}
+            except Exception:
+                pass
+    return {}
 
 
 def resolve_model_path(explicit: Optional[str]) -> Optional[str]:
@@ -126,7 +85,7 @@ def load_class_names(model_path: str, explicit_labels: Optional[str], session: A
     except Exception:
         pass
 
-    return dict(DEFAULT_CLASS_NAMES)
+    return load_default_class_names()
 
 
 def letterbox_rgb(

@@ -1703,9 +1703,13 @@ public class SmartDictionaryService {
     private String normalizeYoloVocabWord(String raw) {
         String low = raw.trim().toLowerCase(Locale.ROOT);
         if ("computer mouse".equals(low)) return "mouse";
+        if ("computer keyboard".equals(low)) return "keyboard";
+        if ("computer monitor".equals(low) || "tv".equals(low)) return "monitor";
         if ("mobile phone".equals(low) || "cell phone".equals(low)) return "smartphone";
         if ("couch".equals(low)) return "sofa";
-        if ("tv".equals(low)) return "monitor";
+        if ("footwear".equals(low)) return "shoe";
+        if ("aircraft".equals(low)) return "airplane";
+        if ("coffee cup".equals(low)) return "cup";
         return low;
     }
 
@@ -1724,6 +1728,33 @@ public class SmartDictionaryService {
 
     private static Map<String, GlossaryEntry> buildToeicVisionGlossary() {
         Map<String, GlossaryEntry> map = new HashMap<>();
+        try (InputStream in = SmartDictionaryService.class.getResourceAsStream("/toeic_vision_glossary.json")) {
+            if (in != null) {
+                ObjectMapper mapper = new ObjectMapper();
+                JsonNode root = mapper.readTree(in);
+                if (root != null && root.isObject()) {
+                    Iterator<Map.Entry<String, JsonNode>> fields = root.fields();
+                    while (fields.hasNext()) {
+                        Map.Entry<String, JsonNode> entry = fields.next();
+                        JsonNode n = entry.getValue();
+                        String word = n.path("word").asText(entry.getKey());
+                        GlossaryEntry ge = new GlossaryEntry(
+                                word,
+                                n.path("ipa").asText("/" + word + "/"),
+                                n.path("cefr").asText("B1"),
+                                n.path("category").asText("Everyday Object"),
+                                n.path("meaningVi").asText(word),
+                                n.path("meaningEn").asText(word),
+                                n.path("exampleEn").asText("We can see a " + word + " in the photo."),
+                                n.path("exampleVi").asText("Trong ảnh có thể thấy " + word + ".")
+                        );
+                        map.put(entry.getKey().trim().toLowerCase(Locale.ROOT), ge);
+                    }
+                }
+            }
+        } catch (Exception ex) {
+            logger.warn("Failed to load /toeic_vision_glossary.json: {}", ex.getMessage());
+        }
         List<GlossaryEntry> entries = List.of(
                 new GlossaryEntry("person", "/ˈpɜːrsən/", "A1", "People & Workplace", "người / nhân viên", "a human individual", "A person is reviewing documents at the desk.", "Một người đang xem tài liệu tại bàn làm việc."),
                 new GlossaryEntry("laptop", "/ˈlæptɒp/", "A2", "Office & Technology", "máy tính xách tay", "a portable computer", "She brought her laptop to the morning briefing.", "Cô ấy mang máy tính xách tay tới buổi họp sáng."),
@@ -1783,10 +1814,22 @@ public class SmartDictionaryService {
                 new GlossaryEntry("bench", "/bentʃ/", "B1", "Outdoors & Park", "ghế dài công viên", "a long seat for several people, typically made of wood or metal", "Tourists are resting on a wooden bench near the fountain.", "Du khách đang nghỉ trên ghế dài bằng gỗ gần đài phun nước.")
         );
         for (GlossaryEntry e : entries) {
-            map.put(e.word().toLowerCase(Locale.ROOT), e);
+            map.putIfAbsent(e.word().toLowerCase(Locale.ROOT), e);
         }
-        map.put("cell phone", map.get("smartphone"));
-        map.put("computer mouse", map.get("mouse"));
+        if (map.containsKey("cup")) map.putIfAbsent("coffee cup", map.get("cup"));
+        if (map.containsKey("smartphone")) {
+            map.putIfAbsent("cell phone", map.get("smartphone"));
+            map.putIfAbsent("mobile phone", map.get("smartphone"));
+        }
+        if (map.containsKey("mouse")) map.putIfAbsent("computer mouse", map.get("mouse"));
+        if (map.containsKey("keyboard")) map.putIfAbsent("computer keyboard", map.get("keyboard"));
+        if (map.containsKey("monitor")) {
+            map.putIfAbsent("computer monitor", map.get("monitor"));
+            map.putIfAbsent("tv", map.get("monitor"));
+        }
+        if (map.containsKey("sofa")) map.putIfAbsent("couch", map.get("sofa"));
+        if (map.containsKey("shoe")) map.putIfAbsent("footwear", map.get("shoe"));
+        if (map.containsKey("airplane")) map.putIfAbsent("aircraft", map.get("airplane"));
         return Collections.unmodifiableMap(map);
     }
 }

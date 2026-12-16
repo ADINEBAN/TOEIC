@@ -1,119 +1,781 @@
-# 56 Curated TOEIC Part 1 & Everyday Vocabulary Classes for Custom YOLOv8n Training
-# Maps model class ID (0..55) -> clean English vocabulary label used by Toeic Trainer
-# + corresponding Open Images V7 / COCO source class aliases for dataset assembly.
+# 387 Curated Everyday & TOEIC Vocabulary Object Classes for Custom YOLOv8n
+# Every class name under openimages_mapping is strictly verified against Open Images V7 Boxable taxonomy.
 
-nc: 56
+nc: 387
 names:
-  0: person
-  1: laptop
-  2: keyboard
-  3: computer mouse
-  4: monitor
-  5: printer
-  6: desk
-  7: chair
-  8: book
-  9: notebook
-  10: pen
-  11: briefcase
-  12: backpack
-  13: clock
-  14: lamp
-  15: telephone
-  16: cell phone
-  17: camera
-  18: headphones
-  19: microphone
-  20: glasses
-  21: tie
-  22: suit
-  23: hat
-  24: helmet
-  25: watch
-  26: umbrella
-  27: shoe
-  28: handbag
-  29: suitcase
-  30: cup
-  31: coffee cup
-  32: bottle
-  33: bowl
-  34: plate
-  35: fork
-  36: knife
-  37: spoon
-  38: dining table
-  39: sofa
-  40: bed
-  41: refrigerator
-  42: microwave
-  43: oven
-  44: sink
-  45: potted plant
-  46: vase
-  47: whiteboard
-  48: scissors
-  49: car
-  50: bus
-  51: train
-  52: airplane
-  53: bicycle
-  54: truck
-  55: bench
+  0: laptop
+  1: keyboard
+  2: mouse
+  3: monitor
+  4: printer
+  5: fax machine
+  6: calculator
+  7: desk
+  8: chair
+  9: book
+  10: bookcase
+  11: binder
+  12: envelope
+  13: pen
+  14: eraser
+  15: ruler
+  16: pencil case
+  17: pencil sharpener
+  18: stapler
+  19: scissors
+  20: adhesive tape
+  21: paper cutter
+  22: filing cabinet
+  23: whiteboard
+  24: clock
+  25: alarm clock
+  26: wall clock
+  27: digital clock
+  28: briefcase
+  29: backpack
+  30: telephone
+  31: desk phone
+  32: smartphone
+  33: tablet
+  34: television
+  35: office building
+  36: camera
+  37: tripod
+  38: headphones
+  39: microphone
+  40: remote control
+  41: light bulb
+  42: light switch
+  43: power outlet
+  44: flashlight
+  45: binoculars
+  46: scale
+  47: scoreboard
+  48: hair dryer
+  49: hand dryer
+  50: humidifier
+  51: heater
+  52: ceiling fan
+  53: electric fan
+  54: washing machine
+  55: sewing machine
+  56: refrigerator
+  57: microwave
+  58: oven
+  59: stove
+  60: toaster
+  61: coffee maker
+  62: blender
+  63: kettle
+  64: dishwasher
+  65: food processor
+  66: mixer
+  67: pressure cooker
+  68: slow cooker
+  69: waffle iron
+  70: cup
+  71: mug
+  72: wine glass
+  73: drinking straw
+  74: cake stand
+  75: spice rack
+  76: wine rack
+  77: barrel
+  78: bottle
+  79: jug
+  80: pitcher
+  81: bowl
+  82: mixing bowl
+  83: plate
+  84: platter
+  85: saucer
+  86: serving tray
+  87: fork
+  88: knife
+  89: kitchen knife
+  90: spoon
+  91: chopsticks
+  92: spatula
+  93: whisk
+  94: ladle
+  95: cutting board
+  96: frying pan
+  97: wok
+  98: measuring cup
+  99: bottle opener
+  100: can opener
+  101: pizza cutter
+  102: seasoning shakers
+  103: teapot
+  104: picnic basket
+  105: paper towel
+  106: tin can
+  107: box
+  108: container
+  109: plastic bag
+  110: apple
+  111: banana
+  112: orange
+  113: lemon
+  114: strawberry
+  115: grape
+  116: watermelon
+  117: pineapple
+  118: peach
+  119: pear
+  120: mango
+  121: coconut
+  122: cantaloupe
+  123: pomegranate
+  124: tomato
+  125: potato
+  126: carrot
+  127: cucumber
+  128: bell pepper
+  129: broccoli
+  130: cabbage
+  131: mushroom
+  132: pumpkin
+  133: zucchini
+  134: radish
+  135: asparagus
+  136: bread
+  137: bagel
+  138: croissant
+  139: cake
+  140: cookie
+  141: doughnut
+  142: muffin
+  143: pancake
+  144: waffle
+  145: pastry
+  146: tart
+  147: pretzel
+  148: pizza
+  149: hamburger
+  150: hot dog
+  151: sandwich
+  152: taco
+  153: burrito
+  154: pasta
+  155: salad
+  156: sushi
+  157: egg
+  158: cheese
+  159: ice cream
+  160: candy
+  161: popcorn
+  162: french fries
+  163: coffee
+  164: tea
+  165: milk
+  166: juice
+  167: wine
+  168: beer
+  169: cocktail
+  170: person
+  171: man
+  172: woman
+  173: boy
+  174: girl
+  175: suit
+  176: tie
+  177: shirt
+  178: jacket
+  179: coat
+  180: dress
+  181: skirt
+  182: trousers
+  183: jeans
+  184: shorts
+  185: hat
+  186: sun hat
+  187: helmet
+  188: bicycle helmet
+  189: glasses
+  190: sunglasses
+  191: goggles
+  192: watch
+  193: belt
+  194: glove
+  195: scarf
+  196: sock
+  197: boot
+  198: sandal
+  199: high heels
+  200: shoe
+  201: handbag
+  202: suitcase
+  203: umbrella
+  204: necklace
+  205: earring
+  206: perfume
+  207: lipstick
+  208: toothbrush
+  209: towel
+  210: soap dispenser
+  211: tissue box
+  212: bed
+  213: crib
+  214: sofa
+  215: coffee table
+  216: table
+  217: dining table
+  218: bench
+  219: stool
+  220: nightstand
+  221: dresser
+  222: cupboard
+  223: closet
+  224: countertop
+  225: wardrobe
+  226: shelf
+  227: drawer
+  228: door
+  229: door handle
+  230: window
+  231: window blind
+  232: curtain
+  233: mirror
+  234: pillow
+  235: lamp
+  236: lantern
+  237: candle
+  238: fireplace
+  239: vase
+  240: potted plant
+  241: flowerpot
+  242: picture frame
+  243: poster
+  244: stairs
+  245: bathtub
+  246: shower
+  247: sink
+  248: toilet
+  249: faucet
+  250: toilet paper
+  251: trash bin
+  252: car
+  253: bus
+  254: taxi
+  255: truck
+  256: van
+  257: ambulance
+  258: limousine
+  259: train
+  260: bicycle
+  261: motorcycle
+  262: airplane
+  263: helicopter
+  264: boat
+  265: canoe
+  266: traffic light
+  267: stop sign
+  268: street light
+  269: parking meter
+  270: fire hydrant
+  271: billboard
+  272: fountain
+  273: building
+  274: house
+  275: skyscraper
+  276: tower
+  277: lighthouse
+  278: convenience store
+  279: christmas tree
+  280: coin
+  281: tent
+  282: flag
+  283: tire
+  284: wheel
+  285: wheelchair
+  286: license plate
+  287: hammer
+  288: screwdriver
+  289: wrench
+  290: drill
+  291: axe
+  292: chainsaw
+  293: ladder
+  294: cart
+  295: nail
+  296: stethoscope
+  297: syringe
+  298: bandage
+  299: crutch
+  300: stretcher
+  301: paddle
+  302: hiking gear
+  303: guitar
+  304: piano
+  305: electronic keyboard
+  306: drum
+  307: violin
+  308: saxophone
+  309: trumpet
+  310: flute
+  311: accordion
+  312: cello
+  313: harmonica
+  314: banjo
+  315: ball
+  316: soccer ball
+  317: tennis ball
+  318: volleyball
+  319: golf ball
+  320: roller skates
+  321: ski
+  322: tennis racket
+  323: ping-pong paddle
+  324: baseball bat
+  325: baseball glove
+  326: pool table
+  327: skateboard
+  328: surfboard
+  329: dumbbell
+  330: treadmill
+  331: exercise bike
+  332: balloon
+  333: kite
+  334: dice
+  335: teddy bear
+  336: doll
+  337: tree
+  338: palm tree
+  339: flower
+  340: rose
+  341: sunflower
+  342: dog
+  343: cat
+  344: bird
+  345: duck
+  346: chicken
+  347: horse
+  348: cow
+  349: sheep
+  350: pig
+  351: goat
+  352: bear
+  353: lion
+  354: tiger
+  355: elephant
+  356: giraffe
+  357: zebra
+  358: monkey
+  359: rabbit
+  360: deer
+  361: fox
+  362: panda
+  363: camel
+  364: penguin
+  365: dolphin
+  366: whale
+  367: fish
+  368: goldfish
+  369: shark
+  370: crab
+  371: lobster
+  372: shrimp
+  373: turtle
+  374: frog
+  375: butterfly
+  376: bee
+  377: ant
+  378: spider
+  379: snail
+  380: owl
+  381: parrot
+  382: eagle
+  383: swan
+  384: squirrel
+  385: kangaroo
+  386: koala
 
 openimages_mapping:
-  Person: person
   Laptop: laptop
   Computer keyboard: keyboard
-  Computer mouse: computer mouse
+  Computer mouse: mouse
   Computer monitor: monitor
   Printer: printer
+  Fax: fax machine
+  Calculator: calculator
   Desk: desk
   Chair: chair
   Book: book
+  Bookcase: bookcase
+  Ring binder: binder
+  Envelope: envelope
   Pen: pen
+  Eraser: eraser
+  Ruler: ruler
+  Pencil case: pencil case
+  Pencil sharpener: pencil sharpener
+  Stapler: stapler
+  Scissors: scissors
+  Adhesive tape: adhesive tape
+  Paper cutter: paper cutter
+  Filing cabinet: filing cabinet
+  Whiteboard: whiteboard
+  Clock: clock
+  Alarm clock: alarm clock
+  Wall clock: wall clock
+  Digital clock: digital clock
   Briefcase: briefcase
   Backpack: backpack
-  Clock: clock
-  Lamp: lamp
   Telephone: telephone
-  Mobile phone: cell phone
+  Corded phone: desk phone
+  Mobile phone: smartphone
+  Tablet computer: tablet
+  Television: television
+  Office building: office building
   Camera: camera
+  Tripod: tripod
   Headphones: headphones
   Microphone: microphone
-  Glasses: glasses
-  Tie: tie
-  Suit: suit
-  Hat: hat
-  Helmet: helmet
-  Watch: watch
-  Umbrella: umbrella
-  Footwear: shoe
-  Handbag: handbag
-  Suitcase: suitcase
-  Mug: cup
-  Coffee cup: coffee cup
-  Bottle: bottle
-  Bowl: bowl
-  Plate: plate
-  Fork: fork
-  Knife: knife
-  Spoon: spoon
-  Table: dining table
-  Couch: sofa
-  Bed: bed
+  Remote control: remote control
+  Light bulb: light bulb
+  Light switch: light switch
+  Power plugs and sockets: power outlet
+  Flashlight: flashlight
+  Binoculars: binoculars
+  Scale: scale
+  Scoreboard: scoreboard
+  Hair dryer: hair dryer
+  Hand dryer: hand dryer
+  Humidifier: humidifier
+  Heater: heater
+  Ceiling fan: ceiling fan
+  Mechanical fan: electric fan
+  Washing machine: washing machine
+  Sewing machine: sewing machine
   Refrigerator: refrigerator
   Microwave oven: microwave
   Oven: oven
-  Sink: sink
-  Houseplant: potted plant
+  Gas stove: stove
+  Toaster: toaster
+  Coffeemaker: coffee maker
+  Blender: blender
+  Kettle: kettle
+  Dishwasher: dishwasher
+  Food processor: food processor
+  Mixer: mixer
+  Pressure cooker: pressure cooker
+  Slow cooker: slow cooker
+  Waffle iron: waffle iron
+  Coffee cup: cup
+  Mug: mug
+  Wine glass: wine glass
+  Drinking straw: drinking straw
+  Cake stand: cake stand
+  Spice rack: spice rack
+  Wine rack: wine rack
+  Barrel: barrel
+  Bottle: bottle
+  Jug: jug
+  Pitcher (Container): pitcher
+  Bowl: bowl
+  Mixing bowl: mixing bowl
+  Plate: plate
+  Platter: platter
+  Saucer: saucer
+  Serving tray: serving tray
+  Fork: fork
+  Knife: knife
+  Kitchen knife: kitchen knife
+  Spoon: spoon
+  Chopsticks: chopsticks
+  Spatula: spatula
+  Whisk: whisk
+  Ladle: ladle
+  Cutting board: cutting board
+  Frying pan: frying pan
+  Wok: wok
+  Measuring cup: measuring cup
+  Bottle opener: bottle opener
+  Can opener: can opener
+  Pizza cutter: pizza cutter
+  Salt and pepper shakers: seasoning shakers
+  Teapot: teapot
+  Picnic basket: picnic basket
+  Paper towel: paper towel
+  Tin can: tin can
+  Box: box
+  Container: container
+  Plastic bag: plastic bag
+  Apple: apple
+  Banana: banana
+  Orange (fruit): orange
+  Lemon (plant): lemon
+  Strawberry: strawberry
+  Grape: grape
+  Watermelon: watermelon
+  Pineapple: pineapple
+  Peach: peach
+  Pear: pear
+  Mango: mango
+  Coconut: coconut
+  Cantaloupe: cantaloupe
+  Pomegranate: pomegranate
+  Tomato: tomato
+  Potato: potato
+  Carrot: carrot
+  Cucumber: cucumber
+  Bell pepper: bell pepper
+  Broccoli: broccoli
+  Cabbage: cabbage
+  Mushroom: mushroom
+  Pumpkin: pumpkin
+  Zucchini: zucchini
+  Radish: radish
+  Garden Asparagus: asparagus
+  Bread: bread
+  Bagel: bagel
+  Croissant: croissant
+  Cake: cake
+  Cookie: cookie
+  Doughnut: doughnut
+  Muffin: muffin
+  Pancake: pancake
+  Waffle: waffle
+  Pastry: pastry
+  Tart: tart
+  Pretzel: pretzel
+  Pizza: pizza
+  Hamburger: hamburger
+  Hot dog: hot dog
+  Sandwich: sandwich
+  Taco: taco
+  Burrito: burrito
+  Pasta: pasta
+  Salad: salad
+  Sushi: sushi
+  Egg: egg
+  Cheese: cheese
+  Ice cream: ice cream
+  Candy: candy
+  Popcorn: popcorn
+  French fries: french fries
+  Coffee (drink): coffee
+  Tea: tea
+  Milk: milk
+  Juice: juice
+  Wine: wine
+  Beer: beer
+  Cocktail: cocktail
+  Person: person
+  Man: man
+  Woman: woman
+  Boy: boy
+  Girl: girl
+  Suit: suit
+  Tie: tie
+  Shirt: shirt
+  Jacket: jacket
+  Coat: coat
+  Dress: dress
+  Skirt: skirt
+  Trousers: trousers
+  Jeans: jeans
+  Shorts: shorts
+  Hat: hat
+  Sun hat: sun hat
+  Helmet: helmet
+  Bicycle helmet: bicycle helmet
+  Glasses: glasses
+  Sunglasses: sunglasses
+  Goggles: goggles
+  Watch: watch
+  Belt: belt
+  Glove: glove
+  Scarf: scarf
+  Sock: sock
+  Boot: boot
+  Sandal: sandal
+  High heels: high heels
+  Footwear: shoe
+  Handbag: handbag
+  Suitcase: suitcase
+  Umbrella: umbrella
+  Necklace: necklace
+  Earring: earring
+  Perfume: perfume
+  Lipstick: lipstick
+  Toothbrush: toothbrush
+  Towel: towel
+  Soap dispenser: soap dispenser
+  Facial tissue holder: tissue box
+  Bed: bed
+  Infant bed: crib
+  Couch: sofa
+  Coffee table: coffee table
+  Table: table
+  Kitchen & dining room table: dining table
+  Bench: bench
+  Stool: stool
+  Nightstand: nightstand
+  Chest of drawers: dresser
+  Cupboard: cupboard
+  Closet: closet
+  Countertop: countertop
+  Wardrobe: wardrobe
+  Shelf: shelf
+  Drawer: drawer
+  Door: door
+  Door handle: door handle
+  Window: window
+  Window blind: window blind
+  Curtain: curtain
+  Mirror: mirror
+  Pillow: pillow
+  Lamp: lamp
+  Lantern: lantern
+  Candle: candle
+  Fireplace: fireplace
   Vase: vase
-  Whiteboard: whiteboard
-  Scissors: scissors
+  Houseplant: potted plant
+  Flowerpot: flowerpot
+  Picture frame: picture frame
+  Poster: poster
+  Stairs: stairs
+  Bathtub: bathtub
+  Shower: shower
+  Sink: sink
+  Toilet: toilet
+  Tap: faucet
+  Toilet paper: toilet paper
+  Waste container: trash bin
   Car: car
   Bus: bus
-  Train: train
-  Airplane: airplane
-  Bicycle: bicycle
+  Taxi: taxi
   Truck: truck
-  Bench: bench
+  Van: van
+  Ambulance: ambulance
+  Limousine: limousine
+  Train: train
+  Bicycle: bicycle
+  Motorcycle: motorcycle
+  Aircraft: airplane
+  Helicopter: helicopter
+  Boat: boat
+  Canoe: canoe
+  Traffic light: traffic light
+  Stop sign: stop sign
+  Street light: street light
+  Parking meter: parking meter
+  Fire hydrant: fire hydrant
+  Billboard: billboard
+  Fountain: fountain
+  Building: building
+  House: house
+  Skyscraper: skyscraper
+  Tower: tower
+  Lighthouse: lighthouse
+  Convenience store: convenience store
+  Christmas tree: christmas tree
+  Coin: coin
+  Tent: tent
+  Flag: flag
+  Tire: tire
+  Wheel: wheel
+  Wheelchair: wheelchair
+  Vehicle registration plate: license plate
+  Hammer: hammer
+  Screwdriver: screwdriver
+  Wrench: wrench
+  Drill (Tool): drill
+  Axe: axe
+  Chainsaw: chainsaw
+  Ladder: ladder
+  Cart: cart
+  Nail (Construction): nail
+  Stethoscope: stethoscope
+  Syringe: syringe
+  Band-aid: bandage
+  Crutch: crutch
+  Stretcher: stretcher
+  Paddle: paddle
+  Hiking equipment: hiking gear
+  Guitar: guitar
+  Piano: piano
+  Musical keyboard: electronic keyboard
+  Drum: drum
+  Violin: violin
+  Saxophone: saxophone
+  Trumpet: trumpet
+  Flute: flute
+  Accordion: accordion
+  Cello: cello
+  Harmonica: harmonica
+  Banjo: banjo
+  Ball (Object): ball
+  Football: soccer ball
+  Tennis ball: tennis ball
+  Volleyball (Ball): volleyball
+  Golf ball: golf ball
+  Roller skates: roller skates
+  Ski: ski
+  Tennis racket: tennis racket
+  Table tennis racket: ping-pong paddle
+  Baseball bat: baseball bat
+  Baseball glove: baseball glove
+  Billiard table: pool table
+  Skateboard: skateboard
+  Surfboard: surfboard
+  Dumbbell: dumbbell
+  Treadmill: treadmill
+  Stationary bicycle: exercise bike
+  Balloon: balloon
+  Kite: kite
+  Dice: dice
+  Teddy bear: teddy bear
+  Doll: doll
+  Tree: tree
+  Palm tree: palm tree
+  Flower: flower
+  Rose: rose
+  Common sunflower: sunflower
+  Dog: dog
+  Cat: cat
+  Bird: bird
+  Duck: duck
+  Chicken: chicken
+  Horse: horse
+  Cattle: cow
+  Sheep: sheep
+  Pig: pig
+  Goat: goat
+  Bear: bear
+  Lion: lion
+  Tiger: tiger
+  Elephant: elephant
+  Giraffe: giraffe
+  Zebra: zebra
+  Monkey: monkey
+  Rabbit: rabbit
+  Deer: deer
+  Fox: fox
+  Panda: panda
+  Camel: camel
+  Penguin: penguin
+  Dolphin: dolphin
+  Whale: whale
+  Fish: fish
+  Goldfish: goldfish
+  Shark: shark
+  Crab: crab
+  Lobster: lobster
+  Shrimp: shrimp
+  Turtle: turtle
+  Frog: frog
+  Butterfly: butterfly
+  Bee: bee
+  Ant: ant
+  Spider: spider
+  Snail: snail
+  Owl: owl
+  Parrot: parrot
+  Eagle: eagle
+  Swan: swan
+  Squirrel: squirrel
+  Kangaroo: kangaroo
+  Koala: koala

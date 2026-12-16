@@ -1,0 +1,3872 @@
+{
+  "laptop": {
+    "word": "laptop",
+    "ipa": "/ˈlæptɒp/",
+    "cefr": "A2",
+    "category": "Office & Tech",
+    "meaningVi": "máy tính xách tay",
+    "meaningEn": "a portable computer",
+    "exampleEn": "We spotted a laptop clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ máy tính xách tay (laptop)."
+  },
+  "keyboard": {
+    "word": "keyboard",
+    "ipa": "/ˈkiːbɔːrd/",
+    "cefr": "A2",
+    "category": "Office & Tech",
+    "meaningVi": "bàn phím",
+    "meaningEn": "a set of keys for typing on a computer",
+    "exampleEn": "We spotted a keyboard clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bàn phím (keyboard)."
+  },
+  "mouse": {
+    "word": "mouse",
+    "ipa": "/maʊs/",
+    "cefr": "A2",
+    "category": "Office & Tech",
+    "meaningVi": "chuột máy tính",
+    "meaningEn": "a handheld device controlling a computer cursor",
+    "exampleEn": "We spotted a mouse clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ chuột máy tính (mouse)."
+  },
+  "monitor": {
+    "word": "monitor",
+    "ipa": "/ˈmɒnɪtər/",
+    "cefr": "B1",
+    "category": "Office & Tech",
+    "meaningVi": "màn hình máy tính",
+    "meaningEn": "a screen displaying computer output",
+    "exampleEn": "We spotted a monitor clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ màn hình máy tính (monitor)."
+  },
+  "printer": {
+    "word": "printer",
+    "ipa": "/ˈprɪntər/",
+    "cefr": "B1",
+    "category": "Office & Tech",
+    "meaningVi": "máy in",
+    "meaningEn": "a machine for printing documents onto paper",
+    "exampleEn": "We spotted a printer clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ máy in (printer)."
+  },
+  "fax machine": {
+    "word": "fax machine",
+    "ipa": "/fæks məˈʃiːn/",
+    "cefr": "B1",
+    "category": "Office & Tech",
+    "meaningVi": "máy fax",
+    "meaningEn": "a machine that sends scanned documents by phone line",
+    "exampleEn": "We spotted a fax machine clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ máy fax (fax machine)."
+  },
+  "calculator": {
+    "word": "calculator",
+    "ipa": "/ˈkælkjuleɪtər/",
+    "cefr": "B1",
+    "category": "Office & Study",
+    "meaningVi": "máy tính bỏ túi",
+    "meaningEn": "an electronic device for math calculations",
+    "exampleEn": "We spotted a calculator clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ máy tính bỏ túi (calculator)."
+  },
+  "desk": {
+    "word": "desk",
+    "ipa": "/desk/",
+    "cefr": "A1",
+    "category": "Office Furniture",
+    "meaningVi": "bàn làm việc",
+    "meaningEn": "a flat-topped table used for reading or working",
+    "exampleEn": "We spotted a desk clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bàn làm việc (desk)."
+  },
+  "chair": {
+    "word": "chair",
+    "ipa": "/tʃer/",
+    "cefr": "A1",
+    "category": "Office Furniture",
+    "meaningVi": "ghế ngồi",
+    "meaningEn": "a separate seat for one person",
+    "exampleEn": "We spotted a chair clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ ghế ngồi (chair)."
+  },
+  "book": {
+    "word": "book",
+    "ipa": "/bʊk/",
+    "cefr": "A1",
+    "category": "Study & Documents",
+    "meaningVi": "quyển sách",
+    "meaningEn": "a bound set of printed pages",
+    "exampleEn": "We spotted a book clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quyển sách (book)."
+  },
+  "bookcase": {
+    "word": "bookcase",
+    "ipa": "/ˈbʊkkeɪs/",
+    "cefr": "A2",
+    "category": "Office Furniture",
+    "meaningVi": "tủ sách / giá sách",
+    "meaningEn": "a piece of furniture with shelves for books",
+    "exampleEn": "We spotted a bookcase clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ tủ sách / giá sách (bookcase)."
+  },
+  "binder": {
+    "word": "binder",
+    "ipa": "/ˈbaɪndər/",
+    "cefr": "B1",
+    "category": "Office Supplies",
+    "meaningVi": "bìa còng / sổ kẹp tài liệu",
+    "meaningEn": "a folder with metal rings holding loose sheets",
+    "exampleEn": "We spotted a binder clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bìa còng / sổ kẹp tài liệu (binder)."
+  },
+  "envelope": {
+    "word": "envelope",
+    "ipa": "/ˈenvəloʊp/",
+    "cefr": "B1",
+    "category": "Office Supplies",
+    "meaningVi": "phong bì / bì thư",
+    "meaningEn": "a folded paper cover used to enclose a letter",
+    "exampleEn": "We spotted an envelope clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ phong bì / bì thư (envelope)."
+  },
+  "pen": {
+    "word": "pen",
+    "ipa": "/pen/",
+    "cefr": "A1",
+    "category": "Office Supplies",
+    "meaningVi": "bút mực / bút bi",
+    "meaningEn": "an instrument for writing with ink",
+    "exampleEn": "We spotted a pen clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bút mực / bút bi (pen)."
+  },
+  "eraser": {
+    "word": "eraser",
+    "ipa": "/ɪˈreɪsər/",
+    "cefr": "A2",
+    "category": "Office Supplies",
+    "meaningVi": "cục tẩy / gôm",
+    "meaningEn": "a piece of rubber used to remove pencil marks",
+    "exampleEn": "We spotted an eraser clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cục tẩy / gôm (eraser)."
+  },
+  "ruler": {
+    "word": "ruler",
+    "ipa": "/ˈruːlər/",
+    "cefr": "A2",
+    "category": "Office Supplies",
+    "meaningVi": "thước kẻ",
+    "meaningEn": "a straight strip marked with units for measuring",
+    "exampleEn": "We spotted a ruler clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ thước kẻ (ruler)."
+  },
+  "pencil case": {
+    "word": "pencil case",
+    "ipa": "/ˈpensəl keɪs/",
+    "cefr": "A2",
+    "category": "Study & Documents",
+    "meaningVi": "hộp bút",
+    "meaningEn": "a pouch or box for holding pens and pencils",
+    "exampleEn": "We spotted a pencil case clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ hộp bút (pencil case)."
+  },
+  "pencil sharpener": {
+    "word": "pencil sharpener",
+    "ipa": "/ˈpensəl ˈʃɑːrpənər/",
+    "cefr": "B1",
+    "category": "Office Supplies",
+    "meaningVi": "gọt bút chì",
+    "meaningEn": "a small tool for sharpening pencil points",
+    "exampleEn": "We spotted a pencil sharpener clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ gọt bút chì (pencil sharpener)."
+  },
+  "stapler": {
+    "word": "stapler",
+    "ipa": "/ˈsteɪplər/",
+    "cefr": "B1",
+    "category": "Office Supplies",
+    "meaningVi": "cái dập ghim",
+    "meaningEn": "a desk device that fastens papers with metal staples",
+    "exampleEn": "We spotted a stapler clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cái dập ghim (stapler)."
+  },
+  "scissors": {
+    "word": "scissors",
+    "ipa": "/ˈsɪzərz/",
+    "cefr": "A2",
+    "category": "Office Supplies",
+    "meaningVi": "cái kéo",
+    "meaningEn": "a cutting tool with two pivoted blades",
+    "exampleEn": "We spotted a scissors clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cái kéo (scissors)."
+  },
+  "adhesive tape": {
+    "word": "adhesive tape",
+    "ipa": "/ədˈhiːsɪv teɪp/",
+    "cefr": "B1",
+    "category": "Office Supplies",
+    "meaningVi": "băng keo",
+    "meaningEn": "a strip coated with sticky material for fastening",
+    "exampleEn": "We spotted an adhesive tape clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ băng keo (adhesive tape)."
+  },
+  "paper cutter": {
+    "word": "paper cutter",
+    "ipa": "/ˈpeɪpər ˈkʌtər/",
+    "cefr": "B1",
+    "category": "Office Supplies",
+    "meaningVi": "dao rọc giấy / bàn cắt giấy",
+    "meaningEn": "a blade tool used to trim sheets of paper",
+    "exampleEn": "We spotted a paper cutter clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ dao rọc giấy / bàn cắt giấy (paper cutter)."
+  },
+  "filing cabinet": {
+    "word": "filing cabinet",
+    "ipa": "/ˈfaɪlɪŋ ˈkæbɪnət/",
+    "cefr": "B1",
+    "category": "Office Furniture",
+    "meaningVi": "tủ hồ sơ",
+    "meaningEn": "a metal cabinet with drawers for storing folders",
+    "exampleEn": "We spotted a filing cabinet clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ tủ hồ sơ (filing cabinet)."
+  },
+  "whiteboard": {
+    "word": "whiteboard",
+    "ipa": "/ˈwaɪtbɔːrd/",
+    "cefr": "B1",
+    "category": "Office & Training",
+    "meaningVi": "bảng trắng",
+    "meaningEn": "a wipeable white board used for writing in meetings",
+    "exampleEn": "We spotted a whiteboard clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bảng trắng (whiteboard)."
+  },
+  "clock": {
+    "word": "clock",
+    "ipa": "/klɒk/",
+    "cefr": "A1",
+    "category": "Office & Home",
+    "meaningVi": "đồng hồ",
+    "meaningEn": "a device that measures and shows time",
+    "exampleEn": "We spotted a clock clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đồng hồ (clock)."
+  },
+  "alarm clock": {
+    "word": "alarm clock",
+    "ipa": "/əˈlɑːrm klɒk/",
+    "cefr": "A2",
+    "category": "Everyday Life",
+    "meaningVi": "đồng hồ báo thức",
+    "meaningEn": "a clock set to ring to wake someone up",
+    "exampleEn": "We spotted an alarm clock clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đồng hồ báo thức (alarm clock)."
+  },
+  "wall clock": {
+    "word": "wall clock",
+    "ipa": "/wɔːl klɒk/",
+    "cefr": "A2",
+    "category": "Office & Home",
+    "meaningVi": "đồng hồ treo tường",
+    "meaningEn": "a clock mounted vertically on a wall",
+    "exampleEn": "We spotted a wall clock clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đồng hồ treo tường (wall clock)."
+  },
+  "digital clock": {
+    "word": "digital clock",
+    "ipa": "/ˈdɪdʒɪtəl klɒk/",
+    "cefr": "A2",
+    "category": "Electronics",
+    "meaningVi": "đồng hồ điện tử",
+    "meaningEn": "a clock displaying time in numeric digits",
+    "exampleEn": "We spotted a digital clock clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đồng hồ điện tử (digital clock)."
+  },
+  "briefcase": {
+    "word": "briefcase",
+    "ipa": "/ˈbriːfkeɪs/",
+    "cefr": "B1",
+    "category": "Office & Business",
+    "meaningVi": "cặp táp công sở",
+    "meaningEn": "a flat rectangular bag for business documents",
+    "exampleEn": "We spotted a briefcase clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cặp táp công sở (briefcase)."
+  },
+  "backpack": {
+    "word": "backpack",
+    "ipa": "/ˈbækpæk/",
+    "cefr": "A2",
+    "category": "Everyday & Travel",
+    "meaningVi": "ba lô",
+    "meaningEn": "a bag carried on the back by shoulder straps",
+    "exampleEn": "We spotted a backpack clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ ba lô (backpack)."
+  },
+  "telephone": {
+    "word": "telephone",
+    "ipa": "/ˈtelɪfoʊn/",
+    "cefr": "A2",
+    "category": "Office & Tech",
+    "meaningVi": "điện thoại",
+    "meaningEn": "a device used for voice communication",
+    "exampleEn": "We spotted a telephone clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ điện thoại (telephone)."
+  },
+  "desk phone": {
+    "word": "desk phone",
+    "ipa": "/desk foʊn/",
+    "cefr": "B1",
+    "category": "Office & Tech",
+    "meaningVi": "điện thoại bàn có dây",
+    "meaningEn": "a wired landline office telephone",
+    "exampleEn": "We spotted a desk phone clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ điện thoại bàn có dây (desk phone)."
+  },
+  "smartphone": {
+    "word": "smartphone",
+    "ipa": "/ˈsmɑːrtfoʊn/",
+    "cefr": "A2",
+    "category": "Electronics",
+    "meaningVi": "điện thoại thông minh",
+    "meaningEn": "a portable phone with touchscreen and apps",
+    "exampleEn": "We spotted a smartphone clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ điện thoại thông minh (smartphone)."
+  },
+  "tablet": {
+    "word": "tablet",
+    "ipa": "/ˈtæblət/",
+    "cefr": "A2",
+    "category": "Electronics",
+    "meaningVi": "máy tính bảng",
+    "meaningEn": "a flat portable touchscreen computer",
+    "exampleEn": "We spotted a tablet clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ máy tính bảng (tablet)."
+  },
+  "television": {
+    "word": "television",
+    "ipa": "/ˈtelɪvɪʒən/",
+    "cefr": "A1",
+    "category": "Electronics",
+    "meaningVi": "ti vi / màn hình truyền hình",
+    "meaningEn": "an electronic screen receiving video broadcasts",
+    "exampleEn": "We spotted a television clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ ti vi / màn hình truyền hình (television)."
+  },
+  "office building": {
+    "word": "office building",
+    "ipa": "/ˈɒfɪs ˈbɪldɪŋ/",
+    "cefr": "B1",
+    "category": "Workplace",
+    "meaningVi": "tòa nhà văn phòng",
+    "meaningEn": "a commercial building housing business offices",
+    "exampleEn": "We spotted an office building clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ tòa nhà văn phòng (office building)."
+  },
+  "camera": {
+    "word": "camera",
+    "ipa": "/ˈkæmərə/",
+    "cefr": "A2",
+    "category": "Media & Tech",
+    "meaningVi": "máy ảnh",
+    "meaningEn": "a device for taking photographs or recording video",
+    "exampleEn": "We spotted a camera clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ máy ảnh (camera)."
+  },
+  "tripod": {
+    "word": "tripod",
+    "ipa": "/ˈtraɪpɒd/",
+    "cefr": "B2",
+    "category": "Media & Tech",
+    "meaningVi": "chân máy ảnh",
+    "meaningEn": "a three-legged stand supporting a camera",
+    "exampleEn": "We spotted a tripod clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ chân máy ảnh (tripod)."
+  },
+  "headphones": {
+    "word": "headphones",
+    "ipa": "/ˈhedfoʊnz/",
+    "cefr": "B1",
+    "category": "Audio & Tech",
+    "meaningVi": "tai nghe chụp tai",
+    "meaningEn": "a pair of earphones worn over the head",
+    "exampleEn": "We spotted a headphones clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ tai nghe chụp tai (headphones)."
+  },
+  "microphone": {
+    "word": "microphone",
+    "ipa": "/ˈmaɪkrəfoʊn/",
+    "cefr": "B1",
+    "category": "Audio & Events",
+    "meaningVi": "micro / ống nói",
+    "meaningEn": "a device converting sound into an electrical signal",
+    "exampleEn": "We spotted a microphone clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ micro / ống nói (microphone)."
+  },
+  "remote control": {
+    "word": "remote control",
+    "ipa": "/rɪˈmoʊt kənˈtroʊl/",
+    "cefr": "B1",
+    "category": "Electronics",
+    "meaningVi": "điều khiển từ xa",
+    "meaningEn": "a handheld wireless device controlling equipment",
+    "exampleEn": "We spotted a remote control clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ điều khiển từ xa (remote control)."
+  },
+  "light bulb": {
+    "word": "light bulb",
+    "ipa": "/laɪt bʌlb/",
+    "cefr": "A2",
+    "category": "Home Hardware",
+    "meaningVi": "bóng đèn",
+    "meaningEn": "a glass bulb producing electric light",
+    "exampleEn": "We spotted a light bulb clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bóng đèn (light bulb)."
+  },
+  "light switch": {
+    "word": "light switch",
+    "ipa": "/laɪt swɪtʃ/",
+    "cefr": "A2",
+    "category": "Home Hardware",
+    "meaningVi": "công tắc đèn",
+    "meaningEn": "a switch turning electric lighting on or off",
+    "exampleEn": "We spotted a light switch clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ công tắc đèn (light switch)."
+  },
+  "power outlet": {
+    "word": "power outlet",
+    "ipa": "/ˈpaʊər ˈaʊtlet/",
+    "cefr": "B1",
+    "category": "Home Hardware",
+    "meaningVi": "ổ cắm & phích cắm điện",
+    "meaningEn": "an electrical socket connecting plugs to power",
+    "exampleEn": "We spotted a power outlet clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ ổ cắm & phích cắm điện (power outlet)."
+  },
+  "flashlight": {
+    "word": "flashlight",
+    "ipa": "/ˈflæʃlaɪt/",
+    "cefr": "B1",
+    "category": "Tools & Emergency",
+    "meaningVi": "đèn pin",
+    "meaningEn": "a small battery-powered portable light",
+    "exampleEn": "We spotted a flashlight clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đèn pin (flashlight)."
+  },
+  "binoculars": {
+    "word": "binoculars",
+    "ipa": "/bɪˈnɒkjələrz/",
+    "cefr": "B2",
+    "category": "Optics & Travel",
+    "meaningVi": "ống nhòm",
+    "meaningEn": "two small telescopes joined for viewing distant objects",
+    "exampleEn": "We spotted a binoculars clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ ống nhòm (binoculars)."
+  },
+  "scale": {
+    "word": "scale",
+    "ipa": "/skeɪl/",
+    "cefr": "B1",
+    "category": "Home & Shipping",
+    "meaningVi": "cái cân",
+    "meaningEn": "an instrument used for weighing objects or people",
+    "exampleEn": "We spotted a scale clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cái cân (scale)."
+  },
+  "scoreboard": {
+    "word": "scoreboard",
+    "ipa": "/ˈskɔːrbɔːrd/",
+    "cefr": "B1",
+    "category": "Sports & Events",
+    "meaningVi": "bảng tỷ số",
+    "meaningEn": "a large board displaying scores during a match",
+    "exampleEn": "We spotted a scoreboard clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bảng tỷ số (scoreboard)."
+  },
+  "hair dryer": {
+    "word": "hair dryer",
+    "ipa": "/her ˈdraɪər/",
+    "cefr": "A2",
+    "category": "Home Appliance",
+    "meaningVi": "máy sấy tóc",
+    "meaningEn": "an electric blower used to dry hair",
+    "exampleEn": "We spotted a hair dryer clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ máy sấy tóc (hair dryer)."
+  },
+  "hand dryer": {
+    "word": "hand dryer",
+    "ipa": "/hænd ˈdraɪər/",
+    "cefr": "B1",
+    "category": "Public Facility",
+    "meaningVi": "máy sấy tay",
+    "meaningEn": "a wall-mounted warm air dryer in restrooms",
+    "exampleEn": "We spotted a hand dryer clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ máy sấy tay (hand dryer)."
+  },
+  "humidifier": {
+    "word": "humidifier",
+    "ipa": "/hjuːˈmɪdɪfaɪər/",
+    "cefr": "B2",
+    "category": "Home Appliance",
+    "meaningVi": "máy tạo ẩm",
+    "meaningEn": "an appliance adding moisture to room air",
+    "exampleEn": "We spotted a humidifier clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ máy tạo ẩm (humidifier)."
+  },
+  "heater": {
+    "word": "heater",
+    "ipa": "/ˈhiːtər/",
+    "cefr": "B1",
+    "category": "Home Appliance",
+    "meaningVi": "máy sưởi",
+    "meaningEn": "an appliance for warming an indoor space",
+    "exampleEn": "We spotted a heater clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ máy sưởi (heater)."
+  },
+  "ceiling fan": {
+    "word": "ceiling fan",
+    "ipa": "/ˈsiːlɪŋ fæn/",
+    "cefr": "B1",
+    "category": "Home Appliance",
+    "meaningVi": "quạt trần",
+    "meaningEn": "a rotating fan suspended from a ceiling",
+    "exampleEn": "We spotted a ceiling fan clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quạt trần (ceiling fan)."
+  },
+  "electric fan": {
+    "word": "electric fan",
+    "ipa": "/ɪˈlektrɪk fæn/",
+    "cefr": "A2",
+    "category": "Home Appliance",
+    "meaningVi": "quạt máy",
+    "meaningEn": "a rotating-blade fan circulating cool air",
+    "exampleEn": "We spotted an electric fan clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quạt máy (electric fan)."
+  },
+  "washing machine": {
+    "word": "washing machine",
+    "ipa": "/ˈwɒʃɪŋ məˈʃiːn/",
+    "cefr": "A2",
+    "category": "Home Appliance",
+    "meaningVi": "máy giặt",
+    "meaningEn": "a home machine for washing clothes",
+    "exampleEn": "We spotted a washing machine clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ máy giặt (washing machine)."
+  },
+  "sewing machine": {
+    "word": "sewing machine",
+    "ipa": "/ˈsoʊɪŋ məˈʃiːn/",
+    "cefr": "B1",
+    "category": "Workshop & Craft",
+    "meaningVi": "máy khâu / máy may",
+    "meaningEn": "a machine with a needle powered to stitch fabric",
+    "exampleEn": "We spotted a sewing machine clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ máy khâu / máy may (sewing machine)."
+  },
+  "refrigerator": {
+    "word": "refrigerator",
+    "ipa": "/rɪˈfrɪdʒəreɪtər/",
+    "cefr": "B1",
+    "category": "Kitchen Appliance",
+    "meaningVi": "tủ lạnh",
+    "meaningEn": "a cooled cabinet preserving food and drinks",
+    "exampleEn": "We spotted a refrigerator clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ tủ lạnh (refrigerator)."
+  },
+  "microwave": {
+    "word": "microwave",
+    "ipa": "/ˈmaɪkrəweɪv/",
+    "cefr": "B1",
+    "category": "Kitchen Appliance",
+    "meaningVi": "lò vi sóng",
+    "meaningEn": "an electric oven heating food rapidly",
+    "exampleEn": "We spotted a microwave clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ lò vi sóng (microwave)."
+  },
+  "oven": {
+    "word": "oven",
+    "ipa": "/ˈʌvən/",
+    "cefr": "A2",
+    "category": "Kitchen Appliance",
+    "meaningVi": "lò nướng",
+    "meaningEn": "an enclosed heated chamber for baking or roasting",
+    "exampleEn": "We spotted an oven clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ lò nướng (oven)."
+  },
+  "stove": {
+    "word": "stove",
+    "ipa": "/stoʊv/",
+    "cefr": "A2",
+    "category": "Kitchen Appliance",
+    "meaningVi": "bếp ga / bếp nấu",
+    "meaningEn": "a kitchen appliance with burners for cooking",
+    "exampleEn": "We spotted a stove clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bếp ga / bếp nấu (stove)."
+  },
+  "toaster": {
+    "word": "toaster",
+    "ipa": "/ˈtoʊstər/",
+    "cefr": "B1",
+    "category": "Kitchen Appliance",
+    "meaningVi": "máy nướng bánh mì",
+    "meaningEn": "an electrical appliance browning sliced bread",
+    "exampleEn": "We spotted a toaster clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ máy nướng bánh mì (toaster)."
+  },
+  "coffee maker": {
+    "word": "coffee maker",
+    "ipa": "/ˈkɒfi ˈmeɪkər/",
+    "cefr": "B1",
+    "category": "Kitchen Appliance",
+    "meaningVi": "máy pha cà phê",
+    "meaningEn": "an appliance brewing fresh coffee automatically",
+    "exampleEn": "We spotted a coffee maker clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ máy pha cà phê (coffee maker)."
+  },
+  "blender": {
+    "word": "blender",
+    "ipa": "/ˈblendər/",
+    "cefr": "B1",
+    "category": "Kitchen Appliance",
+    "meaningVi": "máy xay sinh tố",
+    "meaningEn": "a kitchen appliance mixing or pureeing liquids",
+    "exampleEn": "We spotted a blender clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ máy xay sinh tố (blender)."
+  },
+  "kettle": {
+    "word": "kettle",
+    "ipa": "/ˈketl/",
+    "cefr": "B1",
+    "category": "Kitchen Appliance",
+    "meaningVi": "ấm đun nước",
+    "meaningEn": "a container with a spout used to boil water",
+    "exampleEn": "We spotted a kettle clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ ấm đun nước (kettle)."
+  },
+  "dishwasher": {
+    "word": "dishwasher",
+    "ipa": "/ˈdɪʃwɒʃər/",
+    "cefr": "B1",
+    "category": "Kitchen Appliance",
+    "meaningVi": "máy rửa bát",
+    "meaningEn": "a machine automatically washing dishes",
+    "exampleEn": "We spotted a dishwasher clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ máy rửa bát (dishwasher)."
+  },
+  "food processor": {
+    "word": "food processor",
+    "ipa": "/fuːd ˈprɒsesər/",
+    "cefr": "B2",
+    "category": "Kitchen Appliance",
+    "meaningVi": "máy xay thực phẩm",
+    "meaningEn": "an electric machine for chopping and slicing food",
+    "exampleEn": "We spotted a food processor clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ máy xay thực phẩm (food processor)."
+  },
+  "mixer": {
+    "word": "mixer",
+    "ipa": "/ˈmɪksər/",
+    "cefr": "B1",
+    "category": "Kitchen Appliance",
+    "meaningVi": "máy đánh trứng / máy trộn",
+    "meaningEn": "an appliance with beaters for mixing ingredients",
+    "exampleEn": "We spotted a mixer clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ máy đánh trứng / máy trộn (mixer)."
+  },
+  "pressure cooker": {
+    "word": "pressure cooker",
+    "ipa": "/ˈpreʃər ˈkʊkər/",
+    "cefr": "B2",
+    "category": "Cookware",
+    "meaningVi": "nồi áp suất",
+    "meaningEn": "an airtight pot cooking food fast under steam pressure",
+    "exampleEn": "We spotted a pressure cooker clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ nồi áp suất (pressure cooker)."
+  },
+  "slow cooker": {
+    "word": "slow cooker",
+    "ipa": "/sloʊ ˈkʊkər/",
+    "cefr": "B2",
+    "category": "Cookware",
+    "meaningVi": "nồi nấu chậm",
+    "meaningEn": "a countertop pot simmering meals over hours",
+    "exampleEn": "We spotted a slow cooker clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ nồi nấu chậm (slow cooker)."
+  },
+  "waffle iron": {
+    "word": "waffle iron",
+    "ipa": "/ˈwɒfəl ˈaɪərn/",
+    "cefr": "B2",
+    "category": "Kitchen Appliance",
+    "meaningVi": "máy làm bánh kẹp",
+    "meaningEn": "a hinged heated press for cooking waffles",
+    "exampleEn": "We spotted a waffle iron clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ máy làm bánh kẹp (waffle iron)."
+  },
+  "cup": {
+    "word": "cup",
+    "ipa": "/kʌp/",
+    "cefr": "A1",
+    "category": "Tableware",
+    "meaningVi": "cốc / tách cà phê",
+    "meaningEn": "a small open container for drinking tea or coffee",
+    "exampleEn": "We spotted a cup clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cốc / tách cà phê (cup)."
+  },
+  "mug": {
+    "word": "mug",
+    "ipa": "/mʌɡ/",
+    "cefr": "A2",
+    "category": "Tableware",
+    "meaningVi": "cốc có quai / ca",
+    "meaningEn": "a sturdy cylindrical cup with a handle",
+    "exampleEn": "We spotted a mug clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cốc có quai / ca (mug)."
+  },
+  "wine glass": {
+    "word": "wine glass",
+    "ipa": "/waɪn ɡlæs/",
+    "cefr": "B1",
+    "category": "Tableware",
+    "meaningVi": "ly rượu vang",
+    "meaningEn": "a stemmed glass designed for serving wine",
+    "exampleEn": "We spotted a wine glass clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ ly rượu vang (wine glass)."
+  },
+  "drinking straw": {
+    "word": "drinking straw",
+    "ipa": "/ˈdrɪŋkɪŋ strɔː/",
+    "cefr": "A2",
+    "category": "Tableware",
+    "meaningVi": "ống hút",
+    "meaningEn": "a thin hollow tube used for sipping beverages",
+    "exampleEn": "We spotted a drinking straw clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ ống hút (drinking straw)."
+  },
+  "cake stand": {
+    "word": "cake stand",
+    "ipa": "/keɪk stænd/",
+    "cefr": "B2",
+    "category": "Bakery & Serving",
+    "meaningVi": "đế trưng bày bánh",
+    "meaningEn": "a raised pedestal plate displaying cakes and pastries",
+    "exampleEn": "We spotted a cake stand clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đế trưng bày bánh (cake stand)."
+  },
+  "spice rack": {
+    "word": "spice rack",
+    "ipa": "/spaɪs ræk/",
+    "cefr": "B2",
+    "category": "Kitchen Storage",
+    "meaningVi": "kệ đựng gia vị",
+    "meaningEn": "a rack organizing small jars of cooking spices",
+    "exampleEn": "We spotted a spice rack clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ kệ đựng gia vị (spice rack)."
+  },
+  "wine rack": {
+    "word": "wine rack",
+    "ipa": "/waɪn ræk/",
+    "cefr": "B2",
+    "category": "Dining & Bar",
+    "meaningVi": "kệ để chai rượu vang",
+    "meaningEn": "a wooden or metal frame holding wine bottles horizontally",
+    "exampleEn": "We spotted a wine rack clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ kệ để chai rượu vang (wine rack)."
+  },
+  "barrel": {
+    "word": "barrel",
+    "ipa": "/ˈbærəl/",
+    "cefr": "B1",
+    "category": "Industry & Storage",
+    "meaningVi": "thùng phi / thùng gỗ",
+    "meaningEn": "a large cylindrical wooden or metal drum container",
+    "exampleEn": "We spotted a barrel clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ thùng phi / thùng gỗ (barrel)."
+  },
+  "bottle": {
+    "word": "bottle",
+    "ipa": "/ˈbɒtl/",
+    "cefr": "A1",
+    "category": "Containers",
+    "meaningVi": "chai / lọ",
+    "meaningEn": "a rigid container with a narrow neck for liquids",
+    "exampleEn": "We spotted a bottle clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ chai / lọ (bottle)."
+  },
+  "jug": {
+    "word": "jug",
+    "ipa": "/dʒʌɡ/",
+    "cefr": "B1",
+    "category": "Tableware",
+    "meaningVi": "bình có tay cầm",
+    "meaningEn": "a large container with a handle for pouring liquids",
+    "exampleEn": "We spotted a jug clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bình có tay cầm (jug)."
+  },
+  "pitcher": {
+    "word": "pitcher",
+    "ipa": "/ˈpɪtʃər/",
+    "cefr": "B2",
+    "category": "Tableware",
+    "meaningVi": "bình rót nước",
+    "meaningEn": "a container with a spout for serving water or juice",
+    "exampleEn": "We spotted a pitcher clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bình rót nước (pitcher)."
+  },
+  "bowl": {
+    "word": "bowl",
+    "ipa": "/boʊl/",
+    "cefr": "A2",
+    "category": "Tableware",
+    "meaningVi": "cái tô / bát",
+    "meaningEn": "a round deep dish holding soup or salad",
+    "exampleEn": "We spotted a bowl clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cái tô / bát (bowl)."
+  },
+  "mixing bowl": {
+    "word": "mixing bowl",
+    "ipa": "/ˈmɪksɪŋ boʊl/",
+    "cefr": "B1",
+    "category": "Cookware",
+    "meaningVi": "âu trộn bột / tô lớn",
+    "meaningEn": "a deep bowl used while preparing food",
+    "exampleEn": "We spotted a mixing bowl clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ âu trộn bột / tô lớn (mixing bowl)."
+  },
+  "plate": {
+    "word": "plate",
+    "ipa": "/pleɪt/",
+    "cefr": "A2",
+    "category": "Tableware",
+    "meaningVi": "cái đĩa",
+    "meaningEn": "a flat dish from which meals are served",
+    "exampleEn": "We spotted a plate clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cái đĩa (plate)."
+  },
+  "platter": {
+    "word": "platter",
+    "ipa": "/ˈplætər/",
+    "cefr": "B2",
+    "category": "Tableware",
+    "meaningVi": "đĩa lớn bày thức ăn",
+    "meaningEn": "a large flat dish used for serving shared food",
+    "exampleEn": "We spotted a platter clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đĩa lớn bày thức ăn (platter)."
+  },
+  "saucer": {
+    "word": "saucer",
+    "ipa": "/ˈsɔːsər/",
+    "cefr": "B2",
+    "category": "Tableware",
+    "meaningVi": "đĩa lót tách",
+    "meaningEn": "a small shallow dish placed beneath a cup",
+    "exampleEn": "We spotted a saucer clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đĩa lót tách (saucer)."
+  },
+  "serving tray": {
+    "word": "serving tray",
+    "ipa": "/ˈsɜːrvɪŋ treɪ/",
+    "cefr": "B1",
+    "category": "Hospitality",
+    "meaningVi": "khay phục vụ",
+    "meaningEn": "a flat tray used by waiters to carry drinks or plates",
+    "exampleEn": "We spotted a serving tray clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ khay phục vụ (serving tray)."
+  },
+  "fork": {
+    "word": "fork",
+    "ipa": "/fɔːrk/",
+    "cefr": "A2",
+    "category": "Cutlery",
+    "meaningVi": "cái nĩa",
+    "meaningEn": "a pronged utensil used for lifting food",
+    "exampleEn": "We spotted a fork clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cái nĩa (fork)."
+  },
+  "knife": {
+    "word": "knife",
+    "ipa": "/naɪf/",
+    "cefr": "A2",
+    "category": "Cutlery & Tools",
+    "meaningVi": "con dao",
+    "meaningEn": "a sharp cutting blade attached to a handle",
+    "exampleEn": "We spotted a knife clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con dao (knife)."
+  },
+  "kitchen knife": {
+    "word": "kitchen knife",
+    "ipa": "/ˈkɪtʃən naɪf/",
+    "cefr": "A2",
+    "category": "Cookware",
+    "meaningVi": "dao làm bếp",
+    "meaningEn": "a sharp knife for slicing vegetables or meat",
+    "exampleEn": "We spotted a kitchen knife clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ dao làm bếp (kitchen knife)."
+  },
+  "spoon": {
+    "word": "spoon",
+    "ipa": "/spuːn/",
+    "cefr": "A2",
+    "category": "Cutlery",
+    "meaningVi": "cái thìa / muỗng",
+    "meaningEn": "an oval-bowled utensil for soup or stirring",
+    "exampleEn": "We spotted a spoon clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cái thìa / muỗng (spoon)."
+  },
+  "chopsticks": {
+    "word": "chopsticks",
+    "ipa": "/ˈtʃɒpstɪks/",
+    "cefr": "B1",
+    "category": "Cutlery",
+    "meaningVi": "đôi đũa",
+    "meaningEn": "a pair of slender sticks held in one hand for eating",
+    "exampleEn": "We spotted a chopsticks clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đôi đũa (chopsticks)."
+  },
+  "spatula": {
+    "word": "spatula",
+    "ipa": "/ˈspætʃələ/",
+    "cefr": "B2",
+    "category": "Cookware",
+    "meaningVi": "xẻng lật chảo / phới dẹt",
+    "meaningEn": "a broad flat blade for flipping or spreading food",
+    "exampleEn": "We spotted a spatula clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ xẻng lật chảo / phới dẹt (spatula)."
+  },
+  "whisk": {
+    "word": "whisk",
+    "ipa": "/wɪsk/",
+    "cefr": "B2",
+    "category": "Cookware",
+    "meaningVi": "phới đánh trứng",
+    "meaningEn": "a wire utensil for whipping eggs or cream",
+    "exampleEn": "We spotted a whisk clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ phới đánh trứng (whisk)."
+  },
+  "ladle": {
+    "word": "ladle",
+    "ipa": "/ˈleɪdl/",
+    "cefr": "B2",
+    "category": "Cookware",
+    "meaningVi": "muôi múc canh",
+    "meaningEn": "a long-handled deep spoon for serving soup",
+    "exampleEn": "We spotted a ladle clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ muôi múc canh (ladle)."
+  },
+  "cutting board": {
+    "word": "cutting board",
+    "ipa": "/ˈkʌtɪŋ bɔːrd/",
+    "cefr": "B1",
+    "category": "Cookware",
+    "meaningVi": "cái thớt",
+    "meaningEn": "a wooden or plastic board for chopping food",
+    "exampleEn": "We spotted a cutting board clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cái thớt (cutting board)."
+  },
+  "frying pan": {
+    "word": "frying pan",
+    "ipa": "/ˈfraɪɪŋ pæn/",
+    "cefr": "A2",
+    "category": "Cookware",
+    "meaningVi": "chảo rán",
+    "meaningEn": "a flat-bottomed pan with a long handle for frying",
+    "exampleEn": "We spotted a frying pan clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ chảo rán (frying pan)."
+  },
+  "wok": {
+    "word": "wok",
+    "ipa": "/wɒk/",
+    "cefr": "B2",
+    "category": "Cookware",
+    "meaningVi": "chảo sâu lòng",
+    "meaningEn": "a round-bottomed metal cooking pan for stir-frying",
+    "exampleEn": "We spotted a wok clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ chảo sâu lòng (wok)."
+  },
+  "measuring cup": {
+    "word": "measuring cup",
+    "ipa": "/ˈmeʒərɪŋ kʌp/",
+    "cefr": "B1",
+    "category": "Cookware",
+    "meaningVi": "ca đong định lượng",
+    "meaningEn": "a marked cup measuring cooking ingredients",
+    "exampleEn": "We spotted a measuring cup clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ ca đong định lượng (measuring cup)."
+  },
+  "bottle opener": {
+    "word": "bottle opener",
+    "ipa": "/ˈbɒtl ˈoʊpənər/",
+    "cefr": "B1",
+    "category": "Kitchen Tool",
+    "meaningVi": "đồ khui nắp chai",
+    "meaningEn": "a tool designed to lever off metal bottle caps",
+    "exampleEn": "We spotted a bottle opener clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đồ khui nắp chai (bottle opener)."
+  },
+  "can opener": {
+    "word": "can opener",
+    "ipa": "/kæn ˈoʊpənər/",
+    "cefr": "B1",
+    "category": "Kitchen Tool",
+    "meaningVi": "đồ mở hộp",
+    "meaningEn": "a handheld device slicing open metal food cans",
+    "exampleEn": "We spotted a can opener clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đồ mở hộp (can opener)."
+  },
+  "pizza cutter": {
+    "word": "pizza cutter",
+    "ipa": "/ˈpiːtsə ˈkʌtər/",
+    "cefr": "B1",
+    "category": "Kitchen Tool",
+    "meaningVi": "dao cắt bánh pizza",
+    "meaningEn": "a rolling wheel blade used to slice pizza",
+    "exampleEn": "We spotted a pizza cutter clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ dao cắt bánh pizza (pizza cutter)."
+  },
+  "seasoning shakers": {
+    "word": "seasoning shakers",
+    "ipa": "/ˈsiːzənɪŋ ˈʃeɪkərz/",
+    "cefr": "B2",
+    "category": "Dining",
+    "meaningVi": "lọ rắc muối tiêu",
+    "meaningEn": "small table containers with holes for salt and pepper",
+    "exampleEn": "We spotted a seasoning shakers clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ lọ rắc muối tiêu (seasoning shakers)."
+  },
+  "teapot": {
+    "word": "teapot",
+    "ipa": "/ˈtiːpɒt/",
+    "cefr": "B1",
+    "category": "Tableware",
+    "meaningVi": "ấm pha trà",
+    "meaningEn": "a pot with a lid and spout for steeping tea",
+    "exampleEn": "We spotted a teapot clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ ấm pha trà (teapot)."
+  },
+  "picnic basket": {
+    "word": "picnic basket",
+    "ipa": "/ˈpɪknɪk ˈbæskɪt/",
+    "cefr": "B1",
+    "category": "Outdoors",
+    "meaningVi": "giỏ dã ngoại",
+    "meaningEn": "a woven basket carrying meals outdoors",
+    "exampleEn": "We spotted a picnic basket clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ giỏ dã ngoại (picnic basket)."
+  },
+  "paper towel": {
+    "word": "paper towel",
+    "ipa": "/ˈpeɪpər ˈtaʊəl/",
+    "cefr": "B1",
+    "category": "Household",
+    "meaningVi": "khăn giấy cuộn bếp",
+    "meaningEn": "absorbent disposable paper sheets for wiping",
+    "exampleEn": "We spotted a paper towel clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ khăn giấy cuộn bếp (paper towel)."
+  },
+  "tin can": {
+    "word": "tin can",
+    "ipa": "/tɪn kæn/",
+    "cefr": "B1",
+    "category": "Packaging",
+    "meaningVi": "lon đồ hộp",
+    "meaningEn": "a sealed metal container holding preserved food",
+    "exampleEn": "We spotted a tin can clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ lon đồ hộp (tin can)."
+  },
+  "box": {
+    "word": "box",
+    "ipa": "/bɒks/",
+    "cefr": "A1",
+    "category": "Packaging & Shipping",
+    "meaningVi": "cái hộp / thùng carton",
+    "meaningEn": "a container with flat sides used for packing or storage",
+    "exampleEn": "We spotted a box clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cái hộp / thùng carton (box)."
+  },
+  "container": {
+    "word": "container",
+    "ipa": "/kənˈteɪnər/",
+    "cefr": "B1",
+    "category": "Shipping & Kitchen",
+    "meaningVi": "hộp đựng / thùng chứa",
+    "meaningEn": "an object used for holding or transporting items",
+    "exampleEn": "We spotted a container clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ hộp đựng / thùng chứa (container)."
+  },
+  "plastic bag": {
+    "word": "plastic bag",
+    "ipa": "/ˈplæstɪk bæɡ/",
+    "cefr": "A2",
+    "category": "Retail & Packaging",
+    "meaningVi": "túi ni-lông",
+    "meaningEn": "a lightweight flexible bag made of thin plastic",
+    "exampleEn": "We spotted a plastic bag clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ túi ni-lông (plastic bag)."
+  },
+  "apple": {
+    "word": "apple",
+    "ipa": "/ˈæpəl/",
+    "cefr": "A1",
+    "category": "Fruit",
+    "meaningVi": "quả táo",
+    "meaningEn": "a round crisp sweet tree fruit",
+    "exampleEn": "We spotted an apple clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quả táo (apple)."
+  },
+  "banana": {
+    "word": "banana",
+    "ipa": "/bəˈnænə/",
+    "cefr": "A1",
+    "category": "Fruit",
+    "meaningVi": "quả chuối",
+    "meaningEn": "a long curved yellow tropical fruit",
+    "exampleEn": "We spotted a banana clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quả chuối (banana)."
+  },
+  "orange": {
+    "word": "orange",
+    "ipa": "/ˈɔːrɪndʒ/",
+    "cefr": "A1",
+    "category": "Fruit",
+    "meaningVi": "quả cam",
+    "meaningEn": "a round juicy citrus fruit",
+    "exampleEn": "We spotted an orange clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quả cam (orange)."
+  },
+  "lemon": {
+    "word": "lemon",
+    "ipa": "/ˈlemən/",
+    "cefr": "A2",
+    "category": "Fruit",
+    "meaningVi": "quả chanh vàng",
+    "meaningEn": "a bright yellow sour citrus fruit",
+    "exampleEn": "We spotted a lemon clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quả chanh vàng (lemon)."
+  },
+  "strawberry": {
+    "word": "strawberry",
+    "ipa": "/ˈstrɔːberi/",
+    "cefr": "A2",
+    "category": "Fruit",
+    "meaningVi": "quả dâu tây",
+    "meaningEn": "a sweet red berry studded with tiny seeds",
+    "exampleEn": "We spotted a strawberry clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quả dâu tây (strawberry)."
+  },
+  "grape": {
+    "word": "grape",
+    "ipa": "/ɡreɪp/",
+    "cefr": "A2",
+    "category": "Fruit",
+    "meaningVi": "quả nho",
+    "meaningEn": "a small round juicy fruit growing in clusters",
+    "exampleEn": "We spotted a grape clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quả nho (grape)."
+  },
+  "watermelon": {
+    "word": "watermelon",
+    "ipa": "/ˈwɔːtərmelən/",
+    "cefr": "A2",
+    "category": "Fruit",
+    "meaningVi": "quả dưa hấu",
+    "meaningEn": "a large melon with green rind and sweet red flesh",
+    "exampleEn": "We spotted a watermelon clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quả dưa hấu (watermelon)."
+  },
+  "pineapple": {
+    "word": "pineapple",
+    "ipa": "/ˈpaɪnæpəl/",
+    "cefr": "A2",
+    "category": "Fruit",
+    "meaningVi": "quả dứa / thơm",
+    "meaningEn": "a large tropical fruit with spiky skin and sweet yellow flesh",
+    "exampleEn": "We spotted a pineapple clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quả dứa / thơm (pineapple)."
+  },
+  "peach": {
+    "word": "peach",
+    "ipa": "/piːtʃ/",
+    "cefr": "A2",
+    "category": "Fruit",
+    "meaningVi": "quả đào",
+    "meaningEn": "a soft round fruit with fuzzy skin",
+    "exampleEn": "We spotted a peach clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quả đào (peach)."
+  },
+  "pear": {
+    "word": "pear",
+    "ipa": "/per/",
+    "cefr": "A2",
+    "category": "Fruit",
+    "meaningVi": "quả lê",
+    "meaningEn": "a sweet juicy bell-shaped fruit",
+    "exampleEn": "We spotted a pear clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quả lê (pear)."
+  },
+  "mango": {
+    "word": "mango",
+    "ipa": "/ˈmæŋɡoʊ/",
+    "cefr": "A2",
+    "category": "Fruit",
+    "meaningVi": "quả xoài",
+    "meaningEn": "a sweet tropical stone fruit with golden flesh",
+    "exampleEn": "We spotted a mango clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quả xoài (mango)."
+  },
+  "coconut": {
+    "word": "coconut",
+    "ipa": "/ˈkoʊkənʌt/",
+    "cefr": "B1",
+    "category": "Fruit",
+    "meaningVi": "quả dừa",
+    "meaningEn": "a large brown hard-shelled tropical fruit",
+    "exampleEn": "We spotted a coconut clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quả dừa (coconut)."
+  },
+  "cantaloupe": {
+    "word": "cantaloupe",
+    "ipa": "/ˈkæntəluːp/",
+    "cefr": "B2",
+    "category": "Fruit",
+    "meaningVi": "quả dưa lưới",
+    "meaningEn": "a round melon with netted skin and orange flesh",
+    "exampleEn": "We spotted a cantaloupe clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quả dưa lưới (cantaloupe)."
+  },
+  "pomegranate": {
+    "word": "pomegranate",
+    "ipa": "/ˈpɒmɪɡrænɪt/",
+    "cefr": "C1",
+    "category": "Fruit",
+    "meaningVi": "quả lựu",
+    "meaningEn": "a round fruit packed with ruby-red edible seeds",
+    "exampleEn": "We spotted a pomegranate clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quả lựu (pomegranate)."
+  },
+  "tomato": {
+    "word": "tomato",
+    "ipa": "/təˈmeɪtoʊ/",
+    "cefr": "A1",
+    "category": "Vegetable",
+    "meaningVi": "quả cà chua",
+    "meaningEn": "a glossy red soft fruit used as a vegetable",
+    "exampleEn": "We spotted a tomato clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quả cà chua (tomato)."
+  },
+  "potato": {
+    "word": "potato",
+    "ipa": "/pəˈteɪtoʊ/",
+    "cefr": "A1",
+    "category": "Vegetable",
+    "meaningVi": "củ khoai tây",
+    "meaningEn": "a starchy root vegetable widely cooked",
+    "exampleEn": "We spotted a potato clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ củ khoai tây (potato)."
+  },
+  "carrot": {
+    "word": "carrot",
+    "ipa": "/ˈkærət/",
+    "cefr": "A2",
+    "category": "Vegetable",
+    "meaningVi": "củ cà rốt",
+    "meaningEn": "a crisp tapering orange root vegetable",
+    "exampleEn": "We spotted a carrot clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ củ cà rốt (carrot)."
+  },
+  "cucumber": {
+    "word": "cucumber",
+    "ipa": "/ˈkjuːkʌmbər/",
+    "cefr": "A2",
+    "category": "Vegetable",
+    "meaningVi": "quả dưa chuột",
+    "meaningEn": "a long green crisp salad vegetable",
+    "exampleEn": "We spotted a cucumber clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quả dưa chuột (cucumber)."
+  },
+  "bell pepper": {
+    "word": "bell pepper",
+    "ipa": "/bel ˈpepər/",
+    "cefr": "B1",
+    "category": "Vegetable",
+    "meaningVi": "ớt chuông",
+    "meaningEn": "a mild hollow sweet pepper in red, yellow, or green",
+    "exampleEn": "We spotted a bell pepper clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ ớt chuông (bell pepper)."
+  },
+  "broccoli": {
+    "word": "broccoli",
+    "ipa": "/ˈbrɒkəli/",
+    "cefr": "B1",
+    "category": "Vegetable",
+    "meaningVi": "súp lơ xanh",
+    "meaningEn": "a green vegetable with dense flower heads",
+    "exampleEn": "We spotted a broccoli clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ súp lơ xanh (broccoli)."
+  },
+  "cabbage": {
+    "word": "cabbage",
+    "ipa": "/ˈkæbɪdʒ/",
+    "cefr": "B1",
+    "category": "Vegetable",
+    "meaningVi": "bắp cải",
+    "meaningEn": "a leafy green or purple round vegetable",
+    "exampleEn": "We spotted a cabbage clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bắp cải (cabbage)."
+  },
+  "mushroom": {
+    "word": "mushroom",
+    "ipa": "/ˈmʌʃruːm/",
+    "cefr": "A2",
+    "category": "Food & Produce",
+    "meaningVi": "nấm",
+    "meaningEn": "an edible fungus with a stemmed cap",
+    "exampleEn": "We spotted a mushroom clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ nấm (mushroom)."
+  },
+  "pumpkin": {
+    "word": "pumpkin",
+    "ipa": "/ˈpʌmpkɪn/",
+    "cefr": "A2",
+    "category": "Vegetable",
+    "meaningVi": "quả bí ngô",
+    "meaningEn": "a large rounded orange-skinned squash",
+    "exampleEn": "We spotted a pumpkin clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quả bí ngô (pumpkin)."
+  },
+  "zucchini": {
+    "word": "zucchini",
+    "ipa": "/zuːˈkiːni/",
+    "cefr": "B2",
+    "category": "Vegetable",
+    "meaningVi": "quả bí ngòi",
+    "meaningEn": "a dark green summer squash shaped like a cucumber",
+    "exampleEn": "We spotted a zucchini clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quả bí ngòi (zucchini)."
+  },
+  "radish": {
+    "word": "radish",
+    "ipa": "/ˈrædɪʃ/",
+    "cefr": "B2",
+    "category": "Vegetable",
+    "meaningVi": "củ cải",
+    "meaningEn": "a crisp pungent small root vegetable",
+    "exampleEn": "We spotted a radish clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ củ cải (radish)."
+  },
+  "asparagus": {
+    "word": "asparagus",
+    "ipa": "/əˈspærəɡəs/",
+    "cefr": "B2",
+    "category": "Vegetable",
+    "meaningVi": "măng tây",
+    "meaningEn": "tender edible green spears cooked as a vegetable",
+    "exampleEn": "We spotted an asparagus clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ măng tây (asparagus)."
+  },
+  "bread": {
+    "word": "bread",
+    "ipa": "/bred/",
+    "cefr": "A1",
+    "category": "Bakery",
+    "meaningVi": "bánh mì ổ",
+    "meaningEn": "a staple baked food made from flour and water",
+    "exampleEn": "We spotted a bread clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bánh mì ổ (bread)."
+  },
+  "bagel": {
+    "word": "bagel",
+    "ipa": "/ˈbeɪɡəl/",
+    "cefr": "B2",
+    "category": "Bakery",
+    "meaningVi": "bánh mì vòng",
+    "meaningEn": "a dense ring-shaped bread roll",
+    "exampleEn": "We spotted a bagel clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bánh mì vòng (bagel)."
+  },
+  "croissant": {
+    "word": "croissant",
+    "ipa": "/krwɑːˈsɒnt/",
+    "cefr": "B1",
+    "category": "Bakery",
+    "meaningVi": "bánh sừng bò",
+    "meaningEn": "a flaky crescent-shaped pastry",
+    "exampleEn": "We spotted a croissant clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bánh sừng bò (croissant)."
+  },
+  "cake": {
+    "word": "cake",
+    "ipa": "/keɪk/",
+    "cefr": "A1",
+    "category": "Bakery & Dessert",
+    "meaningVi": "bánh ngọt / bánh kem",
+    "meaningEn": "a sweet baked dessert often frosted for celebrations",
+    "exampleEn": "We spotted a cake clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bánh ngọt / bánh kem (cake)."
+  },
+  "cookie": {
+    "word": "cookie",
+    "ipa": "/ˈkʊki/",
+    "cefr": "A1",
+    "category": "Bakery & Snack",
+    "meaningVi": "bánh quy",
+    "meaningEn": "a small flat baked sweet treat",
+    "exampleEn": "We spotted a cookie clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bánh quy (cookie)."
+  },
+  "doughnut": {
+    "word": "doughnut",
+    "ipa": "/ˈdoʊnʌt/",
+    "cefr": "A2",
+    "category": "Bakery & Snack",
+    "meaningVi": "bánh rán vòng",
+    "meaningEn": "a sweet fried dough ring coated with glaze",
+    "exampleEn": "We spotted a doughnut clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bánh rán vòng (doughnut)."
+  },
+  "muffin": {
+    "word": "muffin",
+    "ipa": "/ˈmʌfɪn/",
+    "cefr": "B1",
+    "category": "Bakery",
+    "meaningVi": "bánh nướng xốp nhỏ",
+    "meaningEn": "a small cup-shaped quick bread or sweet cake",
+    "exampleEn": "We spotted a muffin clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bánh nướng xốp nhỏ (muffin)."
+  },
+  "pancake": {
+    "word": "pancake",
+    "ipa": "/ˈpænkeɪk/",
+    "cefr": "A2",
+    "category": "Breakfast",
+    "meaningVi": "bánh kếp",
+    "meaningEn": "a thin flat cake cooked in a pan with syrup",
+    "exampleEn": "We spotted a pancake clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bánh kếp (pancake)."
+  },
+  "waffle": {
+    "word": "waffle",
+    "ipa": "/ˈwɒfəl/",
+    "cefr": "B1",
+    "category": "Breakfast",
+    "meaningVi": "bánh quế ô vuông",
+    "meaningEn": "a crisp batter cake baked with a grid pattern",
+    "exampleEn": "We spotted a waffle clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bánh quế ô vuông (waffle)."
+  },
+  "pastry": {
+    "word": "pastry",
+    "ipa": "/ˈpeɪstri/",
+    "cefr": "B1",
+    "category": "Bakery",
+    "meaningVi": "bánh ngọt nướng",
+    "meaningEn": "rich baked goods made with laminated dough",
+    "exampleEn": "We spotted a pastry clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bánh ngọt nướng (pastry)."
+  },
+  "tart": {
+    "word": "tart",
+    "ipa": "/tɑːrt/",
+    "cefr": "B2",
+    "category": "Bakery",
+    "meaningVi": "bánh tart nhân trái cây",
+    "meaningEn": "an open pastry case filled with fruit or custard",
+    "exampleEn": "We spotted a tart clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bánh tart nhân trái cây (tart)."
+  },
+  "pretzel": {
+    "word": "pretzel",
+    "ipa": "/ˈpretsəl/",
+    "cefr": "B2",
+    "category": "Snack",
+    "meaningVi": "bánh quy xoắn",
+    "meaningEn": "a salted baked biscuit twisted into a knot",
+    "exampleEn": "We spotted a pretzel clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bánh quy xoắn (pretzel)."
+  },
+  "pizza": {
+    "word": "pizza",
+    "ipa": "/ˈpiːtsə/",
+    "cefr": "A1",
+    "category": "Meal & Dining",
+    "meaningVi": "bánh pizza",
+    "meaningEn": "a baked flatbread topped with tomato sauce and cheese",
+    "exampleEn": "We spotted a pizza clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bánh pizza (pizza)."
+  },
+  "hamburger": {
+    "word": "hamburger",
+    "ipa": "/ˈhæmbɜːrɡər/",
+    "cefr": "A1",
+    "category": "Meal & Fast Food",
+    "meaningVi": "bánh mì kẹp thịt bò",
+    "meaningEn": "a cooked meat patty served inside a round bun",
+    "exampleEn": "We spotted a hamburger clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bánh mì kẹp thịt bò (hamburger)."
+  },
+  "hot dog": {
+    "word": "hot dog",
+    "ipa": "/hɒt dɒɡ/",
+    "cefr": "A2",
+    "category": "Meal & Fast Food",
+    "meaningVi": "bánh mì kẹp xúc xích",
+    "meaningEn": "a cooked sausage served inside a sliced bun",
+    "exampleEn": "We spotted a hot dog clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bánh mì kẹp xúc xích (hot dog)."
+  },
+  "sandwich": {
+    "word": "sandwich",
+    "ipa": "/ˈsænwɪtʃ/",
+    "cefr": "A1",
+    "category": "Meal & Cafe",
+    "meaningVi": "bánh mì kẹp",
+    "meaningEn": "two slices of bread with a savory filling between",
+    "exampleEn": "We spotted a sandwich clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bánh mì kẹp (sandwich)."
+  },
+  "taco": {
+    "word": "taco",
+    "ipa": "/ˈtɑːkoʊ/",
+    "cefr": "B1",
+    "category": "Meal & Dining",
+    "meaningVi": "bánh taco Mexico",
+    "meaningEn": "a folded tortilla filled with meat and salsa",
+    "exampleEn": "We spotted a taco clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bánh taco Mexico (taco)."
+  },
+  "burrito": {
+    "word": "burrito",
+    "ipa": "/bəˈriːtoʊ/",
+    "cefr": "B1",
+    "category": "Meal & Dining",
+    "meaningVi": "bánh cuốn burrito",
+    "meaningEn": "a large flour tortilla wrapped around beans and rice",
+    "exampleEn": "We spotted a burrito clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bánh cuốn burrito (burrito)."
+  },
+  "pasta": {
+    "word": "pasta",
+    "ipa": "/ˈpɑːstə/",
+    "cefr": "A2",
+    "category": "Meal & Dining",
+    "meaningVi": "mì Ý",
+    "meaningEn": "an Italian dish made from wheat dough in shapes",
+    "exampleEn": "We spotted a pasta clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ mì Ý (pasta)."
+  },
+  "salad": {
+    "word": "salad",
+    "ipa": "/ˈsæləd/",
+    "cefr": "A1",
+    "category": "Meal & Dining",
+    "meaningVi": "món rau trộn / salad",
+    "meaningEn": "a cold dish of mixed vegetables with dressing",
+    "exampleEn": "We spotted a salad clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ món rau trộn / salad (salad)."
+  },
+  "sushi": {
+    "word": "sushi",
+    "ipa": "/ˈsuːʃi/",
+    "cefr": "A2",
+    "category": "Meal & Dining",
+    "meaningVi": "cơm cuộn sushi",
+    "meaningEn": "a Japanese dish of vinegared rice and seafood",
+    "exampleEn": "We spotted a sushi clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cơm cuộn sushi (sushi)."
+  },
+  "egg": {
+    "word": "egg",
+    "ipa": "/eɡ/",
+    "cefr": "A1",
+    "category": "Food & Cooking",
+    "meaningVi": "quả trứng",
+    "meaningEn": "an oval food item laid by birds used in cooking",
+    "exampleEn": "We spotted an egg clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quả trứng (egg)."
+  },
+  "cheese": {
+    "word": "cheese",
+    "ipa": "/tʃiːz/",
+    "cefr": "A1",
+    "category": "Dairy & Food",
+    "meaningVi": "phô mai",
+    "meaningEn": "a solid dairy food made from pressed milk curds",
+    "exampleEn": "We spotted a cheese clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ phô mai (cheese)."
+  },
+  "ice cream": {
+    "word": "ice cream",
+    "ipa": "/aɪs kriːm/",
+    "cefr": "A1",
+    "category": "Dessert",
+    "meaningVi": "kem lạnh",
+    "meaningEn": "a sweet frozen dairy dessert",
+    "exampleEn": "We spotted an ice cream clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ kem lạnh (ice cream)."
+  },
+  "candy": {
+    "word": "candy",
+    "ipa": "/ˈkændi/",
+    "cefr": "A1",
+    "category": "Snack",
+    "meaningVi": "viên kẹo",
+    "meaningEn": "a sweet confection made primarily with sugar",
+    "exampleEn": "We spotted a candy clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ viên kẹo (candy)."
+  },
+  "popcorn": {
+    "word": "popcorn",
+    "ipa": "/ˈpɒpkɔːrn/",
+    "cefr": "A2",
+    "category": "Snack & Cinema",
+    "meaningVi": "bỏng ngô",
+    "meaningEn": "heated corn kernels popped into light snacks",
+    "exampleEn": "We spotted a popcorn clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bỏng ngô (popcorn)."
+  },
+  "french fries": {
+    "word": "french fries",
+    "ipa": "/frentʃ fraɪz/",
+    "cefr": "A2",
+    "category": "Food & Side",
+    "meaningVi": "khoai tây chiên",
+    "meaningEn": "thin strips of potato deep-fried until crisp",
+    "exampleEn": "We spotted a french fries clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ khoai tây chiên (french fries)."
+  },
+  "coffee": {
+    "word": "coffee",
+    "ipa": "/ˈkɒfi/",
+    "cefr": "A1",
+    "category": "Beverage",
+    "meaningVi": "cà phê",
+    "meaningEn": "a hot brewed drink made from roasted coffee beans",
+    "exampleEn": "We spotted a coffee clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cà phê (coffee)."
+  },
+  "tea": {
+    "word": "tea",
+    "ipa": "/tiː/",
+    "cefr": "A1",
+    "category": "Beverage",
+    "meaningVi": "nước trà",
+    "meaningEn": "a hot aromatic drink infused from dried tea leaves",
+    "exampleEn": "We spotted a tea clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ nước trà (tea)."
+  },
+  "milk": {
+    "word": "milk",
+    "ipa": "/mɪlk/",
+    "cefr": "A1",
+    "category": "Beverage & Dairy",
+    "meaningVi": "sữa tươi",
+    "meaningEn": "a nutritious white dairy liquid",
+    "exampleEn": "We spotted a milk clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ sữa tươi (milk)."
+  },
+  "juice": {
+    "word": "juice",
+    "ipa": "/dʒuːs/",
+    "cefr": "A1",
+    "category": "Beverage",
+    "meaningVi": "nước ép trái cây",
+    "meaningEn": "liquid extracted naturally from ripe fruit",
+    "exampleEn": "We spotted a juice clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ nước ép trái cây (juice)."
+  },
+  "wine": {
+    "word": "wine",
+    "ipa": "/waɪn/",
+    "cefr": "A2",
+    "category": "Beverage",
+    "meaningVi": "rượu vang",
+    "meaningEn": "an alcoholic beverage fermented from grapes",
+    "exampleEn": "We spotted a wine clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ rượu vang (wine)."
+  },
+  "beer": {
+    "word": "beer",
+    "ipa": "/bɪr/",
+    "cefr": "A2",
+    "category": "Beverage",
+    "meaningVi": "bia",
+    "meaningEn": "an alcoholic beverage brewed from malted grain and hops",
+    "exampleEn": "We spotted a beer clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bia (beer)."
+  },
+  "cocktail": {
+    "word": "cocktail",
+    "ipa": "/ˈkɒkteɪl/",
+    "cefr": "B1",
+    "category": "Hospitality & Bar",
+    "meaningVi": "đồ uống pha chế cocktail",
+    "meaningEn": "a mixed chilled drink combining spirits and juices",
+    "exampleEn": "We spotted a cocktail clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đồ uống pha chế cocktail (cocktail)."
+  },
+  "person": {
+    "word": "person",
+    "ipa": "/ˈpɜːrsən/",
+    "cefr": "A1",
+    "category": "People",
+    "meaningVi": "người",
+    "meaningEn": "an individual human being",
+    "exampleEn": "We spotted a person clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ người (person)."
+  },
+  "man": {
+    "word": "man",
+    "ipa": "/mæn/",
+    "cefr": "A1",
+    "category": "People",
+    "meaningVi": "người đàn ông",
+    "meaningEn": "an adult male person",
+    "exampleEn": "We spotted a man clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ người đàn ông (man)."
+  },
+  "woman": {
+    "word": "woman",
+    "ipa": "/ˈwʊmən/",
+    "cefr": "A1",
+    "category": "People",
+    "meaningVi": "người phụ nữ",
+    "meaningEn": "an adult female person",
+    "exampleEn": "We spotted a woman clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ người phụ nữ (woman)."
+  },
+  "boy": {
+    "word": "boy",
+    "ipa": "/bɔɪ/",
+    "cefr": "A1",
+    "category": "People",
+    "meaningVi": "bé trai",
+    "meaningEn": "a male child or young youth",
+    "exampleEn": "We spotted a boy clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bé trai (boy)."
+  },
+  "girl": {
+    "word": "girl",
+    "ipa": "/ɡɜːrl/",
+    "cefr": "A1",
+    "category": "People",
+    "meaningVi": "bé gái",
+    "meaningEn": "a female child or young youth",
+    "exampleEn": "We spotted a girl clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bé gái (girl)."
+  },
+  "suit": {
+    "word": "suit",
+    "ipa": "/suːt/",
+    "cefr": "B1",
+    "category": "Business Attire",
+    "meaningVi": "bộ đồ vest",
+    "meaningEn": "a formal jacket and trousers of matching fabric",
+    "exampleEn": "We spotted a suit clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bộ đồ vest (suit)."
+  },
+  "tie": {
+    "word": "tie",
+    "ipa": "/taɪ/",
+    "cefr": "A2",
+    "category": "Business Attire",
+    "meaningVi": "cà vạt",
+    "meaningEn": "a formal strip of cloth tied neatly beneath a shirt collar",
+    "exampleEn": "We spotted a tie clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cà vạt (tie)."
+  },
+  "shirt": {
+    "word": "shirt",
+    "ipa": "/ʃɜːrt/",
+    "cefr": "A1",
+    "category": "Apparel",
+    "meaningVi": "áo sơ mi / áo",
+    "meaningEn": "a garment worn on the upper body with sleeves",
+    "exampleEn": "We spotted a shirt clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ áo sơ mi / áo (shirt)."
+  },
+  "jacket": {
+    "word": "jacket",
+    "ipa": "/ˈdʒækɪt/",
+    "cefr": "A1",
+    "category": "Apparel",
+    "meaningVi": "áo khoác ngắn",
+    "meaningEn": "an outer waist-length coat fastening down the front",
+    "exampleEn": "We spotted a jacket clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ áo khoác ngắn (jacket)."
+  },
+  "coat": {
+    "word": "coat",
+    "ipa": "/koʊt/",
+    "cefr": "A1",
+    "category": "Apparel",
+    "meaningVi": "áo khoác dài",
+    "meaningEn": "a long warm outer garment worn over clothes",
+    "exampleEn": "We spotted a coat clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ áo khoác dài (coat)."
+  },
+  "dress": {
+    "word": "dress",
+    "ipa": "/dres/",
+    "cefr": "A1",
+    "category": "Apparel",
+    "meaningVi": "váy liền thân / đầm",
+    "meaningEn": "a one-piece garment extending below the waist",
+    "exampleEn": "We spotted a dress clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ váy liền thân / đầm (dress)."
+  },
+  "skirt": {
+    "word": "skirt",
+    "ipa": "/skɜːrt/",
+    "cefr": "A2",
+    "category": "Apparel",
+    "meaningVi": "chân váy",
+    "meaningEn": "a garment hanging freely from the waist",
+    "exampleEn": "We spotted a skirt clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ chân váy (skirt)."
+  },
+  "trousers": {
+    "word": "trousers",
+    "ipa": "/ˈtraʊzərz/",
+    "cefr": "A2",
+    "category": "Apparel",
+    "meaningVi": "quần dài",
+    "meaningEn": "an outer garment covering each leg separately",
+    "exampleEn": "We spotted a trousers clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quần dài (trousers)."
+  },
+  "jeans": {
+    "word": "jeans",
+    "ipa": "/dʒiːnz/",
+    "cefr": "A1",
+    "category": "Apparel",
+    "meaningVi": "quần bò / quần jean",
+    "meaningEn": "casual hard-wearing trousers made of denim",
+    "exampleEn": "We spotted a jeans clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quần bò / quần jean (jeans)."
+  },
+  "shorts": {
+    "word": "shorts",
+    "ipa": "/ʃɔːrts/",
+    "cefr": "A1",
+    "category": "Apparel",
+    "meaningVi": "quần đùi / quần soóc",
+    "meaningEn": "short trousers ending above the knee",
+    "exampleEn": "We spotted a shorts clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quần đùi / quần soóc (shorts)."
+  },
+  "hat": {
+    "word": "hat",
+    "ipa": "/hæt/",
+    "cefr": "A1",
+    "category": "Accessories",
+    "meaningVi": "cái mũ / nón",
+    "meaningEn": "a shaped head covering worn outdoors or for style",
+    "exampleEn": "We spotted a hat clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cái mũ / nón (hat)."
+  },
+  "sun hat": {
+    "word": "sun hat",
+    "ipa": "/sʌn hæt/",
+    "cefr": "A2",
+    "category": "Accessories",
+    "meaningVi": "mũ rộng vành che nắng",
+    "meaningEn": "a wide-brimmed hat shielding the face from sun",
+    "exampleEn": "We spotted a sun hat clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ mũ rộng vành che nắng (sun hat)."
+  },
+  "helmet": {
+    "word": "helmet",
+    "ipa": "/ˈhelmɪt/",
+    "cefr": "B1",
+    "category": "Safety & Industry",
+    "meaningVi": "mũ bảo hộ / mũ bảo hiểm",
+    "meaningEn": "a rigid protective shell worn to guard the head",
+    "exampleEn": "We spotted a helmet clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ mũ bảo hộ / mũ bảo hiểm (helmet)."
+  },
+  "bicycle helmet": {
+    "word": "bicycle helmet",
+    "ipa": "/ˈbaɪsɪkəl ˈhelmɪt/",
+    "cefr": "B1",
+    "category": "Safety & Sports",
+    "meaningVi": "mũ bảo hiểm xe đạp",
+    "meaningEn": "a lightweight vented helmet worn while cycling",
+    "exampleEn": "We spotted a bicycle helmet clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ mũ bảo hiểm xe đạp (bicycle helmet)."
+  },
+  "glasses": {
+    "word": "glasses",
+    "ipa": "/ˈɡlæsɪz/",
+    "cefr": "A2",
+    "category": "Personal Items",
+    "meaningVi": "kính đeo mắt",
+    "meaningEn": "frames holding prescription lenses in front of the eyes",
+    "exampleEn": "We spotted a glasses clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ kính đeo mắt (glasses)."
+  },
+  "sunglasses": {
+    "word": "sunglasses",
+    "ipa": "/ˈsʌnɡlæsɪz/",
+    "cefr": "A2",
+    "category": "Accessories",
+    "meaningVi": "kính râm / kính mát",
+    "meaningEn": "tinted glasses protecting eyes from bright sunlight",
+    "exampleEn": "We spotted a sunglasses clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ kính râm / kính mát (sunglasses)."
+  },
+  "goggles": {
+    "word": "goggles",
+    "ipa": "/ˈɡɒɡəlz/",
+    "cefr": "B2",
+    "category": "Safety & Lab",
+    "meaningVi": "kính bảo hộ",
+    "meaningEn": "tight-fitting eyewear protecting eyes from dust or water",
+    "exampleEn": "We spotted a goggles clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ kính bảo hộ (goggles)."
+  },
+  "watch": {
+    "word": "watch",
+    "ipa": "/wɒtʃ/",
+    "cefr": "A2",
+    "category": "Accessories",
+    "meaningVi": "đồng hồ đeo tay",
+    "meaningEn": "a small timepiece strapped around the wrist",
+    "exampleEn": "We spotted a watch clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đồng hồ đeo tay (watch)."
+  },
+  "belt": {
+    "word": "belt",
+    "ipa": "/belt/",
+    "cefr": "A2",
+    "category": "Apparel",
+    "meaningVi": "thắt lưng / dây nịt",
+    "meaningEn": "a strap buckled around the waist to hold trousers",
+    "exampleEn": "We spotted a belt clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ thắt lưng / dây nịt (belt)."
+  },
+  "glove": {
+    "word": "glove",
+    "ipa": "/ɡlʌv/",
+    "cefr": "A2",
+    "category": "Apparel & Safety",
+    "meaningVi": "găng tay",
+    "meaningEn": "a fitted covering protecting the hand and fingers",
+    "exampleEn": "We spotted a glove clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ găng tay (glove)."
+  },
+  "scarf": {
+    "word": "scarf",
+    "ipa": "/skɑːrf/",
+    "cefr": "A2",
+    "category": "Accessories",
+    "meaningVi": "khăn quàng cổ",
+    "meaningEn": "a strip of warm fabric worn around the neck",
+    "exampleEn": "We spotted a scarf clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ khăn quàng cổ (scarf)."
+  },
+  "sock": {
+    "word": "sock",
+    "ipa": "/sɒk/",
+    "cefr": "A1",
+    "category": "Apparel",
+    "meaningVi": "chiếc tất / vớ",
+    "meaningEn": "a soft knitted garment worn over the foot inside shoes",
+    "exampleEn": "We spotted a sock clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ chiếc tất / vớ (sock)."
+  },
+  "boot": {
+    "word": "boot",
+    "ipa": "/buːt/",
+    "cefr": "A2",
+    "category": "Footwear",
+    "meaningVi": "giày bốt / ủng",
+    "meaningEn": "a sturdy shoe covering the foot and ankle",
+    "exampleEn": "We spotted a boot clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ giày bốt / ủng (boot)."
+  },
+  "sandal": {
+    "word": "sandal",
+    "ipa": "/ˈsændl/",
+    "cefr": "A2",
+    "category": "Footwear",
+    "meaningVi": "dép quai hậu / xăng-đan",
+    "meaningEn": "an open shoe secured by straps over the foot",
+    "exampleEn": "We spotted a sandal clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ dép quai hậu / xăng-đan (sandal)."
+  },
+  "high heels": {
+    "word": "high heels",
+    "ipa": "/haɪ hiːlz/",
+    "cefr": "B1",
+    "category": "Footwear",
+    "meaningVi": "giày cao gót",
+    "meaningEn": "dress shoes raising the heel significantly above the toes",
+    "exampleEn": "We spotted a high heels clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ giày cao gót (high heels)."
+  },
+  "shoe": {
+    "word": "shoe",
+    "ipa": "/ʃuː/",
+    "cefr": "A1",
+    "category": "Footwear",
+    "meaningVi": "đôi giày",
+    "meaningEn": "an outer covering designed to protect the foot",
+    "exampleEn": "We spotted a shoe clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đôi giày (shoe)."
+  },
+  "handbag": {
+    "word": "handbag",
+    "ipa": "/ˈhændbæɡ/",
+    "cefr": "A2",
+    "category": "Accessories",
+    "meaningVi": "túi xách tay",
+    "meaningEn": "a small bag carried to hold daily personal items",
+    "exampleEn": "We spotted a handbag clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ túi xách tay (handbag)."
+  },
+  "suitcase": {
+    "word": "suitcase",
+    "ipa": "/ˈsuːtkeɪs/",
+    "cefr": "A2",
+    "category": "Travel & Business",
+    "meaningVi": "vali hành lý",
+    "meaningEn": "a rigid luggage case with a handle used for trips",
+    "exampleEn": "We spotted a suitcase clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ vali hành lý (suitcase)."
+  },
+  "umbrella": {
+    "word": "umbrella",
+    "ipa": "/ʌmˈbrelə/",
+    "cefr": "A2",
+    "category": "Everyday & Weather",
+    "meaningVi": "cây ô / dù",
+    "meaningEn": "a folding canopy carried for rain or sun shelter",
+    "exampleEn": "We spotted an umbrella clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cây ô / dù (umbrella)."
+  },
+  "necklace": {
+    "word": "necklace",
+    "ipa": "/ˈnekləs/",
+    "cefr": "A2",
+    "category": "Jewelry",
+    "meaningVi": "vòng cổ / dây chuyền",
+    "meaningEn": "an ornamental chain or string worn around the neck",
+    "exampleEn": "We spotted a necklace clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ vòng cổ / dây chuyền (necklace)."
+  },
+  "earring": {
+    "word": "earring",
+    "ipa": "/ˈɪrɪŋ/",
+    "cefr": "A2",
+    "category": "Jewelry",
+    "meaningVi": "bông tai / hoa tai",
+    "meaningEn": "a piece of jewelry worn attached to the earlobe",
+    "exampleEn": "We spotted an earring clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bông tai / hoa tai (earring)."
+  },
+  "perfume": {
+    "word": "perfume",
+    "ipa": "/ˈpɜːrfjuːm/",
+    "cefr": "B1",
+    "category": "Personal Care",
+    "meaningVi": "lọ nước hoa",
+    "meaningEn": "a fragrant liquid sprayed lightly on skin or clothes",
+    "exampleEn": "We spotted a perfume clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ lọ nước hoa (perfume)."
+  },
+  "lipstick": {
+    "word": "lipstick",
+    "ipa": "/ˈlɪpstɪk/",
+    "cefr": "B1",
+    "category": "Cosmetics",
+    "meaningVi": "thỏi son môi",
+    "meaningEn": "a colored cosmetic stick applied to the lips",
+    "exampleEn": "We spotted a lipstick clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ thỏi son môi (lipstick)."
+  },
+  "toothbrush": {
+    "word": "toothbrush",
+    "ipa": "/ˈtuːθbrʌʃ/",
+    "cefr": "A2",
+    "category": "Personal Care",
+    "meaningVi": "bàn chải đánh răng",
+    "meaningEn": "a small bristled brush used to clean teeth",
+    "exampleEn": "We spotted a toothbrush clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bàn chải đánh răng (toothbrush)."
+  },
+  "towel": {
+    "word": "towel",
+    "ipa": "/ˈtaʊəl/",
+    "cefr": "A2",
+    "category": "Home & Hotel",
+    "meaningVi": "khăn tắm / khăn lau",
+    "meaningEn": "an absorbent cloth for drying hands or body",
+    "exampleEn": "We spotted a towel clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ khăn tắm / khăn lau (towel)."
+  },
+  "soap dispenser": {
+    "word": "soap dispenser",
+    "ipa": "/soʊp dɪˈspensər/",
+    "cefr": "B2",
+    "category": "Facility",
+    "meaningVi": "bình đựng xà phòng",
+    "meaningEn": "a pump bottle delivering liquid hand soap",
+    "exampleEn": "We spotted a soap dispenser clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bình đựng xà phòng (soap dispenser)."
+  },
+  "tissue box": {
+    "word": "tissue box",
+    "ipa": "/ˈtɪʃuː bɒks/",
+    "cefr": "B1",
+    "category": "Office & Home",
+    "meaningVi": "hộp đựng khăn giấy",
+    "meaningEn": "a neat holder containing disposable facial tissues",
+    "exampleEn": "We spotted a tissue box clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ hộp đựng khăn giấy (tissue box)."
+  },
+  "bed": {
+    "word": "bed",
+    "ipa": "/bed/",
+    "cefr": "A1",
+    "category": "Home & Hotel",
+    "meaningVi": "cái giường",
+    "meaningEn": "a piece of furniture used for sleeping",
+    "exampleEn": "We spotted a bed clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cái giường (bed)."
+  },
+  "crib": {
+    "word": "crib",
+    "ipa": "/krɪb/",
+    "cefr": "B2",
+    "category": "Home & Family",
+    "meaningVi": "cũi em bé",
+    "meaningEn": "a small enclosed bed with high barred sides for babies",
+    "exampleEn": "We spotted a crib clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cũi em bé (crib)."
+  },
+  "sofa": {
+    "word": "sofa",
+    "ipa": "/ˈsoʊfə/",
+    "cefr": "A2",
+    "category": "Home & Lobby",
+    "meaningVi": "ghế sô-pha",
+    "meaningEn": "a long upholstered seat with back and armrests",
+    "exampleEn": "We spotted a sofa clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ ghế sô-pha (sofa)."
+  },
+  "coffee table": {
+    "word": "coffee table",
+    "ipa": "/ˈkɒfi ˈteɪbəl/",
+    "cefr": "B1",
+    "category": "Home & Lobby",
+    "meaningVi": "bàn trà / bàn sofa",
+    "meaningEn": "a low table placed in front of a sofa",
+    "exampleEn": "We spotted a coffee table clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bàn trà / bàn sofa (coffee table)."
+  },
+  "table": {
+    "word": "table",
+    "ipa": "/ˈteɪbəl/",
+    "cefr": "A1",
+    "category": "Furniture",
+    "meaningVi": "cái bàn",
+    "meaningEn": "a flat surface supported on legs",
+    "exampleEn": "We spotted a table clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cái bàn (table)."
+  },
+  "dining table": {
+    "word": "dining table",
+    "ipa": "/ˈdaɪnɪŋ ˈteɪbəl/",
+    "cefr": "A2",
+    "category": "Furniture",
+    "meaningVi": "bàn ăn",
+    "meaningEn": "a large table where family or guests eat meals",
+    "exampleEn": "We spotted a dining table clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bàn ăn (dining table)."
+  },
+  "bench": {
+    "word": "bench",
+    "ipa": "/bentʃ/",
+    "cefr": "B1",
+    "category": "Park & Lobby",
+    "meaningVi": "ghế dài / ghế băng",
+    "meaningEn": "a long wooden or metal seat for multiple people",
+    "exampleEn": "We spotted a bench clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ ghế dài / ghế băng (bench)."
+  },
+  "stool": {
+    "word": "stool",
+    "ipa": "/stuːl/",
+    "cefr": "B1",
+    "category": "Furniture",
+    "meaningVi": "ghế đẩu",
+    "meaningEn": "a backless seat supported on legs or a pedestal",
+    "exampleEn": "We spotted a stool clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ ghế đẩu (stool)."
+  },
+  "nightstand": {
+    "word": "nightstand",
+    "ipa": "/ˈnaɪtstænd/",
+    "cefr": "B2",
+    "category": "Furniture",
+    "meaningVi": "tủ đầu giường",
+    "meaningEn": "a small bedside table holding a lamp or clock",
+    "exampleEn": "We spotted a nightstand clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ tủ đầu giường (nightstand)."
+  },
+  "dresser": {
+    "word": "dresser",
+    "ipa": "/ˈdresər/",
+    "cefr": "B2",
+    "category": "Furniture",
+    "meaningVi": "tủ ngăn kéo",
+    "meaningEn": "a storage cabinet with horizontal sliding drawers",
+    "exampleEn": "We spotted a dresser clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ tủ ngăn kéo (dresser)."
+  },
+  "cupboard": {
+    "word": "cupboard",
+    "ipa": "/ˈkʌbərd/",
+    "cefr": "B1",
+    "category": "Home Storage",
+    "meaningVi": "tủ chén / tủ đựng đồ",
+    "meaningEn": "a cabinet with doors and shelves for dishes or goods",
+    "exampleEn": "We spotted a cupboard clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ tủ chén / tủ đựng đồ (cupboard)."
+  },
+  "closet": {
+    "word": "closet",
+    "ipa": "/ˈklɒzɪt/",
+    "cefr": "A2",
+    "category": "Home Storage",
+    "meaningVi": "tủ âm tường / phòng để đồ",
+    "meaningEn": "a tall recessed cupboard used for storing clothes",
+    "exampleEn": "We spotted a closet clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ tủ âm tường / phòng để đồ (closet)."
+  },
+  "countertop": {
+    "word": "countertop",
+    "ipa": "/ˈkaʊntərtɒp/",
+    "cefr": "B2",
+    "category": "Kitchen & Store",
+    "meaningVi": "mặt bàn bếp / quầy",
+    "meaningEn": "a flat durable work surface on top of kitchen cabinets",
+    "exampleEn": "We spotted a countertop clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ mặt bàn bếp / quầy (countertop)."
+  },
+  "wardrobe": {
+    "word": "wardrobe",
+    "ipa": "/ˈwɔːrdroʊb/",
+    "cefr": "B1",
+    "category": "Furniture",
+    "meaningVi": "tủ quần áo",
+    "meaningEn": "a tall standing cabinet for hanging clothes",
+    "exampleEn": "We spotted a wardrobe clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ tủ quần áo (wardrobe)."
+  },
+  "shelf": {
+    "word": "shelf",
+    "ipa": "/ʃelf/",
+    "cefr": "A2",
+    "category": "Home & Warehouse",
+    "meaningVi": "kệ / giá để đồ",
+    "meaningEn": "a flat horizontal board mounted to hold items",
+    "exampleEn": "We spotted a shelf clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ kệ / giá để đồ (shelf)."
+  },
+  "drawer": {
+    "word": "drawer",
+    "ipa": "/drɔːr/",
+    "cefr": "B1",
+    "category": "Furniture",
+    "meaningVi": "ngăn kéo",
+    "meaningEn": "a sliding box compartment inside a desk or cabinet",
+    "exampleEn": "We spotted a drawer clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ ngăn kéo (drawer)."
+  },
+  "door": {
+    "word": "door",
+    "ipa": "/dɔːr/",
+    "cefr": "A1",
+    "category": "Architecture",
+    "meaningVi": "cánh cửa",
+    "meaningEn": "a hinged or sliding panel closing a room entrance",
+    "exampleEn": "We spotted a door clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cánh cửa (door)."
+  },
+  "door handle": {
+    "word": "door handle",
+    "ipa": "/dɔːr ˈhændl/",
+    "cefr": "B1",
+    "category": "Architecture",
+    "meaningVi": "tay nắm cửa",
+    "meaningEn": "a lever or knob used to pull open a door",
+    "exampleEn": "We spotted a door handle clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ tay nắm cửa (door handle)."
+  },
+  "window": {
+    "word": "window",
+    "ipa": "/ˈwɪndoʊ/",
+    "cefr": "A1",
+    "category": "Architecture",
+    "meaningVi": "cửa sổ",
+    "meaningEn": "a framed glass opening in a wall admitting daylight",
+    "exampleEn": "We spotted a window clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cửa sổ (window)."
+  },
+  "window blind": {
+    "word": "window blind",
+    "ipa": "/ˈwɪndoʊ blaɪnd/",
+    "cefr": "B2",
+    "category": "Interior",
+    "meaningVi": "mành / rèm sáo cửa sổ",
+    "meaningEn": "adjustable slatted window slats blocking excess sunlight",
+    "exampleEn": "We spotted a window blind clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ mành / rèm sáo cửa sổ (window blind)."
+  },
+  "curtain": {
+    "word": "curtain",
+    "ipa": "/ˈkɜːrtn/",
+    "cefr": "A2",
+    "category": "Interior",
+    "meaningVi": "rèm cửa vải",
+    "meaningEn": "hanging fabric panels drawn across a window",
+    "exampleEn": "We spotted a curtain clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ rèm cửa vải (curtain)."
+  },
+  "mirror": {
+    "word": "mirror",
+    "ipa": "/ˈmɪrər/",
+    "cefr": "A2",
+    "category": "Home & Interior",
+    "meaningVi": "cái gương",
+    "meaningEn": "a reflective glass surface showing clear images",
+    "exampleEn": "We spotted a mirror clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cái gương (mirror)."
+  },
+  "pillow": {
+    "word": "pillow",
+    "ipa": "/ˈpɪloʊ/",
+    "cefr": "A2",
+    "category": "Home & Hotel",
+    "meaningVi": "cái gối",
+    "meaningEn": "a soft cloth cushion supporting the head in bed",
+    "exampleEn": "We spotted a pillow clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cái gối (pillow)."
+  },
+  "lamp": {
+    "word": "lamp",
+    "ipa": "/læmp/",
+    "cefr": "A2",
+    "category": "Home & Office",
+    "meaningVi": "đèn bàn / đèn ngủ",
+    "meaningEn": "a lighting fixture holding a shaded bulb",
+    "exampleEn": "We spotted a lamp clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đèn bàn / đèn ngủ (lamp)."
+  },
+  "lantern": {
+    "word": "lantern",
+    "ipa": "/ˈlæntərn/",
+    "cefr": "B2",
+    "category": "Outdoors & Decor",
+    "meaningVi": "đèn lồng",
+    "meaningEn": "a lamp enclosed in glass or paper with a handle",
+    "exampleEn": "We spotted a lantern clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đèn lồng (lantern)."
+  },
+  "candle": {
+    "word": "candle",
+    "ipa": "/ˈkændl/",
+    "cefr": "A2",
+    "category": "Home & Decor",
+    "meaningVi": "cây nến",
+    "meaningEn": "a wax cylinder with a central wick providing flame light",
+    "exampleEn": "We spotted a candle clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cây nến (candle)."
+  },
+  "fireplace": {
+    "word": "fireplace",
+    "ipa": "/ˈfaɪərpleɪs/",
+    "cefr": "B1",
+    "category": "Home & Interior",
+    "meaningVi": "lò sưởi",
+    "meaningEn": "a framed brick hearth built for lighting indoor fires",
+    "exampleEn": "We spotted a fireplace clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ lò sưởi (fireplace)."
+  },
+  "vase": {
+    "word": "vase",
+    "ipa": "/veɪs/",
+    "cefr": "B1",
+    "category": "Decor & Hospitality",
+    "meaningVi": "lọ hoa / bình hoa",
+    "meaningEn": "an open vessel displaying fresh cut flowers",
+    "exampleEn": "We spotted a vase clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ lọ hoa / bình hoa (vase)."
+  },
+  "potted plant": {
+    "word": "potted plant",
+    "ipa": "/ˈpɒtɪd plænt/",
+    "cefr": "B1",
+    "category": "Office & Home Decor",
+    "meaningVi": "cây cảnh trồng chậu",
+    "meaningEn": "an ornamental plant grown indoors in soil",
+    "exampleEn": "We spotted a potted plant clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cây cảnh trồng chậu (potted plant)."
+  },
+  "flowerpot": {
+    "word": "flowerpot",
+    "ipa": "/ˈflaʊərpɒt/",
+    "cefr": "B1",
+    "category": "Gardening",
+    "meaningVi": "chậu trồng hoa",
+    "meaningEn": "a container filled with soil for growing plants",
+    "exampleEn": "We spotted a flowerpot clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ chậu trồng hoa (flowerpot)."
+  },
+  "picture frame": {
+    "word": "picture frame",
+    "ipa": "/ˈpɪktʃər freɪm/",
+    "cefr": "B1",
+    "category": "Decor",
+    "meaningVi": "khung ảnh / khung tranh",
+    "meaningEn": "a protective decorative border around a photograph or art",
+    "exampleEn": "We spotted a picture frame clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ khung ảnh / khung tranh (picture frame)."
+  },
+  "poster": {
+    "word": "poster",
+    "ipa": "/ˈpoʊstər/",
+    "cefr": "A2",
+    "category": "Media & Office",
+    "meaningVi": "áp phích / tranh treo tường",
+    "meaningEn": "a large printed sheet displayed on a wall",
+    "exampleEn": "We spotted a poster clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ áp phích / tranh treo tường (poster)."
+  },
+  "stairs": {
+    "word": "stairs",
+    "ipa": "/sterz/",
+    "cefr": "A2",
+    "category": "Architecture",
+    "meaningVi": "cầu thang",
+    "meaningEn": "a flight of steps connecting building floors",
+    "exampleEn": "We spotted a stairs clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cầu thang (stairs)."
+  },
+  "bathtub": {
+    "word": "bathtub",
+    "ipa": "/ˈbæθtʌb/",
+    "cefr": "A2",
+    "category": "Bathroom",
+    "meaningVi": "bồn tắm",
+    "meaningEn": "a large tub filled with water for bathing",
+    "exampleEn": "We spotted a bathtub clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bồn tắm (bathtub)."
+  },
+  "shower": {
+    "word": "shower",
+    "ipa": "/ˈʃaʊər/",
+    "cefr": "A1",
+    "category": "Bathroom",
+    "meaningVi": "vòi hoa sen",
+    "meaningEn": "an overhead spray nozzle for washing the body",
+    "exampleEn": "We spotted a shower clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ vòi hoa sen (shower)."
+  },
+  "sink": {
+    "word": "sink",
+    "ipa": "/sɪŋk/",
+    "cefr": "B1",
+    "category": "Kitchen & Bath",
+    "meaningVi": "bồn rửa",
+    "meaningEn": "a plumbed basin with a faucet and drain",
+    "exampleEn": "We spotted a sink clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bồn rửa (sink)."
+  },
+  "toilet": {
+    "word": "toilet",
+    "ipa": "/ˈtɔɪlət/",
+    "cefr": "A1",
+    "category": "Bathroom",
+    "meaningVi": "bồn cầu",
+    "meaningEn": "a plumbed bathroom fixture with a flushing bowl",
+    "exampleEn": "We spotted a toilet clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bồn cầu (toilet)."
+  },
+  "faucet": {
+    "word": "faucet",
+    "ipa": "/ˈfɔːsɪt/",
+    "cefr": "B1",
+    "category": "Plumbing",
+    "meaningVi": "vòi nước",
+    "meaningEn": "a valve controlling water flow from a pipe",
+    "exampleEn": "We spotted a faucet clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ vòi nước (faucet)."
+  },
+  "toilet paper": {
+    "word": "toilet paper",
+    "ipa": "/ˈtɔɪlət ˈpeɪpər/",
+    "cefr": "A2",
+    "category": "Bathroom",
+    "meaningVi": "giấy vệ sinh",
+    "meaningEn": "a soft disposable paper roll kept in restrooms",
+    "exampleEn": "We spotted a toilet paper clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ giấy vệ sinh (toilet paper)."
+  },
+  "trash bin": {
+    "word": "trash bin",
+    "ipa": "/træʃ bɪn/",
+    "cefr": "A2",
+    "category": "Office & Home",
+    "meaningVi": "thùng rác",
+    "meaningEn": "a bin or receptacle for discarded waste",
+    "exampleEn": "We spotted a trash bin clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ thùng rác (trash bin)."
+  },
+  "car": {
+    "word": "car",
+    "ipa": "/kɑːr/",
+    "cefr": "A1",
+    "category": "Transport",
+    "meaningVi": "xe ô tô",
+    "meaningEn": "a four-wheeled passenger motor vehicle",
+    "exampleEn": "We spotted a car clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ xe ô tô (car)."
+  },
+  "bus": {
+    "word": "bus",
+    "ipa": "/bʌs/",
+    "cefr": "A1",
+    "category": "Transport",
+    "meaningVi": "xe buýt",
+    "meaningEn": "a large public vehicle carrying many passengers",
+    "exampleEn": "We spotted a bus clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ xe buýt (bus)."
+  },
+  "taxi": {
+    "word": "taxi",
+    "ipa": "/ˈtæksi/",
+    "cefr": "A1",
+    "category": "Transport",
+    "meaningVi": "xe taxi",
+    "meaningEn": "a licensed passenger car hired for point-to-point trips",
+    "exampleEn": "We spotted a taxi clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ xe taxi (taxi)."
+  },
+  "truck": {
+    "word": "truck",
+    "ipa": "/trʌk/",
+    "cefr": "A2",
+    "category": "Logistics",
+    "meaningVi": "xe tải",
+    "meaningEn": "a heavy motor vehicle transporting freight and cargo",
+    "exampleEn": "We spotted a truck clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ xe tải (truck)."
+  },
+  "van": {
+    "word": "van",
+    "ipa": "/væn/",
+    "cefr": "A2",
+    "category": "Logistics",
+    "meaningVi": "xe bán tải / xe chở hàng kín",
+    "meaningEn": "an enclosed medium vehicle carrying goods or passengers",
+    "exampleEn": "We spotted a van clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ xe bán tải / xe chở hàng kín (van)."
+  },
+  "ambulance": {
+    "word": "ambulance",
+    "ipa": "/ˈæmbjələns/",
+    "cefr": "B1",
+    "category": "Emergency & City",
+    "meaningVi": "xe cứu thương",
+    "meaningEn": "an equipped medical vehicle carrying emergency patients",
+    "exampleEn": "We spotted an ambulance clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ xe cứu thương (ambulance)."
+  },
+  "limousine": {
+    "word": "limousine",
+    "ipa": "/ˌlɪməˈziːn/",
+    "cefr": "B2",
+    "category": "Transport",
+    "meaningVi": "xe limousine hạng sang",
+    "meaningEn": "a luxury chauffeur-driven extended passenger car",
+    "exampleEn": "We spotted a limousine clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ xe limousine hạng sang (limousine)."
+  },
+  "train": {
+    "word": "train",
+    "ipa": "/treɪn/",
+    "cefr": "A2",
+    "category": "Transport",
+    "meaningVi": "tàu hỏa / tàu điện",
+    "meaningEn": "a series of connected railcars running on tracks",
+    "exampleEn": "We spotted a train clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ tàu hỏa / tàu điện (train)."
+  },
+  "bicycle": {
+    "word": "bicycle",
+    "ipa": "/ˈbaɪsɪkəl/",
+    "cefr": "A1",
+    "category": "Transport",
+    "meaningVi": "xe đạp",
+    "meaningEn": "a two-wheeled vehicle propelled by pedals",
+    "exampleEn": "We spotted a bicycle clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ xe đạp (bicycle)."
+  },
+  "motorcycle": {
+    "word": "motorcycle",
+    "ipa": "/ˈmoʊtərsaɪkəl/",
+    "cefr": "A2",
+    "category": "Transport",
+    "meaningVi": "xe mô tô / xe máy",
+    "meaningEn": "a two-wheeled motor-driven road vehicle",
+    "exampleEn": "We spotted a motorcycle clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ xe mô tô / xe máy (motorcycle)."
+  },
+  "airplane": {
+    "word": "airplane",
+    "ipa": "/ˈerpleɪn/",
+    "cefr": "A2",
+    "category": "Aviation & Travel",
+    "meaningVi": "máy bay",
+    "meaningEn": "a powered winged aircraft flying passengers or cargo",
+    "exampleEn": "We spotted an airplane clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ máy bay (airplane)."
+  },
+  "helicopter": {
+    "word": "helicopter",
+    "ipa": "/ˈhelɪkɒptər/",
+    "cefr": "B1",
+    "category": "Aviation",
+    "meaningVi": "trực thăng",
+    "meaningEn": "an aircraft lifted vertically by overhead spinning blades",
+    "exampleEn": "We spotted a helicopter clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ trực thăng (helicopter)."
+  },
+  "boat": {
+    "word": "boat",
+    "ipa": "/boʊt/",
+    "cefr": "A1",
+    "category": "Watercraft",
+    "meaningVi": "thuyền / tàu thủy nhỏ",
+    "meaningEn": "a vessel built for traveling on water",
+    "exampleEn": "We spotted a boat clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ thuyền / tàu thủy nhỏ (boat)."
+  },
+  "canoe": {
+    "word": "canoe",
+    "ipa": "/kəˈnuː/",
+    "cefr": "B1",
+    "category": "Watercraft",
+    "meaningVi": "xuồng ca nô chèo tay",
+    "meaningEn": "a narrow lightweight boat propelled with paddles",
+    "exampleEn": "We spotted a canoe clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ xuồng ca nô chèo tay (canoe)."
+  },
+  "traffic light": {
+    "word": "traffic light",
+    "ipa": "/ˈtræfɪk laɪt/",
+    "cefr": "A2",
+    "category": "Street & Safety",
+    "meaningVi": "đèn giao thông",
+    "meaningEn": "a roadside signal regulating vehicles with colored lights",
+    "exampleEn": "We spotted a traffic light clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đèn giao thông (traffic light)."
+  },
+  "stop sign": {
+    "word": "stop sign",
+    "ipa": "/stɒp saɪn/",
+    "cefr": "A2",
+    "category": "Street & Safety",
+    "meaningVi": "biển báo dừng lại",
+    "meaningEn": "an octagonal red sign requiring vehicles to halt",
+    "exampleEn": "We spotted a stop sign clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ biển báo dừng lại (stop sign)."
+  },
+  "street light": {
+    "word": "street light",
+    "ipa": "/striːt laɪt/",
+    "cefr": "B1",
+    "category": "City Infrastructure",
+    "meaningVi": "đèn đường",
+    "meaningEn": "a tall roadside lamp post illuminating streets at night",
+    "exampleEn": "We spotted a street light clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đèn đường (street light)."
+  },
+  "parking meter": {
+    "word": "parking meter",
+    "ipa": "/ˈpɑːrkɪŋ ˈmiːtər/",
+    "cefr": "B2",
+    "category": "City Infrastructure",
+    "meaningVi": "đồng hồ đỗ xe thu phí",
+    "meaningEn": "a roadside coin/card meter charging for vehicle parking",
+    "exampleEn": "We spotted a parking meter clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đồng hồ đỗ xe thu phí (parking meter)."
+  },
+  "fire hydrant": {
+    "word": "fire hydrant",
+    "ipa": "/ˈfaɪər ˈhaɪdrənt/",
+    "cefr": "B2",
+    "category": "City Infrastructure",
+    "meaningVi": "trụ cứu hỏa",
+    "meaningEn": "a roadside water pipe outlet used by firefighters",
+    "exampleEn": "We spotted a fire hydrant clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ trụ cứu hỏa (fire hydrant)."
+  },
+  "billboard": {
+    "word": "billboard",
+    "ipa": "/ˈbɪlbɔːrd/",
+    "cefr": "B1",
+    "category": "Marketing & City",
+    "meaningVi": "biển quảng cáo lớn",
+    "meaningEn": "a large outdoor board displaying advertisements",
+    "exampleEn": "We spotted a billboard clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ biển quảng cáo lớn (billboard)."
+  },
+  "fountain": {
+    "word": "fountain",
+    "ipa": "/ˈfaʊntən/",
+    "cefr": "B1",
+    "category": "Architecture & Park",
+    "meaningVi": "đài phun nước",
+    "meaningEn": "a decorative plaza structure shooting jets of water",
+    "exampleEn": "We spotted a fountain clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đài phun nước (fountain)."
+  },
+  "building": {
+    "word": "building",
+    "ipa": "/ˈbɪldɪŋ/",
+    "cefr": "A1",
+    "category": "Architecture",
+    "meaningVi": "tòa nhà / công trình",
+    "meaningEn": "a permanent roofed and walled structure",
+    "exampleEn": "We spotted a building clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ tòa nhà / công trình (building)."
+  },
+  "house": {
+    "word": "house",
+    "ipa": "/haʊs/",
+    "cefr": "A1",
+    "category": "Architecture",
+    "meaningVi": "ngôi nhà",
+    "meaningEn": "a residential building built for people to live in",
+    "exampleEn": "We spotted a house clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ ngôi nhà (house)."
+  },
+  "skyscraper": {
+    "word": "skyscraper",
+    "ipa": "/ˈskaɪskreɪpər/",
+    "cefr": "B1",
+    "category": "City & Architecture",
+    "meaningVi": "tòa nhà chọc trời",
+    "meaningEn": "an exceptionally tall multi-story city building",
+    "exampleEn": "We spotted a skyscraper clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ tòa nhà chọc trời (skyscraper)."
+  },
+  "tower": {
+    "word": "tower",
+    "ipa": "/ˈtaʊər/",
+    "cefr": "A2",
+    "category": "Architecture",
+    "meaningVi": "tòa tháp",
+    "meaningEn": "a tall narrow structure rising high above surroundings",
+    "exampleEn": "We spotted a tower clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ tòa tháp (tower)."
+  },
+  "lighthouse": {
+    "word": "lighthouse",
+    "ipa": "/ˈlaɪthaʊs/",
+    "cefr": "B1",
+    "category": "Maritime",
+    "meaningVi": "ngọn hải đăng",
+    "meaningEn": "a coastal beacon tower guiding ships at night",
+    "exampleEn": "We spotted a lighthouse clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ ngọn hải đăng (lighthouse)."
+  },
+  "convenience store": {
+    "word": "convenience store",
+    "ipa": "/kənˈviːniəns stɔːr/",
+    "cefr": "B1",
+    "category": "Retail & City",
+    "meaningVi": "cửa hàng tiện lợi",
+    "meaningEn": "a small local shop selling daily groceries and snacks",
+    "exampleEn": "We spotted a convenience store clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cửa hàng tiện lợi (convenience store)."
+  },
+  "christmas tree": {
+    "word": "christmas tree",
+    "ipa": "/ˈkrɪsməs triː/",
+    "cefr": "A2",
+    "category": "Holiday & Decor",
+    "meaningVi": "cây thông Noel",
+    "meaningEn": "an evergreen tree decorated with lights and ornaments",
+    "exampleEn": "We spotted a christmas tree clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cây thông Noel (christmas tree)."
+  },
+  "coin": {
+    "word": "coin",
+    "ipa": "/kɔɪn/",
+    "cefr": "A2",
+    "category": "Finance & Daily Life",
+    "meaningVi": "đồng tiền xu",
+    "meaningEn": "a flat round piece of stamped metal used as money",
+    "exampleEn": "We spotted a coin clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đồng tiền xu (coin)."
+  },
+  "tent": {
+    "word": "tent",
+    "ipa": "/tent/",
+    "cefr": "A2",
+    "category": "Outdoors & Travel",
+    "meaningVi": "cái lều cắm trại",
+    "meaningEn": "a portable canvas shelter held up by poles",
+    "exampleEn": "We spotted a tent clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cái lều cắm trại (tent)."
+  },
+  "flag": {
+    "word": "flag",
+    "ipa": "/flæɡ/",
+    "cefr": "A2",
+    "category": "Symbols & Venues",
+    "meaningVi": "lá cờ",
+    "meaningEn": "a cloth emblem flown on a pole representing a nation or event",
+    "exampleEn": "We spotted a flag clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ lá cờ (flag)."
+  },
+  "tire": {
+    "word": "tire",
+    "ipa": "/ˈtaɪər/",
+    "cefr": "B1",
+    "category": "Auto & Parts",
+    "meaningVi": "lốp xe",
+    "meaningEn": "an inflated rubber ring fitted around a vehicle wheel",
+    "exampleEn": "We spotted a tire clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ lốp xe (tire)."
+  },
+  "wheel": {
+    "word": "wheel",
+    "ipa": "/wiːl/",
+    "cefr": "A2",
+    "category": "Auto & Parts",
+    "meaningVi": "bánh xe",
+    "meaningEn": "a circular frame rotating on an axle for movement",
+    "exampleEn": "We spotted a wheel clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bánh xe (wheel)."
+  },
+  "wheelchair": {
+    "word": "wheelchair",
+    "ipa": "/ˈwiːltʃer/",
+    "cefr": "B1",
+    "category": "Medical & Access",
+    "meaningVi": "xe lăn",
+    "meaningEn": "a chair mounted on wheels aiding mobility",
+    "exampleEn": "We spotted a wheelchair clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ xe lăn (wheelchair)."
+  },
+  "license plate": {
+    "word": "license plate",
+    "ipa": "/ˈlaɪsəns pleɪt/",
+    "cefr": "B1",
+    "category": "Transport",
+    "meaningVi": "biển số xe",
+    "meaningEn": "an official numbered plate mounted on vehicles",
+    "exampleEn": "We spotted a license plate clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ biển số xe (license plate)."
+  },
+  "hammer": {
+    "word": "hammer",
+    "ipa": "/ˈhæmər/",
+    "cefr": "B1",
+    "category": "Workshop & Tools",
+    "meaningVi": "cái búa",
+    "meaningEn": "a heavy-headed hand tool used to drive nails",
+    "exampleEn": "We spotted a hammer clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cái búa (hammer)."
+  },
+  "screwdriver": {
+    "word": "screwdriver",
+    "ipa": "/ˈskruːdraɪvər/",
+    "cefr": "B1",
+    "category": "Workshop & Tools",
+    "meaningVi": "tua vít",
+    "meaningEn": "a hand tool for turning slotted screws",
+    "exampleEn": "We spotted a screwdriver clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ tua vít (screwdriver)."
+  },
+  "wrench": {
+    "word": "wrench",
+    "ipa": "/rentʃ/",
+    "cefr": "B2",
+    "category": "Workshop & Tools",
+    "meaningVi": "cờ lê / mỏ lết",
+    "meaningEn": "a metal tool gripping and turning nuts or bolts",
+    "exampleEn": "We spotted a wrench clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cờ lê / mỏ lết (wrench)."
+  },
+  "drill": {
+    "word": "drill",
+    "ipa": "/drɪl/",
+    "cefr": "B1",
+    "category": "Construction & Tools",
+    "meaningVi": "máy khoan",
+    "meaningEn": "a powered tool rotating a bit to bore holes",
+    "exampleEn": "We spotted a drill clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ máy khoan (drill)."
+  },
+  "axe": {
+    "word": "axe",
+    "ipa": "/æks/",
+    "cefr": "B1",
+    "category": "Tools & Outdoors",
+    "meaningVi": "cái rìu",
+    "meaningEn": "a sharp-bladed tool with a long handle for chopping wood",
+    "exampleEn": "We spotted an axe clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cái rìu (axe)."
+  },
+  "chainsaw": {
+    "word": "chainsaw",
+    "ipa": "/ˈtʃeɪnsɔː/",
+    "cefr": "B2",
+    "category": "Tools & Forestry",
+    "meaningVi": "máy cưa xích",
+    "meaningEn": "a portable motorized saw with toothed chain",
+    "exampleEn": "We spotted a chainsaw clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ máy cưa xích (chainsaw)."
+  },
+  "ladder": {
+    "word": "ladder",
+    "ipa": "/ˈlædər/",
+    "cefr": "B1",
+    "category": "Maintenance & Part 1",
+    "meaningVi": "cái thang",
+    "meaningEn": "a portable frame with rungs climbed to reach high places",
+    "exampleEn": "We spotted a ladder clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cái thang (ladder)."
+  },
+  "cart": {
+    "word": "cart",
+    "ipa": "/kɑːrt/",
+    "cefr": "A2",
+    "category": "Retail & Logistics",
+    "meaningVi": "xe đẩy hàng / xe đẩy siêu thị",
+    "meaningEn": "a wheeled basket or vehicle pushed to carry loads",
+    "exampleEn": "We spotted a cart clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ xe đẩy hàng / xe đẩy siêu thị (cart)."
+  },
+  "nail": {
+    "word": "nail",
+    "ipa": "/neɪl/",
+    "cefr": "B1",
+    "category": "Hardware",
+    "meaningVi": "cái đinh",
+    "meaningEn": "a pointed metal spike hammered to join wood",
+    "exampleEn": "We spotted a nail clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cái đinh (nail)."
+  },
+  "stethoscope": {
+    "word": "stethoscope",
+    "ipa": "/ˈsteθəskoʊp/",
+    "cefr": "B2",
+    "category": "Medical",
+    "meaningVi": "ống nghe y tế",
+    "meaningEn": "a medical instrument listening to heart and lung sounds",
+    "exampleEn": "We spotted a stethoscope clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ ống nghe y tế (stethoscope)."
+  },
+  "syringe": {
+    "word": "syringe",
+    "ipa": "/sɪˈrɪndʒ/",
+    "cefr": "B2",
+    "category": "Medical",
+    "meaningVi": "ống tiêm / xi lanh",
+    "meaningEn": "a medical tube with needle used for injections",
+    "exampleEn": "We spotted a syringe clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ ống tiêm / xi lanh (syringe)."
+  },
+  "bandage": {
+    "word": "bandage",
+    "ipa": "/ˈbændɪdʒ/",
+    "cefr": "B1",
+    "category": "Medical",
+    "meaningVi": "băng cá nhân",
+    "meaningEn": "an adhesive strip protecting minor skin cuts",
+    "exampleEn": "We spotted a bandage clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ băng cá nhân (bandage)."
+  },
+  "crutch": {
+    "word": "crutch",
+    "ipa": "/krʌtʃ/",
+    "cefr": "B2",
+    "category": "Medical",
+    "meaningVi": "cái nạng",
+    "meaningEn": "a support stick placed under the arm aiding walking",
+    "exampleEn": "We spotted a crutch clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cái nạng (crutch)."
+  },
+  "stretcher": {
+    "word": "stretcher",
+    "ipa": "/ˈstretʃər/",
+    "cefr": "B2",
+    "category": "Emergency & Medical",
+    "meaningVi": "cáng cứu thương",
+    "meaningEn": "a flat carrying frame transporting injured patients",
+    "exampleEn": "We spotted a stretcher clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cáng cứu thương (stretcher)."
+  },
+  "paddle": {
+    "word": "paddle",
+    "ipa": "/ˈpædl/",
+    "cefr": "B1",
+    "category": "Sports & Boating",
+    "meaningVi": "mái chèo",
+    "meaningEn": "a short broad-bladed pole propelling small boats",
+    "exampleEn": "We spotted a paddle clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ mái chèo (paddle)."
+  },
+  "hiking gear": {
+    "word": "hiking gear",
+    "ipa": "/ˈhaɪkɪŋ ɡɪr/",
+    "cefr": "B1",
+    "category": "Travel & Outdoors",
+    "meaningVi": "đồ leo núi / dã ngoại",
+    "meaningEn": "outdoor boots, poles, and packs for mountain trails",
+    "exampleEn": "We spotted a hiking gear clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đồ leo núi / dã ngoại (hiking gear)."
+  },
+  "guitar": {
+    "word": "guitar",
+    "ipa": "/ɡɪˈtɑːr/",
+    "cefr": "A1",
+    "category": "Music",
+    "meaningVi": "đàn ghi-ta",
+    "meaningEn": "a six-stringed wooden musical instrument",
+    "exampleEn": "We spotted a guitar clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đàn ghi-ta (guitar)."
+  },
+  "piano": {
+    "word": "piano",
+    "ipa": "/piˈænoʊ/",
+    "cefr": "A1",
+    "category": "Music",
+    "meaningVi": "đàn dương cầm / piano",
+    "meaningEn": "a large keyboard instrument played by pressing keys",
+    "exampleEn": "We spotted a piano clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đàn dương cầm / piano (piano)."
+  },
+  "electronic keyboard": {
+    "word": "electronic keyboard",
+    "ipa": "/ˌelɪkˈtrɒnɪk ˈkiːbɔːrd/",
+    "cefr": "B1",
+    "category": "Music",
+    "meaningVi": "đàn organ điện tử",
+    "meaningEn": "a portable digital piano keyboard",
+    "exampleEn": "We spotted an electronic keyboard clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đàn organ điện tử (electronic keyboard)."
+  },
+  "drum": {
+    "word": "drum",
+    "ipa": "/drʌm/",
+    "cefr": "A2",
+    "category": "Music",
+    "meaningVi": "cái trống",
+    "meaningEn": "a hollow percussion instrument beaten with sticks",
+    "exampleEn": "We spotted a drum clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cái trống (drum)."
+  },
+  "violin": {
+    "word": "violin",
+    "ipa": "/ˌvaɪəˈlɪn/",
+    "cefr": "A2",
+    "category": "Music",
+    "meaningVi": "đàn vĩ cầm",
+    "meaningEn": "a bowed four-stringed wooden musical instrument",
+    "exampleEn": "We spotted a violin clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đàn vĩ cầm (violin)."
+  },
+  "saxophone": {
+    "word": "saxophone",
+    "ipa": "/ˈsæksəfoʊn/",
+    "cefr": "B1",
+    "category": "Music",
+    "meaningVi": "kèn saxophone",
+    "meaningEn": "a curved brass wind instrument played with a reed",
+    "exampleEn": "We spotted a saxophone clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ kèn saxophone (saxophone)."
+  },
+  "trumpet": {
+    "word": "trumpet",
+    "ipa": "/ˈtrʌmpɪt/",
+    "cefr": "B1",
+    "category": "Music",
+    "meaningVi": "kèn trumpet",
+    "meaningEn": "a valved brass horn producing bright tones",
+    "exampleEn": "We spotted a trumpet clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ kèn trumpet (trumpet)."
+  },
+  "flute": {
+    "word": "flute",
+    "ipa": "/fluːt/",
+    "cefr": "B1",
+    "category": "Music",
+    "meaningVi": "cây sáo",
+    "meaningEn": "a slender wind instrument held sideways to blow",
+    "exampleEn": "We spotted a flute clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cây sáo (flute)."
+  },
+  "accordion": {
+    "word": "accordion",
+    "ipa": "/əˈkɔːrdiən/",
+    "cefr": "B2",
+    "category": "Music",
+    "meaningVi": "đàn phong cầm",
+    "meaningEn": "a bellows-operated portable keyboard reed instrument",
+    "exampleEn": "We spotted an accordion clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đàn phong cầm (accordion)."
+  },
+  "cello": {
+    "word": "cello",
+    "ipa": "/ˈtʃeloʊ/",
+    "cefr": "B2",
+    "category": "Music",
+    "meaningVi": "đàn trung hồ cầm cello",
+    "meaningEn": "a large deep-toned stringed instrument resting on the floor",
+    "exampleEn": "We spotted a cello clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đàn trung hồ cầm cello (cello)."
+  },
+  "harmonica": {
+    "word": "harmonica",
+    "ipa": "/hɑːrˈmɒnɪkə/",
+    "cefr": "B1",
+    "category": "Music",
+    "meaningVi": "kèn harmonica",
+    "meaningEn": "a small rectangular mouth organ played by blowing air",
+    "exampleEn": "We spotted a harmonica clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ kèn harmonica (harmonica)."
+  },
+  "banjo": {
+    "word": "banjo",
+    "ipa": "/ˈbændʒoʊ/",
+    "cefr": "B2",
+    "category": "Music",
+    "meaningVi": "đàn banjo",
+    "meaningEn": "a stringed instrument with a circular drum-like body",
+    "exampleEn": "We spotted a banjo clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ đàn banjo (banjo)."
+  },
+  "ball": {
+    "word": "ball",
+    "ipa": "/bɔːl/",
+    "cefr": "A1",
+    "category": "Sports",
+    "meaningVi": "quả bóng",
+    "meaningEn": "a round object thrown, kicked, or hit in games",
+    "exampleEn": "We spotted a ball clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quả bóng (ball)."
+  },
+  "soccer ball": {
+    "word": "soccer ball",
+    "ipa": "/ˈsɒkər bɔːl/",
+    "cefr": "A1",
+    "category": "Sports",
+    "meaningVi": "quả bóng đá",
+    "meaningEn": "a stitched spherical ball kicked in football",
+    "exampleEn": "We spotted a soccer ball clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quả bóng đá (soccer ball)."
+  },
+  "tennis ball": {
+    "word": "tennis ball",
+    "ipa": "/ˈtenɪs bɔːl/",
+    "cefr": "A2",
+    "category": "Sports",
+    "meaningVi": "bóng tennis",
+    "meaningEn": "a small pressurized felt-covered yellow ball",
+    "exampleEn": "We spotted a tennis ball clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bóng tennis (tennis ball)."
+  },
+  "volleyball": {
+    "word": "volleyball",
+    "ipa": "/ˈvɒlibɔːl/",
+    "cefr": "A2",
+    "category": "Sports",
+    "meaningVi": "quả bóng chuyền",
+    "meaningEn": "a lightweight leather ball struck over a high net",
+    "exampleEn": "We spotted a volleyball clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quả bóng chuyền (volleyball)."
+  },
+  "golf ball": {
+    "word": "golf ball",
+    "ipa": "/ɡɒlf bɔːl/",
+    "cefr": "B1",
+    "category": "Sports",
+    "meaningVi": "bóng gôn",
+    "meaningEn": "a small dimpled white ball struck with golf clubs",
+    "exampleEn": "We spotted a golf ball clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bóng gôn (golf ball)."
+  },
+  "roller skates": {
+    "word": "roller skates",
+    "ipa": "/ˈroʊlər skeɪts/",
+    "cefr": "B1",
+    "category": "Leisure & Sports",
+    "meaningVi": "giày trượt patin",
+    "meaningEn": "shoes mounted on small wheels for gliding over floors",
+    "exampleEn": "We spotted a roller skates clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ giày trượt patin (roller skates)."
+  },
+  "ski": {
+    "word": "ski",
+    "ipa": "/skiː/",
+    "cefr": "B1",
+    "category": "Winter Sports",
+    "meaningVi": "ván trượt tuyết",
+    "meaningEn": "long narrow runners fastened to boots for gliding on snow",
+    "exampleEn": "We spotted a ski clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ ván trượt tuyết (ski)."
+  },
+  "tennis racket": {
+    "word": "tennis racket",
+    "ipa": "/ˈtenɪs ˈrækɪt/",
+    "cefr": "A2",
+    "category": "Sports",
+    "meaningVi": "vợt tennis",
+    "meaningEn": "a stringed oval frame used to hit tennis balls",
+    "exampleEn": "We spotted a tennis racket clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ vợt tennis (tennis racket)."
+  },
+  "ping-pong paddle": {
+    "word": "ping-pong paddle",
+    "ipa": "/ˈpɪŋ pɒŋ ˈpædl/",
+    "cefr": "B1",
+    "category": "Sports",
+    "meaningVi": "vợt bóng bàn",
+    "meaningEn": "a rubber-faced small wooden paddle for table tennis",
+    "exampleEn": "We spotted a ping-pong paddle clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ vợt bóng bàn (ping-pong paddle)."
+  },
+  "baseball bat": {
+    "word": "baseball bat",
+    "ipa": "/ˈbeɪsbɔːl bæt/",
+    "cefr": "A2",
+    "category": "Sports",
+    "meaningVi": "gậy bóng chày",
+    "meaningEn": "a smooth tapered stick used to hit a baseball",
+    "exampleEn": "We spotted a baseball bat clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ gậy bóng chày (baseball bat)."
+  },
+  "baseball glove": {
+    "word": "baseball glove",
+    "ipa": "/ˈbeɪsbɔːl ɡlʌv/",
+    "cefr": "B1",
+    "category": "Sports",
+    "meaningVi": "găng tay bóng chày",
+    "meaningEn": "a padded leather mitt worn to catch baseballs",
+    "exampleEn": "We spotted a baseball glove clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ găng tay bóng chày (baseball glove)."
+  },
+  "pool table": {
+    "word": "pool table",
+    "ipa": "/puːl ˈteɪbəl/",
+    "cefr": "B1",
+    "category": "Leisure",
+    "meaningVi": "bàn bi-a",
+    "meaningEn": "a felt-topped pocketed table for cue games",
+    "exampleEn": "We spotted a pool table clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bàn bi-a (pool table)."
+  },
+  "skateboard": {
+    "word": "skateboard",
+    "ipa": "/ˈskeɪtbɔːrd/",
+    "cefr": "A2",
+    "category": "Sports & Street",
+    "meaningVi": "ván trượt",
+    "meaningEn": "a narrow board on small wheels ridden standing up",
+    "exampleEn": "We spotted a skateboard clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ ván trượt (skateboard)."
+  },
+  "surfboard": {
+    "word": "surfboard",
+    "ipa": "/ˈsɜːrfbɔːrd/",
+    "cefr": "B1",
+    "category": "Beach & Sports",
+    "meaningVi": "ván lướt sóng",
+    "meaningEn": "a buoyant narrow board used to ride ocean waves",
+    "exampleEn": "We spotted a surfboard clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ ván lướt sóng (surfboard)."
+  },
+  "dumbbell": {
+    "word": "dumbbell",
+    "ipa": "/ˈdʌmbel/",
+    "cefr": "B1",
+    "category": "Fitness",
+    "meaningVi": "tạ tay",
+    "meaningEn": "a short bar with weights at both ends for exercise",
+    "exampleEn": "We spotted a dumbbell clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ tạ tay (dumbbell)."
+  },
+  "treadmill": {
+    "word": "treadmill",
+    "ipa": "/ˈtredmɪl/",
+    "cefr": "B1",
+    "category": "Fitness",
+    "meaningVi": "máy chạy bộ",
+    "meaningEn": "an indoor exercise machine with a moving belt",
+    "exampleEn": "We spotted a treadmill clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ máy chạy bộ (treadmill)."
+  },
+  "exercise bike": {
+    "word": "exercise bike",
+    "ipa": "/ˈeksərsaɪz baɪk/",
+    "cefr": "B1",
+    "category": "Fitness",
+    "meaningVi": "xe đạp tập thể dục",
+    "meaningEn": "a fixed indoor bike used for cardio training",
+    "exampleEn": "We spotted an exercise bike clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ xe đạp tập thể dục (exercise bike)."
+  },
+  "balloon": {
+    "word": "balloon",
+    "ipa": "/bəˈluːn/",
+    "cefr": "A1",
+    "category": "Events & Party",
+    "meaningVi": "quả bóng bay",
+    "meaningEn": "an inflated rubber pouch floating at celebrations",
+    "exampleEn": "We spotted a balloon clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ quả bóng bay (balloon)."
+  },
+  "kite": {
+    "word": "kite",
+    "ipa": "/kaɪt/",
+    "cefr": "A2",
+    "category": "Outdoors",
+    "meaningVi": "con diều",
+    "meaningEn": "a light wind-lifted frame flown on a long string",
+    "exampleEn": "We spotted a kite clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con diều (kite)."
+  },
+  "dice": {
+    "word": "dice",
+    "ipa": "/daɪs/",
+    "cefr": "B1",
+    "category": "Games",
+    "meaningVi": "xúc xắc",
+    "meaningEn": "small numbered cubes rolled in board games",
+    "exampleEn": "We spotted a dice clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ xúc xắc (dice)."
+  },
+  "teddy bear": {
+    "word": "teddy bear",
+    "ipa": "/ˈtedi ber/",
+    "cefr": "A1",
+    "category": "Toys",
+    "meaningVi": "gấu bông",
+    "meaningEn": "a soft stuffed toy bear",
+    "exampleEn": "We spotted a teddy bear clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ gấu bông (teddy bear)."
+  },
+  "doll": {
+    "word": "doll",
+    "ipa": "/dɒl/",
+    "cefr": "A1",
+    "category": "Toys",
+    "meaningVi": "búp bê",
+    "meaningEn": "a small toy figure resembling a child or person",
+    "exampleEn": "We spotted a doll clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ búp bê (doll)."
+  },
+  "tree": {
+    "word": "tree",
+    "ipa": "/triː/",
+    "cefr": "A1",
+    "category": "Nature",
+    "meaningVi": "cái cây",
+    "meaningEn": "a tall woody perennial plant with trunk and branches",
+    "exampleEn": "We spotted a tree clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cái cây (tree)."
+  },
+  "palm tree": {
+    "word": "palm tree",
+    "ipa": "/pɑːm triː/",
+    "cefr": "A2",
+    "category": "Nature & Travel",
+    "meaningVi": "cây dừa / cây cọ",
+    "meaningEn": "a tall tropical tree topped with fan-like leaves",
+    "exampleEn": "We spotted a palm tree clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cây dừa / cây cọ (palm tree)."
+  },
+  "flower": {
+    "word": "flower",
+    "ipa": "/ˈflaʊər/",
+    "cefr": "A1",
+    "category": "Nature & Decor",
+    "meaningVi": "bông hoa",
+    "meaningEn": "the colorful blooming blossom of a plant",
+    "exampleEn": "We spotted a flower clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ bông hoa (flower)."
+  },
+  "rose": {
+    "word": "rose",
+    "ipa": "/roʊz/",
+    "cefr": "A2",
+    "category": "Nature",
+    "meaningVi": "hoa hồng",
+    "meaningEn": "a fragrant layered bloom growing on thorny stems",
+    "exampleEn": "We spotted a rose clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ hoa hồng (rose)."
+  },
+  "sunflower": {
+    "word": "sunflower",
+    "ipa": "/ˈsʌnflaʊər/",
+    "cefr": "A2",
+    "category": "Nature",
+    "meaningVi": "hoa hướng dương",
+    "meaningEn": "a tall plant bearing a large bright yellow flower head",
+    "exampleEn": "We spotted a sunflower clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ hoa hướng dương (sunflower)."
+  },
+  "dog": {
+    "word": "dog",
+    "ipa": "/dɒɡ/",
+    "cefr": "A1",
+    "category": "Animals",
+    "meaningVi": "con chó",
+    "meaningEn": "a loyal domesticated pet canine",
+    "exampleEn": "We spotted a dog clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con chó (dog)."
+  },
+  "cat": {
+    "word": "cat",
+    "ipa": "/kæt/",
+    "cefr": "A1",
+    "category": "Animals",
+    "meaningVi": "con mèo",
+    "meaningEn": "a small furry domesticated feline pet",
+    "exampleEn": "We spotted a cat clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con mèo (cat)."
+  },
+  "bird": {
+    "word": "bird",
+    "ipa": "/bɜːrd/",
+    "cefr": "A1",
+    "category": "Animals",
+    "meaningVi": "con chim",
+    "meaningEn": "a feathered winged animal that lays eggs",
+    "exampleEn": "We spotted a bird clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con chim (bird)."
+  },
+  "duck": {
+    "word": "duck",
+    "ipa": "/dʌk/",
+    "cefr": "A1",
+    "category": "Animals",
+    "meaningVi": "con vịt",
+    "meaningEn": "a broad-billed waterbird that swims",
+    "exampleEn": "We spotted a duck clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con vịt (duck)."
+  },
+  "chicken": {
+    "word": "chicken",
+    "ipa": "/ˈtʃɪkɪn/",
+    "cefr": "A1",
+    "category": "Animals & Food",
+    "meaningVi": "con gà",
+    "meaningEn": "a common domestic farm bird raised for eggs and meat",
+    "exampleEn": "We spotted a chicken clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con gà (chicken)."
+  },
+  "horse": {
+    "word": "horse",
+    "ipa": "/hɔːrs/",
+    "cefr": "A1",
+    "category": "Animals",
+    "meaningVi": "con ngựa",
+    "meaningEn": "a large hoofed mammal used for riding",
+    "exampleEn": "We spotted a horse clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con ngựa (horse)."
+  },
+  "cow": {
+    "word": "cow",
+    "ipa": "/kaʊ/",
+    "cefr": "A1",
+    "category": "Animals & Farm",
+    "meaningVi": "con bò",
+    "meaningEn": "a large domestic farm animal raised for milk or beef",
+    "exampleEn": "We spotted a cow clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con bò (cow)."
+  },
+  "sheep": {
+    "word": "sheep",
+    "ipa": "/ʃiːp/",
+    "cefr": "A1",
+    "category": "Animals & Farm",
+    "meaningVi": "con cừu",
+    "meaningEn": "a woolly farm mammal raised for wool and meat",
+    "exampleEn": "We spotted a sheep clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con cừu (sheep)."
+  },
+  "pig": {
+    "word": "pig",
+    "ipa": "/pɪɡ/",
+    "cefr": "A1",
+    "category": "Animals & Farm",
+    "meaningVi": "con lợn / con heo",
+    "meaningEn": "a stout farm animal with a flat snout",
+    "exampleEn": "We spotted a pig clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con lợn / con heo (pig)."
+  },
+  "goat": {
+    "word": "goat",
+    "ipa": "/ɡoʊt/",
+    "cefr": "A2",
+    "category": "Animals & Farm",
+    "meaningVi": "con dê",
+    "meaningEn": "an agile horned mammal kept on farms",
+    "exampleEn": "We spotted a goat clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con dê (goat)."
+  },
+  "bear": {
+    "word": "bear",
+    "ipa": "/ber/",
+    "cefr": "A1",
+    "category": "Wildlife",
+    "meaningVi": "con gấu",
+    "meaningEn": "a large heavy wild mammal with thick fur",
+    "exampleEn": "We spotted a bear clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con gấu (bear)."
+  },
+  "lion": {
+    "word": "lion",
+    "ipa": "/ˈlaɪən/",
+    "cefr": "A1",
+    "category": "Wildlife",
+    "meaningVi": "con sư tử",
+    "meaningEn": "a large wild cat living in African prides",
+    "exampleEn": "We spotted a lion clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con sư tử (lion)."
+  },
+  "tiger": {
+    "word": "tiger",
+    "ipa": "/ˈtaɪɡər/",
+    "cefr": "A1",
+    "category": "Wildlife",
+    "meaningVi": "con hổ",
+    "meaningEn": "a large striped orange wild cat",
+    "exampleEn": "We spotted a tiger clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con hổ (tiger)."
+  },
+  "elephant": {
+    "word": "elephant",
+    "ipa": "/ˈelɪfənt/",
+    "cefr": "A1",
+    "category": "Wildlife",
+    "meaningVi": "con voi",
+    "meaningEn": "the largest land mammal with a long trunk",
+    "exampleEn": "We spotted an elephant clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con voi (elephant)."
+  },
+  "giraffe": {
+    "word": "giraffe",
+    "ipa": "/dʒəˈræf/",
+    "cefr": "A2",
+    "category": "Wildlife",
+    "meaningVi": "hươu cao cổ",
+    "meaningEn": "a tall spotted mammal with a very long neck",
+    "exampleEn": "We spotted a giraffe clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ hươu cao cổ (giraffe)."
+  },
+  "zebra": {
+    "word": "zebra",
+    "ipa": "/ˈziːbrə/",
+    "cefr": "A2",
+    "category": "Wildlife",
+    "meaningVi": "ngựa vằn",
+    "meaningEn": "a wild African horse marked with black-and-white stripes",
+    "exampleEn": "We spotted a zebra clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ ngựa vằn (zebra)."
+  },
+  "monkey": {
+    "word": "monkey",
+    "ipa": "/ˈmʌŋki/",
+    "cefr": "A1",
+    "category": "Wildlife",
+    "meaningVi": "con khỉ",
+    "meaningEn": "an agile tree-climbing primate with a tail",
+    "exampleEn": "We spotted a monkey clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con khỉ (monkey)."
+  },
+  "rabbit": {
+    "word": "rabbit",
+    "ipa": "/ˈræbɪt/",
+    "cefr": "A1",
+    "category": "Animals",
+    "meaningVi": "con thỏ",
+    "meaningEn": "a small long-eared mammal that hops",
+    "exampleEn": "We spotted a rabbit clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con thỏ (rabbit)."
+  },
+  "deer": {
+    "word": "deer",
+    "ipa": "/dɪr/",
+    "cefr": "A2",
+    "category": "Wildlife",
+    "meaningVi": "con hươu / nai",
+    "meaningEn": "a swift hoofed woodland mammal",
+    "exampleEn": "We spotted a deer clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con hươu / nai (deer)."
+  },
+  "fox": {
+    "word": "fox",
+    "ipa": "/fɒks/",
+    "cefr": "A2",
+    "category": "Wildlife",
+    "meaningVi": "con cáo",
+    "meaningEn": "a slender bushy-tailed wild canine",
+    "exampleEn": "We spotted a fox clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con cáo (fox)."
+  },
+  "panda": {
+    "word": "panda",
+    "ipa": "/ˈpændə/",
+    "cefr": "A2",
+    "category": "Wildlife",
+    "meaningVi": "gấu trúc",
+    "meaningEn": "a black-and-white bear feeding on bamboo",
+    "exampleEn": "We spotted a panda clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ gấu trúc (panda)."
+  },
+  "camel": {
+    "word": "camel",
+    "ipa": "/ˈkæməl/",
+    "cefr": "A2",
+    "category": "Wildlife",
+    "meaningVi": "con lạc đà",
+    "meaningEn": "a humped desert mammal carrying travelers and loads",
+    "exampleEn": "We spotted a camel clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con lạc đà (camel)."
+  },
+  "penguin": {
+    "word": "penguin",
+    "ipa": "/ˈpeŋɡwɪn/",
+    "cefr": "A2",
+    "category": "Wildlife",
+    "meaningVi": "chim cánh cụt",
+    "meaningEn": "a flightless tuxedoed seabird adapted to cold water",
+    "exampleEn": "We spotted a penguin clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ chim cánh cụt (penguin)."
+  },
+  "dolphin": {
+    "word": "dolphin",
+    "ipa": "/ˈdɒlfɪn/",
+    "cefr": "A2",
+    "category": "Marine Life",
+    "meaningVi": "cá heo",
+    "meaningEn": "an intelligent playful marine mammal",
+    "exampleEn": "We spotted a dolphin clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cá heo (dolphin)."
+  },
+  "whale": {
+    "word": "whale",
+    "ipa": "/weɪl/",
+    "cefr": "A2",
+    "category": "Marine Life",
+    "meaningVi": "cá voi",
+    "meaningEn": "an enormous ocean-dwelling mammal",
+    "exampleEn": "We spotted a whale clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cá voi (whale)."
+  },
+  "fish": {
+    "word": "fish",
+    "ipa": "/fɪʃ/",
+    "cefr": "A1",
+    "category": "Marine Life",
+    "meaningVi": "con cá",
+    "meaningEn": "a gilled aquatic vertebrate with fins",
+    "exampleEn": "We spotted a fish clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con cá (fish)."
+  },
+  "goldfish": {
+    "word": "goldfish",
+    "ipa": "/ˈɡoʊldfɪʃ/",
+    "cefr": "A2",
+    "category": "Pets",
+    "meaningVi": "cá vàng",
+    "meaningEn": "a small bright orange pet fish kept in bowls or ponds",
+    "exampleEn": "We spotted a goldfish clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cá vàng (goldfish)."
+  },
+  "shark": {
+    "word": "shark",
+    "ipa": "/ʃɑːrk/",
+    "cefr": "A2",
+    "category": "Marine Life",
+    "meaningVi": "cá mập",
+    "meaningEn": "a sleek predatory marine fish with a dorsal fin",
+    "exampleEn": "We spotted a shark clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ cá mập (shark)."
+  },
+  "crab": {
+    "word": "crab",
+    "ipa": "/kræb/",
+    "cefr": "A2",
+    "category": "Marine Life",
+    "meaningVi": "con cua",
+    "meaningEn": "a hard-shelled ten-legged sea crustacean with pincers",
+    "exampleEn": "We spotted a crab clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con cua (crab)."
+  },
+  "lobster": {
+    "word": "lobster",
+    "ipa": "/ˈlɒbstər/",
+    "cefr": "B1",
+    "category": "Seafood",
+    "meaningVi": "tôm hùm",
+    "meaningEn": "a large marine crustacean with strong front claws",
+    "exampleEn": "We spotted a lobster clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ tôm hùm (lobster)."
+  },
+  "shrimp": {
+    "word": "shrimp",
+    "ipa": "/ʃrɪmp/",
+    "cefr": "A2",
+    "category": "Seafood",
+    "meaningVi": "con tôm",
+    "meaningEn": "a small edible swimming crustacean",
+    "exampleEn": "We spotted a shrimp clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con tôm (shrimp)."
+  },
+  "turtle": {
+    "word": "turtle",
+    "ipa": "/ˈtɜːrtl/",
+    "cefr": "A2",
+    "category": "Wildlife",
+    "meaningVi": "con rùa",
+    "meaningEn": "a slow-moving reptile enclosed in a hard shell",
+    "exampleEn": "We spotted a turtle clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con rùa (turtle)."
+  },
+  "frog": {
+    "word": "frog",
+    "ipa": "/frɒɡ/",
+    "cefr": "A1",
+    "category": "Wildlife",
+    "meaningVi": "con ếch",
+    "meaningEn": "a smooth-skinned leaping amphibian living near water",
+    "exampleEn": "We spotted a frog clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con ếch (frog)."
+  },
+  "butterfly": {
+    "word": "butterfly",
+    "ipa": "/ˈbʌtərflaɪ/",
+    "cefr": "A1",
+    "category": "Nature",
+    "meaningVi": "con bươm bướm",
+    "meaningEn": "an insect with two pairs of brightly patterned wings",
+    "exampleEn": "We spotted a butterfly clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con bươm bướm (butterfly)."
+  },
+  "bee": {
+    "word": "bee",
+    "ipa": "/biː/",
+    "cefr": "A1",
+    "category": "Nature",
+    "meaningVi": "con ong",
+    "meaningEn": "a flying striped insect that collects pollen and makes honey",
+    "exampleEn": "We spotted a bee clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con ong (bee)."
+  },
+  "ant": {
+    "word": "ant",
+    "ipa": "/ænt/",
+    "cefr": "A1",
+    "category": "Nature",
+    "meaningVi": "con kiến",
+    "meaningEn": "a small hard-working social insect living in colonies",
+    "exampleEn": "We spotted an ant clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con kiến (ant)."
+  },
+  "spider": {
+    "word": "spider",
+    "ipa": "/ˈspaɪdər/",
+    "cefr": "A2",
+    "category": "Nature",
+    "meaningVi": "con nhện",
+    "meaningEn": "an eight-legged arthropod that weaves silk webs",
+    "exampleEn": "We spotted a spider clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con nhện (spider)."
+  },
+  "snail": {
+    "word": "snail",
+    "ipa": "/sneɪl/",
+    "cefr": "A2",
+    "category": "Nature",
+    "meaningVi": "con ốc sên",
+    "meaningEn": "a small slow-moving creature carrying a spiral shell",
+    "exampleEn": "We spotted a snail clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con ốc sên (snail)."
+  },
+  "owl": {
+    "word": "owl",
+    "ipa": "/aʊl/",
+    "cefr": "A2",
+    "category": "Wildlife",
+    "meaningVi": "con cú mèo",
+    "meaningEn": "a nocturnal bird of prey with large forward-facing eyes",
+    "exampleEn": "We spotted an owl clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con cú mèo (owl)."
+  },
+  "parrot": {
+    "word": "parrot",
+    "ipa": "/ˈpærət/",
+    "cefr": "A2",
+    "category": "Birds & Pets",
+    "meaningVi": "con vẹt",
+    "meaningEn": "a brightly colored tropical bird able to mimic speech",
+    "exampleEn": "We spotted a parrot clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con vẹt (parrot)."
+  },
+  "eagle": {
+    "word": "eagle",
+    "ipa": "/ˈiːɡəl/",
+    "cefr": "B1",
+    "category": "Wildlife",
+    "meaningVi": "chim đại bàng",
+    "meaningEn": "a large powerful bird of prey with sharp vision",
+    "exampleEn": "We spotted an eagle clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ chim đại bàng (eagle)."
+  },
+  "swan": {
+    "word": "swan",
+    "ipa": "/swɒn/",
+    "cefr": "B1",
+    "category": "Birds",
+    "meaningVi": "thiên nga",
+    "meaningEn": "a graceful large white waterbird with a curved neck",
+    "exampleEn": "We spotted a swan clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ thiên nga (swan)."
+  },
+  "squirrel": {
+    "word": "squirrel",
+    "ipa": "/ˈskwɪrəl/",
+    "cefr": "A2",
+    "category": "Wildlife",
+    "meaningVi": "con sóc",
+    "meaningEn": "an agile bushy-tailed tree rodent eating nuts",
+    "exampleEn": "We spotted a squirrel clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ con sóc (squirrel)."
+  },
+  "kangaroo": {
+    "word": "kangaroo",
+    "ipa": "/ˌkæŋɡəˈruː/",
+    "cefr": "A2",
+    "category": "Wildlife",
+    "meaningVi": "chuột túi kangaroo",
+    "meaningEn": "a large Australian marsupial leaping on strong hind legs",
+    "exampleEn": "We spotted a kangaroo clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ chuột túi kangaroo (kangaroo)."
+  },
+  "koala": {
+    "word": "koala",
+    "ipa": "/koʊˈɑːlə/",
+    "cefr": "B1",
+    "category": "Wildlife",
+    "meaningVi": "gấu túi koala",
+    "meaningEn": "a tree-dwelling Australian marsupial feeding on eucalyptus",
+    "exampleEn": "We spotted a koala clearly in the scene.",
+    "exampleVi": "Trong khung hình có thể thấy rõ gấu túi koala (koala)."
+  }
+}

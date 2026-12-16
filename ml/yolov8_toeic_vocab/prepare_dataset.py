@@ -37,7 +37,9 @@ def export_from_openimages(
     out_dir: Path,
     names: Dict[int, str],
     oi_map: Dict[str, str],
+    split_name: str,
     max_per_class: int,
+    max_samples: int,
     val_ratio: float,
 ) -> None:
     import fiftyone as fo
@@ -45,12 +47,14 @@ def export_from_openimages(
 
     target_by_name = {v.lower(): k for k, v in names.items()}
     oi_classes = list(oi_map.keys())
-    max_total = max(500, len(oi_classes) * max_per_class)
+    max_total = max(500, min(max_samples, len(oi_classes) * max_per_class))
 
-    print(f"[dataset] Downloading Open Images V7 for {len(oi_classes)} TOEIC classes (max_samples={max_total})...")
+    print(
+        f"[dataset] Downloading Open Images V7 ({split_name}) for {len(oi_classes)} object classes (max_samples={max_total})..."
+    )
     dataset = foz.load_zoo_dataset(
         "open-images-v7",
-        split="validation",
+        split=split_name,
         label_types=["detections"],
         classes=oi_classes,
         max_samples=max_total,
@@ -243,8 +247,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Prepare custom YOLOv8 TOEIC Vocabulary dataset")
     parser.add_argument("--spec", default=str(SCRIPT_DIR / "toeic_classes.yaml"))
     parser.add_argument("--source", choices=["openimages", "coco"], default="openimages")
-    parser.add_argument("--max-per-class", type=int, default=200)
-    parser.add_argument("--max-samples", type=int, default=4000)
+    parser.add_argument("--split", choices=["train", "validation"], default="train")
+    parser.add_argument("--max-per-class", type=int, default=45)
+    parser.add_argument("--max-samples", type=int, default=12000)
     parser.add_argument("--val-ratio", type=float, default=0.15)
     parser.add_argument("--extra-dir", default="", help="Optional custom Roboflow/LabelImg YOLO dir")
     parser.add_argument("--out", default=str(SCRIPT_DIR / "dataset"))
@@ -255,7 +260,15 @@ def main() -> None:
     names, oi_map = load_class_spec(Path(args.spec))
 
     if args.source == "openimages":
-        export_from_openimages(out_dir, names, oi_map, args.max_per_class, args.val_ratio)
+        export_from_openimages(
+            out_dir,
+            names,
+            oi_map,
+            args.split,
+            args.max_per_class,
+            args.max_samples,
+            args.val_ratio,
+        )
     else:
         export_from_coco(out_dir, names, args.max_samples, args.val_ratio)
 
