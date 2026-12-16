@@ -1143,11 +1143,13 @@ export function suggestDictionaryWords(accessToken: string, query: string, limit
 export function lookupSemanticDictionary(
   accessToken: string,
   word: string,
-  options?: { fast?: boolean },
+  options?: { fast?: boolean; forceRefresh?: boolean },
 ) {
-  const qs = options?.fast ? "&fast=true" : "";
+  const params: string[] = [`word=${encodeURIComponent(word.trim())}`];
+  if (options?.fast) params.push("fast=true");
+  if (options?.forceRefresh) params.push("forceRefresh=true");
   return apiRequest<SemanticDictionaryApiResponse>(
-    `/api/users/dictionary/lookup?word=${encodeURIComponent(word.trim())}${qs}`,
+    `/api/users/dictionary/lookup?${params.join("&")}`,
     {
       headers: buildAuthHeaders(accessToken),
       method: "GET",

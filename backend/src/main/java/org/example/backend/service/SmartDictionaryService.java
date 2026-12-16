@@ -200,20 +200,28 @@ public class SmartDictionaryService {
     }
 
     public SemanticDictionaryResponse lookupSemanticDictionary(String rawQuery) {
-        return lookupSemanticDictionary(rawQuery, null, false);
+        return lookupSemanticDictionary(rawQuery, null, false, false);
     }
 
     public SemanticDictionaryResponse lookupSemanticDictionary(String rawQuery, String userEmail, boolean fastOnly) {
+        return lookupSemanticDictionary(rawQuery, userEmail, fastOnly, false);
+    }
+
+    public SemanticDictionaryResponse lookupSemanticDictionary(String rawQuery, String userEmail, boolean fastOnly, boolean forceRefresh) {
         String cleanQuery = rawQuery == null ? "" : rawQuery.trim();
         if (cleanQuery.isEmpty() || cleanQuery.length() > 80) {
             throw new AppException(ErrorCode.INVALID_DICTIONARY_QUERY);
         }
 
         String rawKey = cleanQuery.toLowerCase(Locale.ROOT);
-        SemanticDictionaryResponse cached = findCachedResponse(rawKey, !fastOnly);
-        if (cached != null) {
-            recordUserHistorySafely(userEmail, cached);
-            return cached;
+        if (forceRefresh) {
+            lookupCache.remove(rawKey);
+        } else {
+            SemanticDictionaryResponse cached = findCachedResponse(rawKey, !fastOnly);
+            if (cached != null) {
+                recordUserHistorySafely(userEmail, cached);
+                return cached;
+            }
         }
 
         List<Vocabulary> dbMatches = vocabularyRepository.findByWordIgnoreCaseOrderByIdAsc(rawKey);
@@ -228,15 +236,19 @@ public class SmartDictionaryService {
                 primaryDb = viHits.get(0);
                 cleanQuery = primaryDb.getWord();
                 resolvedKey = cleanQuery.trim().toLowerCase(Locale.ROOT);
-                SemanticDictionaryResponse aliasCached = findCachedResponse(resolvedKey, !fastOnly);
-                if (aliasCached != null) {
-                    recordUserHistorySafely(userEmail, aliasCached);
-                    return aliasCached;
+                if (forceRefresh) {
+                    lookupCache.remove(resolvedKey);
+                } else {
+                    SemanticDictionaryResponse aliasCached = findCachedResponse(resolvedKey, !fastOnly);
+                    if (aliasCached != null) {
+                        recordUserHistorySafely(userEmail, aliasCached);
+                        return aliasCached;
+                    }
                 }
             }
         }
 
-        if (fastOnly && primaryDb != null) {
+        if (!forceRefresh && fastOnly && primaryDb != null) {
             SemanticDictionaryResponse instant = buildLocalCatalogResponse(cleanQuery, primaryDb, true);
             mergeLocalSemanticNeighbors(instant, primaryDb);
             enrichNetworkNodesFromCatalog(instant);

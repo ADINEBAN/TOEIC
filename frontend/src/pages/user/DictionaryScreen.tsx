@@ -21,12 +21,15 @@ import { LiquidButton, LiquidSegmentedBar } from "@/src/components/ui/LiquidGlas
 import AppHeader from "@/src/components/user/AppHeader";
 import SurfaceCard from "@/src/components/user/SurfaceCard";
 import UserScreen from "@/src/components/user/UserScreen";
+import VocabularyMindMap from "@/src/components/user/VocabularyMindMap";
 import { useAuth } from "@/src/hooks/use-auth";
 import {
   clearDictionaryHistory,
   createMyFlashcard,
   deleteDictionaryHistoryWord,
+  getAllVocabularies,
   getDictionaryHistory,
+  getVocabularyTopics,
   lookupSemanticDictionary,
   recognizeObjectImage,
   suggestDictionaryWords,
@@ -48,6 +51,8 @@ import {
   DictionarySemanticNode,
   ImageObjectRecognitionData,
   SemanticDictionaryData,
+  VocabularyStudyItem,
+  VocabularyTopicItem,
 } from "@/src/types/user-api";
 import { safeBack } from "@/src/utils/navigation";
 import { useResponsiveLayout } from "@/src/utils/responsive";
@@ -96,6 +101,7 @@ function buildPreviewFromSeed(rawWord: string, seed: PreviewSeed): SemanticDicti
 }
 
 const STARTER_WORDS = [
+  "usage",
   "negotiate",
   "deadline",
   "reimburse",
@@ -106,39 +112,10 @@ const STARTER_WORDS = [
   "inventory",
 ];
 
-function relationTone(type: string | null | undefined, colors: LiquidThemeColors) {
-  switch (type) {
-    case "SYNONYM":
-      return {
-        bg: colors.isDark ? "rgba(16,185,129,0.16)" : "#ECFDF5",
-        border: colors.isDark ? "rgba(52,211,153,0.40)" : "#A7F3D0",
-        fg: colors.isDark ? "#6EE7B7" : "#047857",
-      };
-    case "ANTONYM":
-      return {
-        bg: colors.isDark ? "rgba(239,68,68,0.16)" : "#FEF2F2",
-        border: colors.isDark ? "rgba(248,113,113,0.40)" : "#FECACA",
-        fg: colors.isDark ? "#FCA5A5" : "#B91C1C",
-      };
-    case "WORD_FAMILY":
-      return {
-        bg: colors.isDark ? "rgba(139,92,246,0.18)" : "#F5F3FF",
-        border: colors.isDark ? "rgba(167,139,250,0.40)" : "#DDD6FE",
-        fg: colors.isDark ? "#C4B5FD" : "#6D28D9",
-      };
-    default:
-      return {
-        bg: colors.primarySoft,
-        border: colors.isDark ? "rgba(96,165,250,0.40)" : "#BFDBFE",
-        fg: colors.primaryDark,
-      };
-  }
-}
-
 export default function DictionaryScreen() {
   const { auth } = useAuth();
   const { theme } = useAppTheme();
-  const { isNarrow, rf, width } = useResponsiveLayout();
+  const { rf, width } = useResponsiveLayout();
   const colors = theme.colors;
   const styles = useThemedStyles(createStyles);
   const params = useLocalSearchParams<{ mode?: string; word?: string }>();
@@ -159,8 +136,14 @@ export default function DictionaryScreen() {
   );
   const [savedWords, setSavedWords] = useState<Record<string, boolean>>({});
   const [savingWord, setSavingWord] = useState<string | null>(null);
+  const [regenerating, setRegenerating] = useState(false);
+  const [topics, setTopics] = useState<VocabularyTopicItem[]>([]);
+  const [selectedTopicId, setSelectedTopicId] = useState<number | null>(null);
+  const [topicWords, setTopicWords] = useState<VocabularyStudyItem[]>([]);
+  const [loadingTopicWords, setLoadingTopicWords] = useState(false);
   const lookupRequestIdRef = useRef(0);
   const syncedSessionRef = useRef<Set<string>>(new Set());
+  const didAutoInitRef = useRef(false);
 
   const [previewUri, setPreviewUri] = useState<string | null>(null);
   const [previewRatio, setPreviewRatio] = useState<number>(4 / 3);
@@ -214,6 +197,13 @@ export default function DictionaryScreen() {
           if (!active || !res.data) return;
           const merged = mergeServerDictionaryHistory(userScope, res.data);
           setHistory(merged);
+        })
+        .catch(() => {});
+
+      void getVocabularyTopics(token)
+        .then((res) => {
+          if (!active || !res.data) return;
+          setTopics(res.data);
         })
         .catch(() => {});
     }
@@ -324,14 +314,124 @@ export default function DictionaryScreen() {
     }
   };
 
+  const handleRegenerateMindMap = useCallback(
+    async (rawWord: string) => {
+      const token = auth?.accessToken;
+      const clean = rawWord.trim();
+      if (!token || !clean) return;
+      const reqId = ++lookupRequestIdRef.current;
+      try {
+        setRegenerating(true);
+        setLookupError(null);
+        const res = await lookupSemanticDictionary(token, clean, { fast: false, forceRefresh: true });
+        if (lookupRequestIdRef.current !== reqId) return;
+        if (res.data) {
+          setResult(res.data);
+          setHistory(saveDictionaryLookupToCache(userScope, clean, res.data));
+        }
+      } catch (err) {
+        if (lookupRequestIdRef.current === reqId) {
+          setLookupError(err instanceof Error ? err.message : "Không thể tạo lại mạng từ.");
+        }
+      } finally {
+        if (lookupRequestIdRef.current === reqId) {
+          setRegenerating(false);
+        }
+      }
+    },
+    [auth?.accessToken, userScope],
+  );
+
+  const handleFetchNodeDetail = useCallback(
+    async (rawWord: string): Promise<SemanticDictionaryData | null> => {
+      const token = auth?.accessToken;
+      const clean = rawWord.trim();
+      if (!token || !clean) return null;
+      const localCached = getCachedDictionaryEntrySync(userScope, clean);
+      if (localCached && !localCached.partial) {
+        return localCached;
+      }
+      try {
+        const res = await lookupSemanticDictionary(token, clean, { fast: false });
+        if (res.data) {
+          saveDictionaryLookupToCache(userScope, clean, res.data);
+          return res.data;
+        }
+      } catch {
+        // Fallback to fast local lookup
+        try {
+          const fastRes = await lookupSemanticDictionary(token, clean, { fast: true });
+          return fastRes.data ?? localCached ?? null;
+        } catch {
+          return localCached ?? null;
+        }
+      }
+      return localCached ?? null;
+    },
+    [auth?.accessToken, userScope],
+  );
+
+  const handleSelectTopic = useCallback(
+    async (topicId: number | null) => {
+      setSelectedTopicId(topicId);
+      if (topicId === null) {
+        setTopicWords([]);
+        return;
+      }
+      const token = auth?.accessToken;
+      if (!token) return;
+      try {
+        setLoadingTopicWords(true);
+        const res = await getAllVocabularies(token, { topicId, limit: 80 });
+        const list = res.data ?? [];
+        setTopicWords(list);
+        if (list.length > 0) {
+          const first = list[0];
+          void executeLookup(first.word, {
+            vocabularyId: first.vocabularyId,
+            word: first.word,
+            ipa: first.ipa,
+            partOfSpeech: first.partOfSpeech,
+            cefrLevel: first.difficultyLevel,
+            meaningVi: first.meaningVi,
+            meaningEn: first.meaningEn,
+            exampleSentence: first.exampleSentence,
+            exampleTranslation: first.exampleTranslation,
+          });
+        }
+      } catch {
+        setTopicWords([]);
+      } finally {
+        setLoadingTopicWords(false);
+      }
+    },
+    [auth?.accessToken, executeLookup],
+  );
+
+  const recentWordList = useMemo(() => {
+    const words = history.map((h) => h.word).filter(Boolean);
+    return words.length > 0 ? words : STARTER_WORDS;
+  }, [history]);
+
   useEffect(() => {
     const initialWord = params.word?.trim();
-    if (!initialWord) return;
+    if (initialWord) {
+      didAutoInitRef.current = true;
+      const timer = setTimeout(() => {
+        void executeLookup(initialWord);
+      }, 0);
+      return () => clearTimeout(timer);
+    }
+    if (didAutoInitRef.current || mode !== "lookup" || !auth?.accessToken || result) {
+      return;
+    }
+    didAutoInitRef.current = true;
+    const defaultWord = history[0]?.word || STARTER_WORDS[0];
     const timer = setTimeout(() => {
-      void executeLookup(initialWord);
+      void executeLookup(defaultWord, history[0] ?? undefined);
     }, 0);
     return () => clearTimeout(timer);
-  }, [executeLookup, params.word]);
+  }, [auth?.accessToken, executeLookup, history, mode, params.word, result]);
 
   const handleChangeQuery = (nextText: string) => {
     setQuery(nextText);
@@ -513,50 +613,6 @@ export default function DictionaryScreen() {
         });
       }
     }
-  };
-
-  const renderSemanticBranch = (
-    title: string,
-    icon: keyof typeof Ionicons.glyphMap,
-    nodes: DictionarySemanticNode[],
-    toneType: string,
-  ) => {
-    if (!nodes || nodes.length === 0) return null;
-    const tone = relationTone(toneType, colors);
-    return (
-      <View style={styles.branchGroup}>
-        <View style={styles.branchHeader}>
-          <Ionicons color={tone.fg} name={icon} size={15} />
-          <Text style={[styles.branchTitle, { color: tone.fg }]}>
-            {title} ({nodes.length})
-          </Text>
-        </View>
-        <View style={styles.branchChipWrap}>
-          {nodes.map((node) => (
-            <Pressable
-              key={`${toneType}-${node.word}`}
-              onPress={() => void executeLookup(node.word, node)}
-              style={[
-                styles.semanticNodeChip,
-                { backgroundColor: tone.bg, borderColor: tone.border },
-              ]}
-            >
-              <View style={styles.nodeChipTopRow}>
-                <Text style={[styles.nodeChipWord, { color: tone.fg }]}>{node.word}</Text>
-                {node.cefrLevel ? (
-                  <Text style={styles.nodeCefrTag}>{node.cefrLevel}</Text>
-                ) : null}
-              </View>
-              {node.meaningVi ? (
-                <Text numberOfLines={1} style={styles.nodeChipMeaning}>
-                  {node.meaningVi}
-                </Text>
-              ) : null}
-            </Pressable>
-          ))}
-        </View>
-      </View>
-    );
   };
 
   const renderObjectCard = (obj: DetectedObjectItem, isPrimary = false, keySuffix = "") => {
@@ -822,185 +878,68 @@ export default function DictionaryScreen() {
             </SurfaceCard>
           ) : result ? (
             <>
-              <SurfaceCard style={styles.resultCard}>
-                <View style={styles.headRow}>
-                  <View style={{ flex: 1, gap: 4 }}>
-                    <View style={styles.badgeLine}>
-                      {result.partOfSpeech ? (
-                        <View style={styles.metaBadge}>
-                          <Text style={styles.metaBadgeText}>{result.partOfSpeech}</Text>
-                        </View>
-                      ) : null}
-                      {result.cefrLevel ? (
-                        <View style={styles.metaBadge}>
-                          <Text style={styles.metaBadgeText}>{result.cefrLevel}</Text>
-                        </View>
-                      ) : null}
-                      {result.topicName ? (
-                        <View style={styles.topicTag}>
-                          <Text numberOfLines={1} style={styles.topicTagText}>
-                            {result.topicName}
-                          </Text>
-                        </View>
-                      ) : null}
-                      {enrichingBg ? (
-                        <View style={styles.enrichingBadge}>
-                          <ActivityIndicator color={colors.primaryDark} size="small" />
-                          <Text style={styles.enrichingBadgeText}>Đang mở rộng...</Text>
-                        </View>
-                      ) : result.cached ? (
-                        <View style={styles.cachedBadge}>
-                          <Ionicons color={colors.success} name="flash" size={11} />
-                          <Text style={styles.cachedBadgeText}>Đã lưu</Text>
-                        </View>
-                      ) : null}
+              <VocabularyMindMap
+                data={result}
+                enriching={enrichingBg}
+                loadingTopicWords={loadingTopicWords}
+                onFetchNodeDetail={handleFetchNodeDetail}
+                onLookupWord={(w, seed) => void executeLookup(w, seed)}
+                onRegenerate={(w) => void handleRegenerateMindMap(w)}
+                onSaveFlashcard={(item) => void handleSaveToFlashcards(item)}
+                onSelectTopic={(tid) => void handleSelectTopic(tid)}
+                onSpeakText={(txt, overrides) => void speakText(txt, overrides)}
+                recentWords={recentWordList}
+                regenerating={regenerating}
+                savedWords={savedWords}
+                savingWord={savingWord}
+                selectedTopicId={selectedTopicId}
+                topicWords={topicWords}
+                topics={topics}
+              />
+
+              {result.usageNote || result.semanticNetwork.collocations.length > 0 ? (
+                <SurfaceCard style={styles.networkCard}>
+                  {result.usageNote ? (
+                    <View style={styles.noteBox}>
+                      <Ionicons color={colors.primaryDark} name="bulb-outline" size={16} />
+                      <Text style={styles.noteText}>{result.usageNote}</Text>
                     </View>
-                    <Text style={[styles.headword, { fontSize: rf(isNarrow ? 26 : 30) }]}>
-                      {result.word}
-                    </Text>
-                    {result.ipa ? <Text style={styles.ipaText}>{result.ipa}</Text> : null}
-                  </View>
+                  ) : null}
 
-                  <Pressable
-                    onPress={() => void speakText(result.word)}
-                    style={styles.speakCircleBtn}
-                  >
-                    <Ionicons
-                      color={colors.onPrimary}
-                      name={isSpeaking ? "volume-high" : "volume-medium"}
-                      size={20}
-                    />
-                    <Text style={styles.speakCircleText}>{voiceRegion}</Text>
-                  </Pressable>
-                </View>
-
-                <Text style={styles.meaningViText}>{result.meaningVi}</Text>
-                {result.meaningEn ? <Text style={styles.meaningEnText}>{result.meaningEn}</Text> : null}
-
-                {result.usageNote ? (
-                  <View style={styles.noteBox}>
-                    <Ionicons color={colors.primaryDark} name="bulb-outline" size={16} />
-                    <Text style={styles.noteText}>{result.usageNote}</Text>
-                  </View>
-                ) : null}
-
-                {result.examples.length > 0 ? (
-                  <View style={{ gap: 8, marginTop: 4 }}>
-                    <Text style={styles.subSectionLabel}>VÍ DỤ NGỮ CẢNH ({result.examples.length})</Text>
-                    {result.examples.map((ex, idx) => (
-                      <View key={`${ex.english}-${idx}`} style={styles.exampleCard}>
-                        <View style={styles.exampleTop}>
-                          <Text style={[styles.exampleEn, { flex: 1 }]}>“{ex.english}”</Text>
-                          <Pressable onPress={() => void speakText(ex.english)} hitSlop={6}>
-                            <Ionicons color={colors.primary} name="volume-high-outline" size={16} />
-                          </Pressable>
-                        </View>
-                        {ex.vietnamese ? <Text style={styles.exampleVi}>{ex.vietnamese}</Text> : null}
+                  {result.semanticNetwork.collocations.length > 0 ? (
+                    <View style={styles.branchGroup}>
+                      <View style={styles.branchHeader}>
+                        <Ionicons color={colors.primaryDark} name="link-outline" size={15} />
+                        <Text style={[styles.branchTitle, { color: colors.primaryDark }]}>
+                          Cụm từ đi kèm (Collocations)
+                        </Text>
                       </View>
-                    ))}
-                  </View>
-                ) : null}
-
-                <View style={styles.cardActionRow}>
-                  <Pressable
-                    disabled={savingWord === result.normalizedWord || Boolean(savedWords[result.normalizedWord])}
-                    onPress={() =>
-                      void handleSaveToFlashcards({
-                        word: result.word,
-                        meaningVi: result.meaningVi,
-                        ipa: result.ipa,
-                        exampleSentence: result.examples[0]?.english,
-                      })
-                    }
-                    style={[
-                      styles.secondaryBtn,
-                      savedWords[result.normalizedWord] ? styles.savedBtn : null,
-                    ]}
-                  >
-                    <Ionicons
-                      color={savedWords[result.normalizedWord] ? colors.success : colors.primaryDark}
-                      name={savedWords[result.normalizedWord] ? "checkmark-circle" : "bookmark-outline"}
-                      size={16}
-                    />
-                    <Text
-                      style={[
-                        styles.secondaryBtnText,
-                        savedWords[result.normalizedWord] ? { color: colors.success } : null,
-                      ]}
-                    >
-                      {savedWords[result.normalizedWord] ? "Đã lưu vào Từ của tôi" : "Lưu vào Flashcards"}
-                    </Text>
-                  </Pressable>
-                </View>
-              </SurfaceCard>
-
-              <SurfaceCard style={styles.networkCard}>
-                <View style={styles.networkHubHeader}>
-                  <View style={styles.hubPill}>
-                    <Ionicons color={colors.onPrimary} name="git-network" size={16} />
-                    <Text style={styles.hubPillText}>Mạng ngữ nghĩa: {result.word}</Text>
-                  </View>
-                  <Text style={styles.mutedSmall}>Chạm vào bất kỳ từ nào để đi tiếp trên mạng</Text>
-                </View>
-
-                {renderSemanticBranch(
-                  "Đồng nghĩa (Synonyms)",
-                  "swap-horizontal-outline",
-                  result.semanticNetwork.synonyms,
-                  "SYNONYM",
-                )}
-                {renderSemanticBranch(
-                  "Trái nghĩa (Antonyms)",
-                  "contrast-outline",
-                  result.semanticNetwork.antonyms,
-                  "ANTONYM",
-                )}
-                {renderSemanticBranch(
-                  "Họ từ / Biến thể (Word Family)",
-                  "layers-outline",
-                  result.semanticNetwork.wordFamily,
-                  "WORD_FAMILY",
-                )}
-                {renderSemanticBranch(
-                  "Cùng trường nghĩa & Chủ đề (Related)",
-                  "share-social-outline",
-                  result.semanticNetwork.relatedWords,
-                  "RELATED",
-                )}
-
-                {result.semanticNetwork.collocations.length > 0 ? (
-                  <View style={styles.branchGroup}>
-                    <View style={styles.branchHeader}>
-                      <Ionicons color={colors.primaryDark} name="link-outline" size={15} />
-                      <Text style={[styles.branchTitle, { color: colors.primaryDark }]}>
-                        Cụm từ đi kèm (Collocations)
-                      </Text>
+                      <View style={{ gap: 6 }}>
+                        {result.semanticNetwork.collocations.map((col) => (
+                          <Pressable
+                            key={col.phrase}
+                            onPress={() => void speakText(col.phrase)}
+                            style={styles.collocationRow}
+                          >
+                            <Text style={styles.collocationPhrase}>{col.phrase}</Text>
+                            {col.meaningVi ? (
+                              <Text style={styles.collocationVi}>— {col.meaningVi}</Text>
+                            ) : null}
+                            <Ionicons color={colors.primary} name="volume-medium-outline" size={15} />
+                          </Pressable>
+                        ))}
+                      </View>
                     </View>
-                    <View style={{ gap: 6 }}>
-                      {result.semanticNetwork.collocations.map((col) => (
-                        <Pressable
-                          key={col.phrase}
-                          onPress={() => void speakText(col.phrase)}
-                          style={styles.collocationRow}
-                        >
-                          <Text style={styles.collocationPhrase}>{col.phrase}</Text>
-                          {col.meaningVi ? (
-                            <Text style={styles.collocationVi}>— {col.meaningVi}</Text>
-                          ) : null}
-                          <Ionicons color={colors.primary} name="volume-medium-outline" size={15} />
-                        </Pressable>
-                      ))}
-                    </View>
-                  </View>
-                ) : null}
-              </SurfaceCard>
+                  ) : null}
+                </SurfaceCard>
+              ) : null}
             </>
           ) : (
             <SurfaceCard style={styles.centerBox}>
               <Ionicons color={colors.primary} name="git-network-outline" size={34} />
-              <Text style={styles.emptyTitle}>Tra từ & Khám phá Mạng ngữ nghĩa</Text>
+              <Text style={styles.emptyTitle}>Tra từ & Khám phá Mạng từ vựng (Mind Map)</Text>
               <Text style={styles.mutedText}>
-                Nhập từ tiếng Anh hoặc tiếng Việt để xem từ đồng nghĩa, trái nghĩa, họ từ, cụm từ đi kèm và ví dụ TOEIC.
+                Nhập từ tiếng Anh/tiếng Việt hoặc chọn 1 từ gợi ý bên trên để hiển thị sơ đồ tư duy Đồng nghĩa, Trái nghĩa, Họ từ và ví dụ ngữ cảnh.
               </Text>
             </SurfaceCard>
           )}
@@ -1172,12 +1111,43 @@ export default function DictionaryScreen() {
 
               {visionResult.relatedWords.length > 0 ? (
                 <SurfaceCard style={styles.networkCard}>
-                  {renderSemanticBranch(
-                    "Từ vựng liên quan đến đồ vật này",
-                    "share-social-outline",
-                    visionResult.relatedWords,
-                    "RELATED",
-                  )}
+                  <View style={styles.branchGroup}>
+                    <View style={styles.branchHeader}>
+                      <Ionicons color={colors.primaryDark} name="share-social-outline" size={15} />
+                      <Text style={[styles.branchTitle, { color: colors.primaryDark }]}>
+                        Từ vựng liên quan đến đồ vật này ({visionResult.relatedWords.length})
+                      </Text>
+                    </View>
+                    <View style={styles.branchChipWrap}>
+                      {visionResult.relatedWords.map((node) => (
+                        <Pressable
+                          key={`vision-rel-${node.word}`}
+                          onPress={() => void executeLookup(node.word, node)}
+                          style={[
+                            styles.semanticNodeChip,
+                            {
+                              backgroundColor: colors.primarySoft,
+                              borderColor: colors.isDark ? "rgba(96,165,250,0.40)" : "#BFDBFE",
+                            },
+                          ]}
+                        >
+                          <View style={styles.nodeChipTopRow}>
+                            <Text style={[styles.nodeChipWord, { color: colors.primaryDark }]}>
+                              {node.word}
+                            </Text>
+                            {node.cefrLevel ? (
+                              <Text style={styles.nodeCefrTag}>{node.cefrLevel}</Text>
+                            ) : null}
+                          </View>
+                          {node.meaningVi ? (
+                            <Text numberOfLines={1} style={styles.nodeChipMeaning}>
+                              {node.meaningVi}
+                            </Text>
+                          ) : null}
+                        </Pressable>
+                      ))}
+                    </View>
+                  </View>
                 </SurfaceCard>
               ) : null}
             </>

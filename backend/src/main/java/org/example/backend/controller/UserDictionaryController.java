@@ -52,11 +52,12 @@ public class UserDictionaryController {
     public ResponseEntity<ApiResponse<SemanticDictionaryResponse>> lookupSemanticDictionary(
             Authentication authentication,
             @RequestParam("word") String word,
-            @RequestParam(defaultValue = "false") boolean fast
+            @RequestParam(defaultValue = "false") boolean fast,
+            @RequestParam(defaultValue = "false") boolean forceRefresh
     ) {
         String email = authentication != null ? authentication.getName() : null;
         return ApiResponseUtil.success(
-                smartDictionaryService.lookupSemanticDictionary(word, email, fast),
+                smartDictionaryService.lookupSemanticDictionary(word, email, fast, forceRefresh),
                 SuccessCode.DICTIONARY_LOOKED_UP
         );
     }
