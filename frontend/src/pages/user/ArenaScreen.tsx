@@ -25,6 +25,7 @@ import SectionTitle from "@/src/components/user/SectionTitle";
 import SurfaceCard from "@/src/components/user/SurfaceCard";
 import UserAvatarWithFrame from "@/src/components/user/UserAvatarWithFrame";
 import UserScreen from "@/src/components/user/UserScreen";
+import { API_BASE_URL } from "@/src/config/env";
 import { useAuth } from "@/src/hooks/use-auth";
 import {
   createArenaRoom,
@@ -102,6 +103,7 @@ export default function ArenaScreen() {
   const [pwdModalRoomCode, setPwdModalRoomCode] = useState<string | null>(null);
   const [pwdInput, setPwdInput] = useState("");
   const [joiningRoom, setJoiningRoom] = useState(false);
+  const [creatingRoom, setCreatingRoom] = useState(false);
 
   // Matchmaking Queue State ("SEARCHING")
   const [searching, setSearching] = useState(false);
@@ -131,6 +133,7 @@ export default function ArenaScreen() {
   const seenOpponentEmoteIdRef = useRef<number | null>(null);
   const vocabInputRef = useRef<ComponentRef<typeof TextInput> | null>(null);
   const searchingRef = useRef(false);
+  const activeRoomRef = useRef<ArenaRoomItem | null>(null);
   const accessTokenRef = useRef(auth.accessToken);
 
   useEffect(() => {
@@ -139,14 +142,54 @@ export default function ArenaScreen() {
 
   useEffect(() => {
     searchingRef.current = searching;
+    activeRoomRef.current = activeRoom;
     accessTokenRef.current = auth.accessToken;
-  }, [auth.accessToken, searching]);
+  }, [activeRoom, auth.accessToken, searching]);
 
   useEffect(() => {
-    return () => {
-      if (searchingRef.current && accessTokenRef.current) {
-        void leaveArenaMatchmaking(accessTokenRef.current).catch(() => {});
+    const cleanupOnLeave = (useKeepalive: boolean) => {
+      const token = accessTokenRef.current;
+      if (!token) return;
+      const apiRoot = API_BASE_URL.endsWith("/api") ? API_BASE_URL : `${API_BASE_URL}/api`;
+      const room = activeRoomRef.current;
+      if (searchingRef.current) {
+        if (useKeepalive && typeof fetch === "function") {
+          void fetch(`${apiRoot}/users/arena/matchmaking/leave`, {
+            method: "POST",
+            headers: { Authorization: `Bearer ${token}` },
+            keepalive: true,
+          }).catch(() => {});
+        } else {
+          void leaveArenaMatchmaking(token).catch(() => {});
+        }
       }
+      if (room?.status === "WAITING" && room.roomCode) {
+        if (useKeepalive && typeof fetch === "function") {
+          void fetch(
+            `${apiRoot}/users/arena/rooms/${encodeURIComponent(room.roomCode)}/leave`,
+            {
+              method: "POST",
+              headers: { Authorization: `Bearer ${token}` },
+              keepalive: true,
+            },
+          ).catch(() => {});
+        } else {
+          void leaveArenaRoom(token, room.roomCode).catch(() => {});
+        }
+      }
+    };
+
+    if (Platform.OS === "web" && typeof window !== "undefined") {
+      const handlePageHide = () => cleanupOnLeave(true);
+      window.addEventListener("pagehide", handlePageHide);
+      return () => {
+        window.removeEventListener("pagehide", handlePageHide);
+        cleanupOnLeave(false);
+      };
+    }
+
+    return () => {
+      cleanupOnLeave(false);
     };
   }, []);
 
@@ -233,19 +276,32 @@ export default function ArenaScreen() {
     if (!auth.accessToken || !activeRoom?.roomCode) return;
     const token = auth.accessToken;
     const code = activeRoom.roomCode;
+    const wasWaiting = activeRoom.status === "WAITING";
     const wasFinished = activeRoom.status === "FINISHED";
-    const intervalMs = wasFinished ? 1500 : activeRoom.status === "WAITING" ? 1300 : 700;
+    const intervalMs = wasFinished ? 1500 : wasWaiting ? 1300 : 700;
     const timer = setInterval(() => {
       void getArenaRoom(token, code)
         .then((res) => {
           if (res.data) {
+            if (wasWaiting && res.data.status === "FINISHED") {
+              applyRoomSnapshot(null);
+              setHostSecretPassword(null);
+              void loadLobby();
+              return;
+            }
             applyRoomSnapshot(res.data);
             if (!wasFinished && res.data.status === "FINISHED") {
               void loadLobby();
             }
           }
         })
-        .catch(() => {});
+        .catch(() => {
+          if (wasWaiting) {
+            applyRoomSnapshot(null);
+            setHostSecretPassword(null);
+            void loadLobby();
+          }
+        });
     }, intervalMs);
     return () => clearInterval(timer);
   }, [activeRoom?.roomCode, activeRoom?.status, applyRoomSnapshot, auth.accessToken, loadLobby]);
@@ -288,13 +344,14 @@ export default function ArenaScreen() {
   }, [applyRoomSnapshot, auth.accessToken, searching]);
 
   const handleCreateRoom = async () => {
-    if (!auth.accessToken) return;
+    if (!auth.accessToken || creatingRoom) return;
     const cleanPwd = createPassword.trim();
     if (createPrivate && !cleanPwd) {
       Alert.alert("Thiếu mật khẩu", "Vui lòng nhập mật khẩu cho phòng Riêng tư.");
       return;
     }
     try {
+      setCreatingRoom(true);
       const res = await createArenaRoom(auth.accessToken, {
         isPrivate: createPrivate,
         maxPlayers: selectedMaxPlayers,
@@ -311,6 +368,8 @@ export default function ArenaScreen() {
       }
     } catch (error) {
       Alert.alert("Đấu trường", error instanceof Error ? error.message : "Không thể tạo phòng.");
+    } finally {
+      setCreatingRoom(false);
     }
   };
 
@@ -619,14 +678,6 @@ export default function ArenaScreen() {
             {searchTarget >= 3
               ? `Đang gom phòng ${searchQueueInfo.current}/${searchTarget} người...`
               : "Đang tìm đối thủ..."}
-          </Text>
-          <Text style={styles.searchingSub}>
-            {searchTarget >= 3
-              ? `Hệ thống sẽ mở trận ngay khi đủ 3 người cùng tìm chế độ `
-              : "Hệ thống sẽ ghép tự động khi có người thứ 2 cùng tìm chế độ "}
-            <Text style={{ color: colors.primary, fontWeight: "900" }}>
-              {selectedMode === "VOCAB" ? "Từ vựng" : "TOEIC Part 5"}
-            </Text>
           </Text>
           <View style={styles.waitClockPill}>
             <ActivityIndicator color={colors.primary} size="small" />
@@ -1533,10 +1584,6 @@ export default function ArenaScreen() {
             <Text style={[styles.lobbyTitle, { fontSize: rf(18) }]}>
               Tìm đối thủ trực tuyến
             </Text>
-            <Text style={styles.findMatchDesc}>
-              {selectedMaxPlayers === 3 ? "Ba người" : "Hai người"} bấm tìm trận cùng lúc sẽ tự ghép vào phòng đấu{" "}
-              {selectedMode === "VOCAB" ? "Từ vựng" : "Part 5"} ({selectedMaxPlayers} người) ngay!
-            </Text>
           </View>
         </View>
         <LiquidButton
@@ -1588,6 +1635,7 @@ export default function ArenaScreen() {
         ) : null}
 
         <LiquidButton
+          disabled={creatingRoom}
           label={`Tạo phòng ${selectedMaxPlayers} người ${createPrivate ? "Riêng tư 🔒" : "Công khai"} (${questionCount} câu)`}
           leftIcon={<Ionicons color={colors.onPrimary} name="add-circle" size={17} />}
           onPress={() => void handleCreateRoom()}
@@ -1819,7 +1867,6 @@ const createStyles = (colors: LiquidThemeColors) =>
       marginBottom: 4,
     },
     lobbyTitle: { color: colors.heroText, fontWeight: "900" },
-    findMatchDesc: { color: colors.heroTextMuted, fontSize: 12, lineHeight: 17, marginTop: 4 },
     createRoomCard: { gap: 10, marginBottom: 16 },
     privacyToggleRow: { flexDirection: "row", gap: 10 },
     privacyChoiceBtn: {
@@ -1900,7 +1947,6 @@ const createStyles = (colors: LiquidThemeColors) =>
       width: 86,
     },
     searchingTitle: { color: colors.text, fontWeight: "900" },
-    searchingSub: { color: colors.textMuted, fontSize: 13, lineHeight: 19, paddingHorizontal: 14, textAlign: "center" },
     waitClockPill: {
       alignItems: "center",
       backgroundColor: colors.glassFillStrong,

@@ -913,5 +913,59 @@ class Sprint6CoreServicesTest {
             assertEquals(3, mm3.getRoom().getPlayers().size());
             assertEquals("IN_PROGRESS", mm3.getRoom().getStatus());
         }
+
+        @org.junit.jupiter.api.Test
+        void enforcesSingleWaitingRoomPerHostAndExpiresIdleWaitingRooms() {
+            User host = new User();
+            host.setId(501L);
+            host.setEmail("vincent@toeic.test");
+            host.setFullName("Vincent");
+
+            User other = new User();
+            other.setId(502L);
+            other.setEmail("azin@toeic.test");
+            other.setFullName("Azin");
+
+            when(userRepository.findByEmail("vincent@toeic.test")).thenReturn(Optional.of(host));
+            when(userRepository.findByEmail("azin@toeic.test")).thenReturn(Optional.of(other));
+
+            ArenaCreateRoomRequest req = new ArenaCreateRoomRequest();
+            req.setMode("VOCAB");
+            req.setQuestionCount(5);
+            req.setMaxPlayers(3);
+            req.setPrivateRoom(false);
+
+            ArenaRoomResponse first = arenaService.createRoom("vincent@toeic.test", req);
+            ArenaRoomResponse second = arenaService.createRoom("vincent@toeic.test", req);
+            ArenaRoomResponse third = arenaService.createRoom("vincent@toeic.test", req);
+
+            List<ArenaRoomResponse> openAfterThree = arenaService.listRooms();
+            assertEquals(1, openAfterThree.size());
+            assertEquals(third.getRoomCode(), openAfterThree.get(0).getRoomCode());
+            assertTrue(!first.getRoomCode().equals(openAfterThree.get(0).getRoomCode()));
+            assertTrue(!second.getRoomCode().equals(openAfterThree.get(0).getRoomCode()));
+
+            // When Vincent joins Azin's room, Vincent's previous WAITING room is automatically closed
+            ArenaRoomResponse azinRoom = arenaService.createRoom("azin@toeic.test", req);
+            assertEquals(2, arenaService.listRooms().size());
+            arenaService.joinRoom("vincent@toeic.test", azinRoom.getRoomCode());
+
+            List<ArenaRoomResponse> openAfterJoin = arenaService.listRooms();
+            assertEquals(1, openAfterJoin.size());
+            assertEquals(azinRoom.getRoomCode(), openAfterJoin.get(0).getRoomCode());
+
+            // Simulate host heartbeat timeout (> 45s) -> stale WAITING room disappears from listRooms()
+            @SuppressWarnings("unchecked")
+            Map<String, Object> roomsMap = (Map<String, Object>) org.springframework.test.util.ReflectionTestUtils
+                    .getField(arenaService, "rooms");
+            Object azinState = roomsMap.get(azinRoom.getRoomCode());
+            org.springframework.test.util.ReflectionTestUtils.setField(
+                    azinState,
+                    "lastHostHeartbeatEpochMs",
+                    System.currentTimeMillis() - 60_000L
+            );
+
+            assertTrue(arenaService.listRooms().isEmpty());
+        }
     }
 }

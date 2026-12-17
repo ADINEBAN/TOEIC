@@ -42,6 +42,7 @@ public class ArenaService {
     private static final int VOCAB_AUDIO_HINT_LAST_SECONDS = 7;
     private static final long REVEAL_DURATION_MS = 2400L;
     private static final long QUEUE_HEARTBEAT_TIMEOUT_MS = 25_000L;
+    private static final long WAITING_ROOM_IDLE_TIMEOUT_MS = 45_000L;
     private static final long EMOTE_TTL_MS = 4000L;
     private static final long EMOTE_COOLDOWN_MS = 650L;
     private static final int MATCH_WIN_BONUS_DIAMONDS = 5;
@@ -71,6 +72,7 @@ public class ArenaService {
     private SimpMessagingTemplate messagingTemplate;
 
     private final Map<String, RoomState> rooms = new ConcurrentHashMap<>();
+    private final Object roomLifecycleLock = new Object();
     private final Object matchmakingLock = new Object();
     private final Map<String, Deque<QueueTicket>> matchmakingQueues = new ConcurrentHashMap<>();
     private final Map<String, String> matchedRoomByEmail = new ConcurrentHashMap<>();
@@ -103,11 +105,18 @@ public class ArenaService {
             throw new AppException(ErrorCode.ARENA_ROOM_PASSWORD_REQUIRED);
         }
 
+        synchronized (matchmakingLock) {
+            removeUserFromAllQueuesLocked(host.getEmail());
+        }
+
         RoomState state = buildRoomState(host, mode, count, "ROOM", maxPlayers, isPrivate,
                 isPrivate ? rawPassword : null);
         state.status = "WAITING";
         state.roundPhase = "WAITING";
-        rooms.put(state.roomCode, state);
+        synchronized (roomLifecycleLock) {
+            closeWaitingRoomsForUser(host.getEmail(), null);
+            rooms.put(state.roomCode, state);
+        }
 
         ArenaRoomResponse snapshot = toResponse(state, host.getEmail());
         broadcastRoom(state.roomCode, snapshot);
@@ -124,8 +133,18 @@ public class ArenaService {
         User player = findUser(email);
         RoomState state = findRoom(roomCode);
 
+        ArenaRoomResponse snapshot;
+        ArenaRoomResponse broadcastSnapshot;
+        boolean newlyJoined = false;
         synchronized (state) {
             long now = System.currentTimeMillis();
+            if ("WAITING".equals(state.status)
+                    && isWaitingRoomExpired(state, now, LocalDateTime.now().minusMinutes(30))) {
+                state.status = "FINISHED";
+                state.roundPhase = "FINISHED";
+                rooms.remove(state.roomCode);
+                throw new AppException(ErrorCode.ARENA_ROOM_INVALID);
+            }
             advanceRoomClockIfNeeded(state, now);
 
             boolean alreadyJoined = state.players.containsKey(player.getEmail());
@@ -143,6 +162,8 @@ public class ArenaService {
                     }
                 }
                 state.players.put(player.getEmail(), newPlayerState(player));
+                state.lastHostHeartbeatEpochMs = Math.max(state.lastHostHeartbeatEpochMs, now);
+                newlyJoined = true;
                 if ("WAITING".equals(state.status) && state.players.size() < state.maxPlayers) {
                     state.feedbackMessage = resolveDisplayName(player) + " đã vào phòng (" + state.players.size() + "/"
                             + state.maxPlayers + ") — đang chờ thêm đối thủ!";
@@ -153,10 +174,15 @@ public class ArenaService {
                 startFirstRound(state, now);
             }
 
-            ArenaRoomResponse snapshot = toResponse(state, player.getEmail());
-            broadcastRoom(state.roomCode, toResponse(state, null));
-            return snapshot;
+            snapshot = toResponse(state, player.getEmail());
+            broadcastSnapshot = toResponse(state, null);
         }
+
+        if (newlyJoined) {
+            closeWaitingRoomsForUser(player.getEmail(), state.roomCode);
+        }
+        broadcastRoom(state.roomCode, broadcastSnapshot);
+        return snapshot;
     }
 
     @Transactional
@@ -262,6 +288,7 @@ public class ArenaService {
             }
 
             removeUserFromAllQueuesLocked(user.getEmail());
+            closeWaitingRoomsForUser(user.getEmail(), null);
             Deque<QueueTicket> queue = matchmakingQueues.computeIfAbsent(queueKey, ignored -> new ArrayDeque<>());
 
             int neededOpponents = maxPlayers - 1;
@@ -764,34 +791,131 @@ public class ArenaService {
     public ArenaRoomResponse getRoom(String viewerEmail, String roomCode) {
         RoomState state = findRoom(roomCode);
         synchronized (state) {
-            advanceRoomClockIfNeeded(state, System.currentTimeMillis());
+            long now = System.currentTimeMillis();
+            if ("WAITING".equals(state.status)) {
+                if (viewerEmail != null && viewerEmail.equalsIgnoreCase(state.hostEmail)) {
+                    state.lastHostHeartbeatEpochMs = now;
+                } else if (isWaitingRoomExpired(state, now, LocalDateTime.now().minusMinutes(30))) {
+                    state.status = "FINISHED";
+                    state.roundPhase = "FINISHED";
+                    rooms.remove(state.roomCode);
+                }
+            }
+            advanceRoomClockIfNeeded(state, now);
             return toResponse(state, viewerEmail);
         }
     }
 
     public List<ArenaRoomResponse> listRooms() {
+        long now = System.currentTimeMillis();
         LocalDateTime waitCutoff = LocalDateTime.now().minusMinutes(30);
         LocalDateTime doneCutoff = LocalDateTime.now().minusMinutes(5);
         rooms.entrySet().removeIf(e -> {
             RoomState r = e.getValue();
             if ("FINISHED".equals(r.status) && r.createdAt.isBefore(doneCutoff))
                 return true;
-            return "WAITING".equals(r.status) && r.createdAt.isBefore(waitCutoff);
+            if (isWaitingRoomExpired(r, now, waitCutoff)) {
+                synchronized (r) {
+                    if ("WAITING".equals(r.status)) {
+                        r.status = "FINISHED";
+                        r.roundPhase = "FINISHED";
+                    }
+                }
+                return true;
+            }
+            return false;
         });
 
-        long now = System.currentTimeMillis();
-        return rooms.values().stream()
+        List<RoomState> ordered = rooms.values().stream()
                 .filter(r -> "ROOM".equals(r.matchType) && !"FINISHED".equals(r.status))
                 .sorted(Comparator.comparing((RoomState r) -> "WAITING".equals(r.status) ? 0 : 1)
                         .thenComparing(Comparator.comparing((RoomState r) -> r.createdAt).reversed()))
-                .limit(20)
-                .map(r -> {
-                    synchronized (r) {
-                        advanceRoomClockIfNeeded(r, now);
-                        return toResponse(r, null);
-                    }
-                })
                 .collect(Collectors.toList());
+
+        Set<String> seenWaitingHosts = new HashSet<>();
+        List<ArenaRoomResponse> result = new ArrayList<>();
+        for (RoomState r : ordered) {
+            if ("WAITING".equals(r.status) && r.hostEmail != null) {
+                String hostKey = r.hostEmail.toLowerCase(Locale.ROOT);
+                if (!seenWaitingHosts.add(hostKey)) {
+                    synchronized (r) {
+                        if ("WAITING".equals(r.status)) {
+                            r.status = "FINISHED";
+                            r.roundPhase = "FINISHED";
+                        }
+                    }
+                    rooms.remove(r.roomCode);
+                    continue;
+                }
+            }
+            synchronized (r) {
+                advanceRoomClockIfNeeded(r, now);
+                if (!"FINISHED".equals(r.status)) {
+                    result.add(toResponse(r, null));
+                }
+            }
+            if (result.size() >= 20) {
+                break;
+            }
+        }
+        return result;
+    }
+
+    private boolean isWaitingRoomExpired(RoomState r, long now, LocalDateTime waitCutoff) {
+        if (r == null || !"WAITING".equals(r.status)) {
+            return false;
+        }
+        if (r.createdAt != null && r.createdAt.isBefore(waitCutoff)) {
+            return true;
+        }
+        return r.lastHostHeartbeatEpochMs > 0L
+                && (now - r.lastHostHeartbeatEpochMs) > WAITING_ROOM_IDLE_TIMEOUT_MS;
+    }
+
+    private void closeWaitingRoomsForUser(String email, String keepRoomCode) {
+        if (email == null || email.isBlank()) {
+            return;
+        }
+        for (RoomState existing : new ArrayList<>(rooms.values())) {
+            if (existing == null || !"WAITING".equals(existing.status)) {
+                continue;
+            }
+            if (keepRoomCode != null && keepRoomCode.equals(existing.roomCode)) {
+                continue;
+            }
+            boolean isHost = existing.hostEmail != null && existing.hostEmail.equalsIgnoreCase(email);
+            boolean isMember = existing.players.keySet().stream().anyMatch(k -> k.equalsIgnoreCase(email));
+            if (!isHost && !isMember) {
+                continue;
+            }
+            ArenaRoomResponse closedSnapshot = null;
+            synchronized (existing) {
+                if (!"WAITING".equals(existing.status)) {
+                    continue;
+                }
+                if (isHost) {
+                    existing.status = "FINISHED";
+                    existing.roundPhase = "FINISHED";
+                    for (String memberEmail : existing.players.keySet()) {
+                        matchedRoomByEmail.remove(memberEmail);
+                    }
+                    rooms.remove(existing.roomCode);
+                    closedSnapshot = toResponse(existing, null);
+                } else {
+                    existing.players.keySet().removeIf(k -> k.equalsIgnoreCase(email));
+                    matchedRoomByEmail.remove(email);
+                    if (existing.players.isEmpty()) {
+                        existing.status = "FINISHED";
+                        existing.roundPhase = "FINISHED";
+                        rooms.remove(existing.roomCode);
+                    }
+                    closedSnapshot = toResponse(existing, null);
+                }
+            }
+            if (closedSnapshot != null) {
+                broadcastRoom(existing.roomCode, closedSnapshot);
+            }
+        }
     }
 
     @Transactional(readOnly = true)
@@ -856,6 +980,7 @@ public class ArenaService {
         state.hostName = resolveDisplayName(host);
         state.hostEmail = host.getEmail();
         state.createdAt = LocalDateTime.now();
+        state.lastHostHeartbeatEpochMs = System.currentTimeMillis();
         state.roundDurationSeconds = MODE_VOCAB.equals(mode) ? DEFAULT_ROUND_SECONDS_VOCAB
                 : DEFAULT_ROUND_SECONDS_PART5;
         state.questions = MODE_VOCAB.equals(mode) ? loadVocabQuestions(count) : loadPart5Questions(count);
@@ -1414,6 +1539,7 @@ public class ArenaService {
         String feedbackMessage;
         boolean rewardsPersisted;
         LocalDateTime createdAt;
+        long lastHostHeartbeatEpochMs;
         AtomicLong emoteSeq = new AtomicLong(0);
         ArenaRoomResponse.ArenaEmoteEvent latestEmote;
         List<RoundQuestion> questions = new ArrayList<>();
