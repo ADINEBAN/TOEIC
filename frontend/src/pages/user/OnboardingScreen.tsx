@@ -541,22 +541,27 @@ export default function OnboardingScreen() {
                 </Text>
               ) : null}
 
-              <View style={styles.optionList}>
-                {currentQuestion.options
-                  .filter((opt) =>
-                    currentQuestion.partNo === 2 ? opt.label.toUpperCase() !== "D" : true,
-                  )
-                  .map((opt) => {
-                    const chosen = quizAnswers[currentQuestion.questionKey] === opt.label;
-                    const hideOptionText =
-                      (currentQuestion.partNo === 1 || currentQuestion.partNo === 2) &&
-                      Boolean(currentQuestion.audioUrl);
-                    return (
-                      <Pressable
-                        key={opt.label}
-                        onPress={() => handleSelectQuizOption(currentQuestion.questionKey, opt.label)}
-                        style={[styles.optionRow, chosen ? styles.optionRowSelected : null]}
-                      >
+              <View key={currentQuestion.questionKey} style={styles.optionList}>
+                {Array.from(
+                  new Map(
+                    (currentQuestion.options ?? [])
+                      .filter((opt) =>
+                        currentQuestion.partNo === 2 ? opt.label.trim().toUpperCase() !== "D" : true,
+                      )
+                      .map((opt) => [opt.label.trim().toUpperCase(), opt] as const),
+                  ).values(),
+                ).map((opt, optIdx) => {
+                  const normalizedLabel = opt.label.trim().toUpperCase();
+                  const chosen = quizAnswers[currentQuestion.questionKey] === opt.label;
+                  const hideOptionText =
+                    (currentQuestion.partNo === 1 || currentQuestion.partNo === 2) &&
+                    Boolean(currentQuestion.audioUrl);
+                  return (
+                    <Pressable
+                      key={`${currentQuestion.questionKey}-${normalizedLabel}-${optIdx}`}
+                      onPress={() => handleSelectQuizOption(currentQuestion.questionKey, opt.label)}
+                      style={[styles.optionRow, chosen ? styles.optionRowSelected : null]}
+                    >
                         <View
                           style={[
                             styles.optionLabelCircle,

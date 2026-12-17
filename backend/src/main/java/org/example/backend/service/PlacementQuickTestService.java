@@ -17,17 +17,33 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.regex.Pattern;
 
 @Service
 @RequiredArgsConstructor
 public class PlacementQuickTestService {
 
     private static final int TARGET_QUESTION_COUNT = 10;
+
+    private static final Set<String> VALID_OPTION_LABELS = Set.of("A", "B", "C", "D");
+
+    private static final Pattern CORRUPT_QUESTION_PATTERN = Pattern.compile(
+            "(lời giải\\s*:|tạm dịch\\s*:|exercise\\s*\\d|lưu ý|xác định lỗi sai|xác định từ in đậm"
+                    + "|→\\s*chọn\\s*[a-d]|page\\s+\\d+\\s+of\\s+\\d+|đáp án\\s*&\\s*giải thích"
+                    + "|^\\s*câu\\s+\\d+\\s*[.:])",
+            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+
+    private static final Pattern CORRUPT_OPTION_PATTERN = Pattern.compile(
+            "(\\s[BCD]\\.\\s+|exercise\\s*\\d|lưu ý|lời giải\\s*:|tạm dịch\\s*:|đáp án\\s*&\\s*giải thích"
+                    + "|đáp án đúng|page\\s+\\d+\\s+of\\s+\\d+|^\\s*câu\\s+\\d+\\s*[.:]|→\\s*chọn\\s*[a-d])",
+            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
 
     private record SeedQuestion(
             String key,
@@ -149,11 +165,14 @@ public class PlacementQuickTestService {
             selected.add(toSeedQuickQuestion(SEED_BY_KEY.get("SEED:P3_1")));
         }
 
-        // 4. Pick 7 Part 5 questions
+        // 4. Pick 7 clean, distinct Part 5 questions
         int part5Added = 0;
+        Set<String> seenPart5Texts = new HashSet<>();
         for (Question q : dbQuestions) {
             if (part5Added >= 7) break;
             if (!Integer.valueOf(5).equals(q.getPartNo()) || !hasValidOptions(q, 4)) continue;
+            String normalizedText = q.getQuestionText().trim().replaceAll("\\s+", " ").toLowerCase(Locale.ROOT);
+            if (!seenPart5Texts.add(normalizedText)) continue;
             selected.add(toDbQuickQuestion(q));
             part5Added++;
         }
@@ -168,7 +187,53 @@ public class PlacementQuickTestService {
     }
 
     private boolean hasValidOptions(Question q, int minCount) {
-        return q.getOptions() != null && q.getOptions().size() >= minCount;
+        return isCleanQuestion(q, minCount);
+    }
+
+    static boolean isCleanQuestion(Question q, int minCount) {
+        if (q == null || q.getOptions() == null) {
+            return false;
+        }
+        String status = q.getValidationStatus();
+        if (status != null && !status.isBlank() && !"VALID".equalsIgnoreCase(status.trim())) {
+            return false;
+        }
+        if (q.getSourceDocumentId() != null && Boolean.FALSE.equals(q.getAnswerKeyVerified())) {
+            return false;
+        }
+        String qText = q.getQuestionText();
+        if (qText == null || qText.isBlank() || CORRUPT_QUESTION_PATTERN.matcher(qText).find()) {
+            return false;
+        }
+
+        int partNo = q.getPartNo() != null ? q.getPartNo() : 5;
+        Set<String> seenLabels = new HashSet<>();
+        int activeCount = 0;
+        int correctCount = 0;
+
+        for (QuestionOption opt : q.getOptions()) {
+            if (opt == null || opt.getOptionLabel() == null) {
+                return false;
+            }
+            String label = opt.getOptionLabel().trim().toUpperCase(Locale.ROOT);
+            if (!VALID_OPTION_LABELS.contains(label) || !seenLabels.add(label)) {
+                return false;
+            }
+            if (partNo == 2 && "D".equals(label)) {
+                continue;
+            }
+            String text = opt.getOptionText();
+            if (text == null || text.isBlank() || CORRUPT_OPTION_PATTERN.matcher(text).find()) {
+                return false;
+            }
+            activeCount++;
+            if (Boolean.TRUE.equals(opt.getCorrect())) {
+                correctCount++;
+            }
+        }
+
+        int required = partNo == 2 ? Math.min(minCount, 3) : minCount;
+        return activeCount >= required && activeCount <= (partNo == 2 ? 3 : 4) && correctCount == 1;
     }
 
     private int mediaScore(Question q) {
@@ -324,11 +389,19 @@ public class PlacementQuickTestService {
 
     private PlacementQuickTestResponse.QuickTestQuestion toDbQuickQuestion(Question q) {
         int partNo = q.getPartNo() != null ? q.getPartNo() : 5;
-        List<PlacementQuickTestResponse.QuickOption> opts = q.getOptions().stream()
-                .filter(o -> partNo != 2 || !"D".equalsIgnoreCase(o.getOptionLabel()))
-                .map(o -> PlacementQuickTestResponse.QuickOption.builder()
-                        .label(o.getOptionLabel())
-                        .text(o.getOptionText())
+        Map<String, QuestionOption> deduped = new LinkedHashMap<>();
+        q.getOptions().stream()
+                .filter(o -> o != null && o.getOptionLabel() != null && !o.getOptionLabel().isBlank())
+                .sorted(Comparator.comparing(o -> o.getOptionLabel().trim().toUpperCase(Locale.ROOT)))
+                .forEach(o -> {
+                    String lbl = o.getOptionLabel().trim().toUpperCase(Locale.ROOT);
+                    if (partNo == 2 && "D".equals(lbl)) return;
+                    deduped.putIfAbsent(lbl, o);
+                });
+        List<PlacementQuickTestResponse.QuickOption> opts = deduped.entrySet().stream()
+                .map(entry -> PlacementQuickTestResponse.QuickOption.builder()
+                        .label(entry.getKey())
+                        .text(entry.getValue().getOptionText())
                         .build())
                 .toList();
         String cleanedQuestionText = q.getQuestionText() == null

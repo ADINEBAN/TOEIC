@@ -1382,14 +1382,21 @@ export default function ArenaScreen() {
                   </View>
                 ) : null}
 
-                <View style={styles.optionsCol}>
-                  {(currentQ.options ?? []).map((opt) => {
+                <View key={currentQ.questionId} style={styles.optionsCol}>
+                  {Array.from(
+                    new Map(
+                      (currentQ.options ?? []).map(
+                        (opt) => [opt.optionLabel.trim().toUpperCase(), opt] as const,
+                      ),
+                    ).values(),
+                  ).map((opt, optIdx) => {
+                    const normalizedLabel = opt.optionLabel.trim().toUpperCase();
                     const picked = pickedPart5ByRound[currentRoundIdx] === opt.optionLabel;
                     const correctOpt = isReveal && activeRoom.currentRevealCorrectLabel === opt.optionLabel;
                     const wrongOpt = isReveal && picked && activeRoom.currentRevealCorrectLabel !== opt.optionLabel;
                     return (
                       <Pressable
-                        key={opt.optionLabel}
+                        key={`${currentQ.questionId}-${normalizedLabel}-${optIdx}`}
                         disabled={isReveal || pickedPart5ByRound[currentRoundIdx] !== undefined || submittingAnswer}
                         onPress={() => void handleSubmitPart5(currentQ.questionId, opt.optionLabel)}
                         style={[

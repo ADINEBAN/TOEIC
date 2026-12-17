@@ -700,12 +700,12 @@ export default function DocumentExamScreen() {
                 <Text style={styles.questionTextPreview}>{q.questionText}</Text>
 
                 <View style={{ gap: 4 }}>
-                  {(q.options || []).map((opt) => {
+                  {(q.options || []).map((opt, optIdx) => {
                     const isOfficial = q.answerKeyVerified && q.officialCorrectLabel === opt.optionLabel;
                     const isAi = !isOfficial && q.aiSuggestedLabel === opt.optionLabel;
                     return (
                       <View
-                        key={opt.optionLabel}
+                        key={`${q.id}-${opt.optionLabel}-${optIdx}`}
                         style={[
                           styles.optionPreviewRow,
                           isOfficial && styles.optionOfficialRow,
@@ -801,7 +801,7 @@ export default function DocumentExamScreen() {
               />
 
               {editOptions.map((opt, idx) => (
-                <View key={opt.optionLabel} style={{ gap: 4 }}>
+                <View key={`${editingQuestion?.id ?? "edit"}-${opt.optionLabel}-${idx}`} style={{ gap: 4 }}>
                   <Text style={styles.fieldLabel}>Lựa chọn ({opt.optionLabel})</Text>
                   <TextInput
                     onChangeText={(txt) =>

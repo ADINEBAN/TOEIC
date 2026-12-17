@@ -405,15 +405,23 @@ public class DocumentExamService {
 
                 List<ImportedDocumentQuestionResponse.OptionDto> optDtos = parseOptionsDto(dq.getOptionsJson());
                 List<QuestionOption> optionEntities = new ArrayList<>();
+                Set<String> seenOptionLabels = new HashSet<>();
                 for (ImportedDocumentQuestionResponse.OptionDto od : optDtos) {
+                    if (od == null || od.getOptionLabel() == null || od.getOptionLabel().isBlank()) {
+                        continue;
+                    }
+                    String normalizedLabel = od.getOptionLabel().trim().toUpperCase(Locale.ROOT);
+                    if (!seenOptionLabels.add(normalizedLabel)) {
+                        continue;
+                    }
                     QuestionOption opt = new QuestionOption();
                     opt.setQuestion(qEntity);
-                    opt.setOptionLabel(od.getOptionLabel());
-                    opt.setOptionText(od.getOptionText());
+                    opt.setOptionLabel(normalizedLabel);
+                    opt.setOptionText(od.getOptionText() != null ? od.getOptionText().trim() : "");
                     // CRITICAL: Strictly only mark isCorrect=true if official answer key from document is verified
                     boolean isCorrect = Boolean.TRUE.equals(dq.getAnswerKeyVerified())
                             && dq.getOfficialCorrectLabel() != null
-                            && dq.getOfficialCorrectLabel().equalsIgnoreCase(od.getOptionLabel());
+                            && dq.getOfficialCorrectLabel().trim().equalsIgnoreCase(normalizedLabel);
                     opt.setCorrect(isCorrect);
                     optionEntities.add(opt);
                 }

@@ -940,7 +940,7 @@ public class ArenaService {
                 break;
             if (q.getPartNo() != null && q.getPartNo() != 5)
                 continue;
-            if (q.getOptions() == null || q.getOptions().size() < 2)
+            if (!PlacementQuickTestService.isCleanQuestion(q, 4))
                 continue;
             String correct = q.getOptions().stream()
                     .filter(o -> Boolean.TRUE.equals(o.getCorrect()))
