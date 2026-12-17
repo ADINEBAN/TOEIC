@@ -767,16 +767,25 @@ public class SmartDictionaryService {
             ));
         }
 
+        double maxYoloConf = yoloBoxes.stream()
+                .mapToDouble(it -> it.getConfidence() != null ? it.getConfidence() : 0.0)
+                .max()
+                .orElse(0.0);
+        boolean lowConfidence = maxYoloConf < 0.55;
+        String lowConfNote = lowConfidence
+                ? "WARNING: YOLOv8n confidence is LOW on this photo — its labels are likely WRONG (e.g. phone stand labeled 'box', earbuds case labeled 'smartphone'). Ignore YOLO's guess and identify strictly from the real pixels, and add up to 4 prominent missed objects in missedObjects!\n"
+                : "";
+
         String instruction = """
                 You are a precision English-Vietnamese TOEIC Vision Vocabulary Refiner paired with a YOLOv8n detector.
                 The YOLOv8n model detected the following bounding boxes (normalized 0..1 coordinates [x1,y1,x2,y2]):
-                """ + boxSpec + """
+                """ + boxSpec + lowConfNote + """
                 Look carefully at the actual image and each detected box:
                 1. For EVERY boxIndex (0..N-1), verify what is ACTUALLY inside that box in the photo:
-                   - If the YOLO label is wrong or too vague (e.g. "flag" on a bird, or "bird" when it's clearly an "eagle", or "person" on a statue), replace "word" with the exact natural English singular noun/short phrase.
+                   - If the YOLO label is wrong or too vague (e.g. "flag" on a bird, "box" on a phone stand, "smartphone" on an earbuds case, "bird" on an "eagle"), replace "word" with the exact natural English singular noun/short phrase.
                    - Set "keep": false if the box is a false positive, empty background, or a duplicate overlapping box covering the same object as a better box.
                    - Mark exactly ONE best main subject as "isPrimary": true.
-                2. If YOLO missed an obvious prominent foreground object not covered by any kept box, you may include up to 2 items in "missedObjects" with tight normalized bbox [x1,y1,x2,y2]. Otherwise keep "missedObjects": [].
+                2. If YOLO missed any obvious prominent foreground object not covered by any kept box (e.g. glasses, mouse, mug, watch, earbuds), include up to 4 items in "missedObjects" with tight normalized bbox [x1,y1,x2,y2]. Otherwise keep "missedObjects": [].
                 3. Provide crisp, natural Vietnamese meanings, accurate IPA, CEFR level (A1-C1), and realistic contextual English + Vietnamese example sentences matching this exact photo.
                 Return ONLY strict JSON:
                 {
@@ -837,7 +846,7 @@ public class SmartDictionaryService {
             String rawJson = callOpenAiVisionRefineYoloBoxes(dataUri, yoloBoxes);
             return mergeYoloWithOpenAiRefinement(yoloRes, yoloBoxes, rawJson);
         } catch (Exception ex) {
-            logger.debug("GPT-4o-mini hybrid refinement skipped, keeping pure YOLOv8n result: {}", ex.getMessage());
+            logger.warn("GPT-4o-mini hybrid refinement failed (falling back to pure YOLOv8n): {}", ex.getMessage());
             return null;
         }
     }
@@ -891,12 +900,12 @@ public class SmartDictionaryService {
             }
         }
 
-        // Optional missed prominent foreground objects (max 2, non-overlapping)
+        // Optional missed prominent foreground objects (max 4, non-overlapping)
         JsonNode missedArr = root.path("missedObjects");
         if (missedArr.isArray()) {
             int addedMissed = 0;
             for (JsonNode mNode : missedArr) {
-                if (addedMissed >= 2 || merged.size() >= 6) break;
+                if (addedMissed >= 4 || merged.size() >= 6) break;
                 String word = textOrNull(mNode, "word");
                 BoundingBox bbox = parseBoundingBox(mNode.path("bbox"));
                 if (isBlank(word) || bbox == null) continue;
