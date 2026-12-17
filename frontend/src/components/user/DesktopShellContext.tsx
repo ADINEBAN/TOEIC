@@ -1,4 +1,4 @@
-import { useIsFocused } from "@react-navigation/native";
+import { useIsFocused } from "expo-router";
 import { createContext, useCallback, useContext, useEffect, useId, useMemo, useState } from "react";
 
 const STATIC_HIDE_SIDEBAR_PREFIXES = ["/user/exam", "/user/lesson"];

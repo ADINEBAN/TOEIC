@@ -33,8 +33,13 @@ jobs:
         working-directory: backend
         run: |
           test -f pom.xml
-          chmod +x mvnw
-          ./mvnw -B "-Dtest=*ServiceTest,*PipelineTest,*FlowTest,*ChatTest,Sprint6CoreServicesTest,VideoLearningEngineTest" test
+          if command -v mvn >/dev/null 2>&1; then
+            MVN_CMD="mvn"
+          else
+            chmod +x mvnw
+            MVN_CMD="./mvnw"
+          fi
+          "$MVN_CMD" -B "-Dtest=*ServiceTest,*PipelineTest,*FlowTest,*ChatTest,Sprint6CoreServicesTest,VideoLearningEngineTest" test
 
   frontend-quality:
     name: Frontend TypeScript & ESLint Check
