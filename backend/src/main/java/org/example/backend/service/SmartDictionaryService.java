@@ -760,10 +760,12 @@ public class SmartDictionaryService {
             String coords = b != null
                     ? String.format(Locale.ROOT, "[%.3f, %.3f, %.3f, %.3f]", b.getX1(), b.getY1(), b.getX2(), b.getY2())
                     : "[0, 0, 1, 1]";
+            double itemConf = item.getConfidence() != null ? item.getConfidence() : 0.75;
+            String labelHint = itemConf < 0.55 ? "unknown (low confidence)" : item.getWord();
             boxSpec.append(String.format(
                     Locale.ROOT,
                     "boxIndex=%d | yoloLabel=\"%s\" | conf=%.2f | bbox(x1,y1,x2,y2)=%s%n",
-                    i, item.getWord(), item.getConfidence() != null ? item.getConfidence() : 0.75, coords
+                    i, labelHint, itemConf, coords
             ));
         }
 
@@ -773,44 +775,58 @@ public class SmartDictionaryService {
                 .orElse(0.0);
         boolean lowConfidence = maxYoloConf < 0.55;
         String lowConfNote = lowConfidence
-                ? "WARNING: YOLOv8n confidence is LOW on this photo — its labels are likely WRONG (e.g. phone stand labeled 'box', earbuds case labeled 'smartphone'). Ignore YOLO's guess and identify strictly from the real pixels, and add up to 4 prominent missed objects in missedObjects!\n"
+                ? "NOTE: YOLOv8n's confidence is LOW on this photo, so its text labels are likely wrong. Inspect the actual pixels inside each box and replace \"word\" with the true object.\n"
                 : "";
 
         String instruction = """
                 You are a precision English-Vietnamese TOEIC Vision Vocabulary Refiner paired with a YOLOv8n detector.
-                The YOLOv8n model detected the following bounding boxes (normalized 0..1 coordinates [x1,y1,x2,y2]):
+                The YOLOv8n model detected the following bounding boxes (normalized 0..1 coordinates, x1/y1=top-left, x2/y2=bottom-right):
                 """ + boxSpec + lowConfNote + """
                 Look carefully at the actual image and each detected box:
-                1. For EVERY boxIndex (0..N-1), verify what is ACTUALLY inside that box in the photo:
-                   - If the YOLO label is wrong or too vague (e.g. "flag" on a bird, "box" on a phone stand, "smartphone" on an earbuds case, "bird" on an "eagle"), replace "word" with the exact natural English singular noun/short phrase.
-                   - Set "keep": false if the box is a false positive, empty background, or a duplicate overlapping box covering the same object as a better box.
+                1. CRITICAL — KEEP REAL OBJECT BOXES: YOLOv8n's box coordinates accurately enclose physical objects even when its label is wrong.
+                   - For EVERY boxIndex (0..N-1) that surrounds a real physical object, set "keep": true and replace "word" with the exact natural English singular noun/short phrase for what is ACTUALLY inside that box (e.g. a phone stand mislabeled as "box", an earbuds case mislabeled as "smartphone", an eagle mislabeled as "flag"/"bird").
+                   - Set "keep": false ONLY if the box is empty background/wall/shadow, or a duplicate overlapping box covering the exact same object as a better box.
                    - Mark exactly ONE best main subject as "isPrimary": true.
-                2. If YOLO missed any obvious prominent foreground object not covered by any kept box (e.g. glasses, mouse, mug, watch, earbuds), include up to 4 items in "missedObjects" with tight normalized bbox [x1,y1,x2,y2]. Otherwise keep "missedObjects": [].
+                2. If YOLO missed any obvious prominent foreground object not covered by any kept box (e.g. glasses, mouse, mug, watch, earbuds, keys, pen), include up to 4 items in "missedObjects" with a tight normalized bbox OBJECT {"x1": ..., "y1": ..., "x2": ..., "y2": ...} where 0.0 is left/top edge and 1.0 is right/bottom edge. Otherwise keep "missedObjects": [].
                 3. Provide crisp, natural Vietnamese meanings, accurate IPA, CEFR level (A1-C1), and realistic contextual English + Vietnamese example sentences matching this exact photo.
-                Return ONLY strict JSON:
+                Return ONLY strict JSON (replace placeholder values with the real objects in the photo):
                 {
                   "refinedBoxes": [
                     {
                       "boxIndex": 0,
                       "keep": true,
                       "isPrimary": true,
-                      "word": "eagle",
-                      "ipa": "/ˈiː.ɡəl/",
+                      "word": "coffee mug",
+                      "ipa": "/ˈkɒf.i mʌɡ/",
                       "partOfSpeech": "noun",
-                      "cefrLevel": "B1",
-                      "meaningVi": "đại bàng",
-                      "meaningEn": "a large bird of prey with broad wings",
-                      "exampleSentence": "An eagle soared smoothly above the misty pine forest.",
-                      "exampleTranslation": "Một con đại bàng sải cánh lướt qua khu rừng thông mù sương.",
-                      "category": "Nature & Wildlife",
+                      "cefrLevel": "A1",
+                      "meaningVi": "cốc cà phê",
+                      "meaningEn": "a large cup used for hot drinks",
+                      "exampleSentence": "A ceramic coffee mug sits beside the laptop.",
+                      "exampleTranslation": "Một chiếc cốc cà phê bằng sứ đặt cạnh máy tính xách tay.",
+                      "category": "Everyday",
                       "confidence": 0.94
                     }
                   ],
-                  "missedObjects": [],
+                  "missedObjects": [
+                    {
+                      "word": "notebook",
+                      "ipa": "/ˈnoʊt.bʊk/",
+                      "partOfSpeech": "noun",
+                      "cefrLevel": "A1",
+                      "meaningVi": "quyển sổ tay",
+                      "meaningEn": "a small book of paper pages for writing notes",
+                      "exampleSentence": "An open notebook rests on the right side of the desk.",
+                      "exampleTranslation": "Một quyển sổ tay mở đặt ở bên phải bàn làm việc.",
+                      "category": "Office",
+                      "confidence": 0.92,
+                      "bbox": {"x1": 0.62, "y1": 0.30, "x2": 0.95, "y2": 0.85}
+                    }
+                  ],
                   "sceneDescriptionEn": "one vivid English sentence describing the photo",
                   "sceneDescriptionVi": "một câu tiếng Việt tự nhiên mô tả khung cảnh trong ảnh",
                   "relatedWords": [
-                    {"word": "wing", "meaningVi": "đôi cánh", "partOfSpeech": "noun"}
+                    {"word": "desk", "meaningVi": "bàn làm việc", "partOfSpeech": "noun"}
                   ]
                 }
                 """;
@@ -818,7 +834,7 @@ public class SmartDictionaryService {
         Map<String, Object> payload = Map.of(
                 "model", isBlank(openAiModel) ? "gpt-4o-mini" : openAiModel.trim(),
                 "temperature", 0.15,
-                "max_tokens", 1100,
+                "max_tokens", 1400,
                 "response_format", Map.of("type", "json_object"),
                 "messages", List.of(Map.of(
                         "role", "user",
@@ -844,7 +860,18 @@ public class SmartDictionaryService {
 
             String dataUri = prepareVisionDataUri(rawBytes, contentType);
             String rawJson = callOpenAiVisionRefineYoloBoxes(dataUri, yoloBoxes);
-            return mergeYoloWithOpenAiRefinement(yoloRes, yoloBoxes, rawJson);
+            ImageObjectRecognitionResponse merged = mergeYoloWithOpenAiRefinement(yoloRes, yoloBoxes, rawJson);
+            if (merged != null) {
+                return merged;
+            }
+            logger.warn("GPT-4o-mini hybrid refinement returned 0 usable boxes; falling back to full OpenAI Vision.");
+            String fullJson = callOpenAiVision(dataUri);
+            ImageObjectRecognitionResponse fullRes = parseAndEnrichRecognitionJson(fullJson);
+            fullRes.setSource("YOLOV8_CUSTOM_ONNX");
+            fullRes.setModelName(firstNonBlank(yoloRes.getModelName(), "yolov8n_toeic_vocab.onnx"));
+            if (fullRes.getImageWidth() == null) fullRes.setImageWidth(yoloRes.getImageWidth());
+            if (fullRes.getImageHeight() == null) fullRes.setImageHeight(yoloRes.getImageHeight());
+            return fullRes;
         } catch (Exception ex) {
             logger.warn("GPT-4o-mini hybrid refinement failed (falling back to pure YOLOv8n): {}", ex.getMessage());
             return null;
@@ -936,7 +963,10 @@ public class SmartDictionaryService {
         }
 
         if (merged.isEmpty()) {
-            return yoloRes;
+            logger.warn("GPT-4o-mini hybrid refinement produced 0 boxes (refinedBoxes={}, missedObjects={})",
+                    refinedArr.isArray() ? refinedArr.size() : 0,
+                    missedArr.isArray() ? missedArr.size() : 0);
+            return null;
         }
 
         if (chosenPrimary == null) {
@@ -983,6 +1013,8 @@ public class SmartDictionaryService {
         List<ImageObjectRecognitionResponse.DetectedObjectItem> secondary =
                 ordered.size() > 1 ? new ArrayList<>(ordered.subList(1, ordered.size())) : new ArrayList<>();
 
+        logger.info("GPT-4o-mini hybrid refinement returned {} object(s), primary={}", ordered.size(), primary.getWord());
+
         return ImageObjectRecognitionResponse.builder()
                 .primaryObject(primary)
                 .detectedObjects(secondary)
@@ -1016,14 +1048,40 @@ public class SmartDictionaryService {
     }
 
     private BoundingBox parseBoundingBox(JsonNode bboxNode) {
-        if (bboxNode == null || !bboxNode.isObject()) return null;
-        if (!bboxNode.has("x1") || !bboxNode.has("y1") || !bboxNode.has("x2") || !bboxNode.has("y2")) {
+        if (bboxNode == null || bboxNode.isNull()) return null;
+        double rawX1;
+        double rawY1;
+        double rawX2;
+        double rawY2;
+        if (bboxNode.isObject()
+                && bboxNode.has("x1") && bboxNode.has("y1")
+                && bboxNode.has("x2") && bboxNode.has("y2")) {
+            rawX1 = bboxNode.path("x1").asDouble(Double.NaN);
+            rawY1 = bboxNode.path("y1").asDouble(Double.NaN);
+            rawX2 = bboxNode.path("x2").asDouble(Double.NaN);
+            rawY2 = bboxNode.path("y2").asDouble(Double.NaN);
+        } else if (bboxNode.isArray() && bboxNode.size() == 4) {
+            rawX1 = bboxNode.get(0).asDouble(Double.NaN);
+            rawY1 = bboxNode.get(1).asDouble(Double.NaN);
+            rawX2 = bboxNode.get(2).asDouble(Double.NaN);
+            rawY2 = bboxNode.get(3).asDouble(Double.NaN);
+        } else {
             return null;
         }
-        double x1 = clampUnit(bboxNode.path("x1").asDouble(0.0));
-        double y1 = clampUnit(bboxNode.path("y1").asDouble(0.0));
-        double x2 = clampUnit(bboxNode.path("x2").asDouble(1.0));
-        double y2 = clampUnit(bboxNode.path("y2").asDouble(1.0));
+        if (Double.isNaN(rawX1) || Double.isNaN(rawY1) || Double.isNaN(rawX2) || Double.isNaN(rawY2)) {
+            return null;
+        }
+        double maxCoord = Math.max(Math.max(Math.abs(rawX1), Math.abs(rawY1)), Math.max(Math.abs(rawX2), Math.abs(rawY2)));
+        double divisor = 1.0;
+        if (maxCoord > 1.5 && maxCoord <= 100.0) {
+            divisor = 100.0;
+        } else if (maxCoord > 100.0 && maxCoord <= 1000.0) {
+            divisor = 1000.0;
+        }
+        double x1 = clampUnit(Math.min(rawX1, rawX2) / divisor);
+        double y1 = clampUnit(Math.min(rawY1, rawY2) / divisor);
+        double x2 = clampUnit(Math.max(rawX1, rawX2) / divisor);
+        double y2 = clampUnit(Math.max(rawY1, rawY2) / divisor);
         if (x2 - x1 < 0.03 || y2 - y1 < 0.03) return null;
         return BoundingBox.builder().x1(x1).y1(y1).x2(x2).y2(y2).build();
     }

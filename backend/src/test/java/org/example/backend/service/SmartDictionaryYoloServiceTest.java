@@ -252,4 +252,74 @@ class SmartDictionaryYoloServiceTest {
         assertEquals(0.60, res.getDetectedObjects().get(0).getBbox().getX1(), 0.0001);
         assertEquals(2, res.getRelatedWords().size());
     }
+
+    @Test
+    void hybridPipelineParsesArrayBboxAndFallsBackToFullVisionWhenEmpty() throws Exception {
+        when(vocabularyRepository.findByWordInIgnoreCase(anyCollection())).thenReturn(List.of());
+
+        ObjectMapper mapper = new ObjectMapper();
+        JsonNode mockYoloOutput = mapper.readTree("""
+                {
+                  "status": "OK",
+                  "engine": "YOLOV8_ONNX",
+                  "modelName": "yolov8n_toeic_vocab.onnx",
+                  "imageWidth": 1000,
+                  "imageHeight": 700,
+                  "detections": [
+                    {"classId": 1, "label": "box", "confidence": 0.36, "bbox": {"x1": 0.05, "y1": 0.10, "x2": 0.35, "y2": 0.75}, "boxColor": "#2563EB"}
+                  ]
+                }
+                """);
+
+        SmartDictionaryService service = spy(new SmartDictionaryService(
+                vocabularyRepository,
+                dictionaryCacheEntryRepository,
+                userDictionaryHistoryRepository,
+                userRepository,
+                mapper
+        ));
+        org.springframework.test.util.ReflectionTestUtils.setField(service, "openAiApiKey", "sk-test-key");
+        doReturn(mockYoloOutput).when(service).executeYoloBridge(any(Path.class));
+
+        // Case 1: refinedBoxes drops all YOLO boxes, missedObjects uses array [x1, y1, x2, y2]
+        doReturn("""
+                {
+                  "refinedBoxes": [{"boxIndex": 0, "keep": false}],
+                  "missedObjects": [{"word": "glasses", "meaningVi": "kính mắt", "bbox": [0.60, 0.30, 0.95, 0.85], "confidence": 0.93}],
+                  "sceneDescriptionEn": "Glasses on a dark desk.",
+                  "sceneDescriptionVi": "Cặp kính mắt trên bàn tối.",
+                  "relatedWords": [{"word": "lens", "meaningVi": "tròng kính", "partOfSpeech": "noun"}]
+                }
+                """).when(service).callOpenAiVisionRefineYoloBoxes(anyString(), anyList());
+
+        MockMultipartFile photo = new MockMultipartFile("file", "desk.jpg", "image/jpeg", new byte[]{1, 2, 3});
+        ImageObjectRecognitionResponse res1 = service.recognizeObjectsFromImage(photo);
+        assertEquals("glasses", res1.getPrimaryObject().getWord());
+        assertEquals(0.60, res1.getPrimaryObject().getBbox().getX1(), 0.0001);
+        assertEquals(0.85, res1.getPrimaryObject().getBbox().getY2(), 0.0001);
+
+        // Case 2: refinement produces 0 usable boxes -> falls back to full OpenAI Vision preserving model badge
+        doReturn("""
+                {"refinedBoxes": [{"boxIndex": 0, "keep": false}], "missedObjects": []}
+                """).when(service).callOpenAiVisionRefineYoloBoxes(anyString(), anyList());
+        doReturn("""
+                {
+                  "primaryObject": {
+                    "word": "phone stand",
+                    "meaningVi": "giá đỡ điện thoại",
+                    "confidence": 0.95,
+                    "bbox": {"x1": 0.05, "y1": 0.10, "x2": 0.35, "y2": 0.75}
+                  },
+                  "detectedObjects": [],
+                  "sceneDescriptionEn": "A phone stand on a desk.",
+                  "sceneDescriptionVi": "Một giá đỡ điện thoại trên bàn.",
+                  "relatedWords": []
+                }
+                """).when(service).callOpenAiVision(anyString());
+
+        ImageObjectRecognitionResponse res2 = service.recognizeObjectsFromImage(photo);
+        assertEquals("YOLOV8_CUSTOM_ONNX", res2.getSource());
+        assertEquals("yolov8n_toeic_vocab.onnx", res2.getModelName());
+        assertEquals("phone stand", res2.getPrimaryObject().getWord());
+    }
 }

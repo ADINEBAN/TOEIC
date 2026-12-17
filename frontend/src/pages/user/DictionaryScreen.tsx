@@ -949,7 +949,7 @@ export default function DictionaryScreen() {
           <SurfaceCard style={styles.cameraCard}>
             <Text style={styles.emptyTitle}>Nhận diện đồ vật quanh bạn bằng Camera AI</Text>
             <Text style={styles.mutedText}>
-              Chụp ảnh bàn làm việc, đồ gia dụng, thiết bị điện tử... AI sẽ gọi tên tiếng Anh, phiên âm IPA, nghĩa tiếng Việt và liên kết vào mạng ngữ nghĩa.
+              AI YOLO phân tích ảnh
             </Text>
 
             <View style={styles.cameraBtnRow}>
