@@ -52,6 +52,24 @@ public class AdminGrammarService {
         grammar.setContent(content);
         grammar.setTips(trimToNull(request.getTips()));
         grammar.setExample(trimToNull(request.getExample()));
+        if (trimToNull(request.getCategory()) != null) {
+            grammar.setCategory(trimToNull(request.getCategory()));
+        }
+        if (trimToNull(request.getCategoryLabel()) != null) {
+            grammar.setCategoryLabel(trimToNull(request.getCategoryLabel()));
+        }
+        if (trimToNull(request.getDifficultyLevel()) != null) {
+            grammar.setDifficultyLevel(trimToNull(request.getDifficultyLevel()));
+        }
+        if (request.getSortOrder() != null) {
+            grammar.setSortOrder(request.getSortOrder());
+        }
+        if (request.getExamplesJson() != null) {
+            grammar.setExamplesJson(trimToNull(request.getExamplesJson()));
+        }
+        if (request.getExercisesJson() != null) {
+            grammar.setExercisesJson(trimToNull(request.getExercisesJson()));
+        }
         grammar.setActive(request.getActive() == null ? true : request.getActive());
 
         return grammarMapper.toResponse(grammarRepository.save(grammar));
@@ -90,6 +108,30 @@ public class AdminGrammarService {
 
         if (request.getExample() != null) {
             grammar.setExample(trimToNull(request.getExample()));
+        }
+
+        if (request.getCategory() != null && trimToNull(request.getCategory()) != null) {
+            grammar.setCategory(trimToNull(request.getCategory()));
+        }
+
+        if (request.getCategoryLabel() != null && trimToNull(request.getCategoryLabel()) != null) {
+            grammar.setCategoryLabel(trimToNull(request.getCategoryLabel()));
+        }
+
+        if (request.getDifficultyLevel() != null && trimToNull(request.getDifficultyLevel()) != null) {
+            grammar.setDifficultyLevel(trimToNull(request.getDifficultyLevel()));
+        }
+
+        if (request.getSortOrder() != null) {
+            grammar.setSortOrder(request.getSortOrder());
+        }
+
+        if (request.getExamplesJson() != null) {
+            grammar.setExamplesJson(trimToNull(request.getExamplesJson()));
+        }
+
+        if (request.getExercisesJson() != null) {
+            grammar.setExercisesJson(trimToNull(request.getExercisesJson()));
         }
 
         if (request.getActive() != null) {

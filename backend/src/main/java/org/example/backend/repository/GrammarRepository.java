@@ -10,4 +10,6 @@ public interface GrammarRepository extends JpaRepository<Grammar, Long> {
     boolean existsByTitleIgnoreCase(String title);
 
     List<Grammar> findAllByOrderByCreatedAtDesc();
+
+    List<Grammar> findAllByOrderBySortOrderAscIdAsc();
 }

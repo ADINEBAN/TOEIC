@@ -31,6 +31,24 @@ public class Grammar extends BaseEntity {
     @Column(columnDefinition = "TEXT")
     private String example;
 
+    @Column(name = "category", nullable = false, length = 60)
+    private String category = "GENERAL";
+
+    @Column(name = "category_label", nullable = false, length = 100)
+    private String categoryLabel = "Ngữ pháp TOEIC";
+
+    @Column(name = "difficulty_level", nullable = false, length = 20)
+    private String difficultyLevel = "B1";
+
+    @Column(name = "sort_order", nullable = false)
+    private Integer sortOrder = 100;
+
+    @Column(name = "examples_json", columnDefinition = "LONGTEXT")
+    private String examplesJson;
+
+    @Column(name = "exercises_json", columnDefinition = "LONGTEXT")
+    private String exercisesJson;
+
     @Column(name = "is_active", nullable = false)
     private Boolean active = true;
 }

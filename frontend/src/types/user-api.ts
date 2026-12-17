@@ -364,12 +364,32 @@ export type AdaptiveRecommendationData = {
   }[];
 };
 
+export type UserGrammarExampleItem = {
+  en: string;
+  vi?: string | null;
+  note?: string | null;
+};
+
+export type UserGrammarExerciseItem = {
+  id: string;
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation?: string | null;
+};
+
 export type UserGrammarListItem = {
   id: number;
   title: string;
+  category?: string | null;
+  categoryLabel?: string | null;
+  difficultyLevel?: string | null;
+  sortOrder?: number | null;
   content: string;
   tips: string | null;
   example: string | null;
+  examples?: UserGrammarExampleItem[] | null;
+  exercises?: UserGrammarExerciseItem[] | null;
   active: boolean;
   isFavorite: boolean;
   createdAt?: string;
