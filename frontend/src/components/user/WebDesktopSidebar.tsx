@@ -8,7 +8,7 @@ import VerifiedBadge from "@/src/components/common/VerifiedBadge";
 import UserAvatarWithFrame from "@/src/components/user/UserAvatarWithFrame";
 import { useAuth } from "@/src/hooks/use-auth";
 import { useAppTheme } from "@/src/store/theme-store";
-import { pushRoute, replaceRoute } from "@/src/utils/navigation";
+import { navigateRoute, pushRoute } from "@/src/utils/navigation";
 
 type NavItem = {
   label: string;
@@ -109,17 +109,7 @@ export default function WebDesktopSidebar() {
 
   const handleNavigate = (route: string) => {
     if (pathname === route) return;
-    if (
-      route === "/user/home" ||
-      route === "/user/practice" ||
-      route === "/user/cards" ||
-      route === "/user/test" ||
-      route === "/user/profile"
-    ) {
-      replaceRoute(route as never);
-    } else {
-      pushRoute(route as never);
-    }
+    navigateRoute(route);
   };
 
   return (
@@ -167,7 +157,7 @@ export default function WebDesktopSidebar() {
               </Text>
             </View>
             <Pressable
-              onPress={() => pushRoute("/user/subscription")}
+              onPress={() => handleNavigate("/user/subscription")}
               style={({ pressed }) => [
                 styles.diamondChip,
                 {

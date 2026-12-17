@@ -32,7 +32,7 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "output": "static",
+      "output": "single",
       "favicon": "./assets/images/favicon.png",
       "name": "Toeic Trainer",
       "shortName": "Toeic Trainer",
@@ -42,7 +42,14 @@
       "backgroundColor": "#09152D"
     },
     "plugins": [
-      "expo-router",
+      [
+        "expo-router",
+        {
+          "asyncRoutes": {
+            "web": false
+          }
+        }
+      ],
       [
         "expo-splash-screen",
         {

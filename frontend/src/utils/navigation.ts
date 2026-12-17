@@ -13,6 +13,19 @@ function isTabDestination(path: string): boolean {
   return TAB_PATH_PREFIXES.includes(basePath);
 }
 
+export function navigateRoute(path: string) {
+  try {
+    router.navigate(path as never);
+  } catch (error) {
+    console.warn("[navigation] navigateRoute fallback:", error);
+    try {
+      router.replace(path as never);
+    } catch {
+      // Ignore secondary navigation error
+    }
+  }
+}
+
 export function pushRoute(path: string) {
   try {
     if (isTabDestination(path)) {

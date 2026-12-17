@@ -25,6 +25,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { radius } from "@/src/assets/styles/user-theme";
 import { showDiamondRewardToast } from "@/src/components/common/DiamondRewardToast";
+import { useHideDesktopSidebar } from "@/src/components/user/DesktopShellContext";
 import UserScreen from "@/src/components/user/UserScreen";
 import { useAuth } from "@/src/hooks/use-auth";
 import {
@@ -542,6 +543,7 @@ export default function YoutubeSubtitleScreen() {
   const { isDesktopWeb, width } = useResponsiveLayout({
     hideDesktopSidebar: viewMode === "player",
   });
+  useHideDesktopSidebar(viewMode === "player");
   const [studioTab, setStudioTab] = useState<StudioTab>("subtitles");
   const [subtitleFilter, setSubtitleFilter] = useState<SubtitleDisplayFilter>("en-vi");
   const [fontSizeIdx, setFontSizeIdx] = useState(1);

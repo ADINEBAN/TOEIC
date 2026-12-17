@@ -6,6 +6,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import AppErrorBoundary from "@/src/components/common/AppErrorBoundary";
 import DiamondRewardToastHost from "@/src/components/common/DiamondRewardToast";
+import { useDesktopShell, useHideDesktopSidebar } from "@/src/components/user/DesktopShellContext";
 import WebDesktopSidebar from "@/src/components/user/WebDesktopSidebar";
 import { useAppTheme } from "@/src/store/theme-store";
 import { useResponsiveLayout } from "@/src/utils/responsive";
@@ -29,6 +30,8 @@ export default function UserScreen({
 }: UserScreenProps) {
   const { theme, prismaticGlow } = useAppTheme();
   const pathname = usePathname();
+  const { managedByLayout } = useDesktopShell();
+  useHideDesktopSidebar(hideDesktopSidebar);
   const {
     width,
     isShort,
@@ -103,7 +106,7 @@ export default function UserScreen({
     </KeyboardAvoidingView>
   );
 
-  const showDesktopSidebar = isDesktopWeb && !hideDesktopSidebar;
+  const showDesktopSidebar = isDesktopWeb && !hideDesktopSidebar && !managedByLayout;
 
   return (
     <SafeAreaView edges={["top"]} style={[styles.safeArea, { backgroundColor: c.background }]}>
@@ -171,7 +174,7 @@ export default function UserScreen({
         mainViewport
       )}
 
-      <DiamondRewardToastHost />
+      {managedByLayout ? null : <DiamondRewardToastHost />}
     </SafeAreaView>
   );
 }
