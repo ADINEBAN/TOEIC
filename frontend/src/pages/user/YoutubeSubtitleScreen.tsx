@@ -27,6 +27,10 @@ import { radius } from "@/src/assets/styles/user-theme";
 import { showDiamondRewardToast } from "@/src/components/common/DiamondRewardToast";
 import { useHideDesktopSidebar } from "@/src/components/user/DesktopShellContext";
 import UserScreen from "@/src/components/user/UserScreen";
+import WebYoutubeIframeSurface, {
+  extractYoutubeVideoId,
+  isPermanentDirectStreamUrl,
+} from "@/src/components/user/WebYoutubeIframeSurface";
 import { useAuth } from "@/src/hooks/use-auth";
 import {
   addVideoBookmark,
@@ -702,6 +706,7 @@ export default function YoutubeSubtitleScreen() {
   }, [auth?.accessToken, stopSpeaking]);
 
   const [streamMode, setStreamMode] = useState<"direct" | "refreshed" | "proxy" | "failed">("direct");
+  const [youtubeEmbedFailed, setYoutubeEmbedFailed] = useState(false);
   const [streamRecovering, setStreamRecovering] = useState(false);
   const [streamErrorDetail, setStreamErrorDetail] = useState<string | null>(null);
   const [streamSeekAnchorSec, setStreamSeekAnchorSec] = useState(0);
@@ -712,6 +717,7 @@ export default function YoutubeSubtitleScreen() {
       stopSpeaking();
       setActiveVideo(detail);
       setStreamMode("direct");
+      setYoutubeEmbedFailed(false);
       setStreamRecovering(false);
       setStreamErrorDetail(null);
       streamRecoveryInFlightRef.current = null;
@@ -736,8 +742,25 @@ export default function YoutubeSubtitleScreen() {
     [stopSpeaking],
   );
 
+  const youtubeVideoId = useMemo(() => {
+    if (!activeVideo) return null;
+    return extractYoutubeVideoId(
+      activeVideo.platform,
+      activeVideo.videoUid,
+      activeVideo.canonicalUrl,
+      activeVideo.sourceUrl,
+      activeVideo.streamVideoUrl,
+    );
+  }, [activeVideo]);
+
+  const useYoutubeIframe =
+    Platform.OS === "web" &&
+    Boolean(youtubeVideoId) &&
+    !youtubeEmbedFailed &&
+    !isPermanentDirectStreamUrl(resolvePlayableMediaUrl(activeVideo?.streamVideoUrl));
+
   const resolvedActiveStreamUrl = useMemo(() => {
-    if (!activeVideo) return "";
+    if (!activeVideo || useYoutubeIframe) return "";
     if (streamMode === "failed") return "";
     if (streamMode === "proxy" && activeVideo.id) {
       return buildVideoMediaProxyUrl(activeVideo.id);
@@ -747,7 +770,7 @@ export default function YoutubeSubtitleScreen() {
       return activeVideo.id ? buildVideoMediaProxyUrl(activeVideo.id) : "";
     }
     return candidate;
-  }, [activeVideo, streamMode]);
+  }, [activeVideo, streamMode, useYoutubeIframe]);
 
   const handleStreamPlaybackError = useCallback(
     async (errMsg?: string) => {
@@ -811,20 +834,21 @@ export default function YoutubeSubtitleScreen() {
   const handleRetryVideoStream = useCallback(() => {
     streamRecoveryInFlightRef.current = null;
     setStreamErrorDetail(null);
-    setStreamRecovering(true);
+    setYoutubeEmbedFailed(false);
+    setStreamRecovering(!youtubeVideoId || Platform.OS !== "web");
     setStreamMode("direct");
     setIsPlaying(true);
-    if (!resolvedActiveStreamUrl && activeVideo?.id) {
+    if (!resolvedActiveStreamUrl && activeVideo?.id && !(Platform.OS === "web" && youtubeVideoId)) {
       void handleStreamPlaybackError("RETRY_STREAM");
     }
-  }, [activeVideo?.id, handleStreamPlaybackError, resolvedActiveStreamUrl]);
+  }, [activeVideo?.id, handleStreamPlaybackError, resolvedActiveStreamUrl, youtubeVideoId]);
 
   useEffect(() => {
-    if (viewMode !== "player" || !activeVideo?.id) return;
+    if (viewMode !== "player" || !activeVideo?.id || useYoutubeIframe) return;
     if (streamMode === "direct" && !resolvedActiveStreamUrl) {
       void handleStreamPlaybackError("MISSING_OR_WATCH_STREAM_URL");
     }
-  }, [activeVideo?.id, handleStreamPlaybackError, resolvedActiveStreamUrl, streamMode, viewMode]);
+  }, [activeVideo?.id, handleStreamPlaybackError, resolvedActiveStreamUrl, streamMode, useYoutubeIframe, viewMode]);
 
   const segments: VideoSubtitleSegmentItem[] = useMemo(() => {
     const raw = activeVideo?.segments ?? [];
@@ -1270,7 +1294,7 @@ export default function YoutubeSubtitleScreen() {
     if (!activeSegment) return;
     setAutoFollowSubtitle(true);
     handleSeekTo(activeSegment.startTime, true);
-    if (ttsSyncEnabled || !resolvedActiveStreamUrl || streamMode === "failed") {
+    if (ttsSyncEnabled || (!useYoutubeIframe && (!resolvedActiveStreamUrl || streamMode === "failed"))) {
       void speakText(activeSegment.englishText);
     }
   };
@@ -1596,32 +1620,57 @@ export default function YoutubeSubtitleScreen() {
           if (target) void WebBrowser.openBrowserAsync(target);
         }}
       >
-        <InlineStudioVideoSurface
-          key={`${activeVideo.id}-${streamMode}-${resolvedActiveStreamUrl}`}
-          accessToken={auth?.accessToken}
-          controlRef={playerControlRef}
-          initialSeekSec={streamSeekAnchorSec}
-          isPlaying={isPlaying}
-          muted={ttsSyncEnabled}
-          onNativeReady={() => {
-            setStreamRecovering(false);
-            setStreamErrorDetail(null);
-          }}
-          onNativeTimeUpdate={handleNativeTimeUpdate}
-          onPlaybackError={(msg) => void handleStreamPlaybackError(msg)}
-          playbackSpeed={playbackSpeed}
-          videoUrl={resolvedActiveStreamUrl}
-        />
+        {useYoutubeIframe && youtubeVideoId ? (
+          <WebYoutubeIframeSurface
+            key={`yt-${activeVideo.id}-${youtubeVideoId}`}
+            controlRef={playerControlRef}
+            initialSeekSec={streamSeekAnchorSec}
+            isPlaying={isPlaying}
+            muted={ttsSyncEnabled}
+            onEmbedError={(msg) => {
+              setYoutubeEmbedFailed(true);
+              setStreamErrorDetail(msg);
+            }}
+            onNativePlayingChange={(playing) => {
+              isPlayingRef.current = playing;
+              setIsPlaying(playing);
+            }}
+            onNativeReady={() => {
+              setStreamRecovering(false);
+              setStreamErrorDetail(null);
+            }}
+            onNativeTimeUpdate={handleNativeTimeUpdate}
+            playbackSpeed={playbackSpeed}
+            videoId={youtubeVideoId}
+          />
+        ) : (
+          <InlineStudioVideoSurface
+            key={`${activeVideo.id}-${streamMode}-${resolvedActiveStreamUrl}`}
+            accessToken={auth?.accessToken}
+            controlRef={playerControlRef}
+            initialSeekSec={streamSeekAnchorSec}
+            isPlaying={isPlaying}
+            muted={ttsSyncEnabled}
+            onNativeReady={() => {
+              setStreamRecovering(false);
+              setStreamErrorDetail(null);
+            }}
+            onNativeTimeUpdate={handleNativeTimeUpdate}
+            onPlaybackError={(msg) => void handleStreamPlaybackError(msg)}
+            playbackSpeed={playbackSpeed}
+            videoUrl={resolvedActiveStreamUrl}
+          />
+        )}
       </VideoErrorBoundary>
 
-      {streamRecovering && streamMode !== "failed" ? (
+      {!useYoutubeIframe && streamRecovering && streamMode !== "failed" ? (
         <View style={styles.streamStatusPill}>
           <ActivityIndicator color="#38BDF8" size="small" />
           <Text style={styles.streamStatusPillText}>Đang làm mới luồng video & âm thanh...</Text>
         </View>
       ) : null}
 
-      {streamMode === "failed" ? (
+      {!useYoutubeIframe && streamMode === "failed" ? (
         <View style={styles.streamErrorOverlay}>
           <Ionicons color="#38BDF8" name="cloud-offline-outline" size={26} />
           <Text style={styles.streamErrorTitle}>Chưa phát được video gốc trực tiếp</Text>
@@ -1648,7 +1697,7 @@ export default function YoutubeSubtitleScreen() {
         </View>
       ) : null}
 
-      {!isPlaying && currentTimeSec < 1 && activeVideo.thumbnailUrl ? (
+      {!useYoutubeIframe && !isPlaying && currentTimeSec < 1 && activeVideo.thumbnailUrl ? (
         <Pressable onPress={handleTogglePlay} style={StyleSheet.absoluteFill}>
           <Image resizeMode="contain" source={{ uri: activeVideo.thumbnailUrl }} style={styles.videoPosterImage} />
           <View style={styles.videoPosterPlayOverlay}>
@@ -1664,7 +1713,10 @@ export default function YoutubeSubtitleScreen() {
       </Pressable>
 
       {ccEnabled && activeSegment ? (
-        <View pointerEvents="none" style={styles.onVideoSubtitleBox}>
+        <View
+          pointerEvents="none"
+          style={[styles.onVideoSubtitleBox, useYoutubeIframe ? { bottom: 54 } : null]}
+        >
           <Text numberOfLines={2} style={styles.onVideoSubtitleEn}>
             {activeSegment.englishText}
           </Text>
